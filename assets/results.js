@@ -48,7 +48,7 @@
         rate_limited:'Too many requests. Please wait a moment.',mail:'Could not send the e-mail. Please try later.',unavailable:'The service is temporarily unavailable. Please try again in a few minutes.',
         net:'No connection. Check your connection and try again.',def:'Something went wrong. Please try later.'}}
   };
-  const NAV={ru:{n_subj:'Предметы',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},kk:{n_subj:'Пәндер',n_doc:'Ереже',n_res:'Нәтижелер',n_stages:'Кезеңдер',n_format:'Формат',n_prizes:'Жүлделер',n_faq:'Сұрақтар'},en:{n_subj:'Subjects',n_doc:'Regulations',n_res:'Results',n_stages:'Stages',n_format:'Format',n_prizes:'Prizes',n_faq:'FAQ'}};
+  const NAV={ru:{n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},kk:{n_subj:'Пәндер',n_robo:'Робототехника',n_doc:'Ереже',n_res:'Нәтижелер',n_stages:'Кезеңдер',n_format:'Формат',n_prizes:'Жүлделер',n_faq:'Сұрақтар'},en:{n_subj:'Subjects',n_robo:'Robotics',n_doc:'Regulations',n_res:'Results',n_stages:'Stages',n_format:'Format',n_prizes:'Prizes',n_faq:'FAQ'}};
   for(const k in NAV)Object.assign(UI[k],NAV[k]);
   // Subject names (the certificate design follows the subject key from the API) and the world-final notice (score above 50).
   const EXTRA={

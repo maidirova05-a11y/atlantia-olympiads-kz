@@ -948,6 +948,12 @@ section,.statement{padding:64px 0}
   .podium{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pod h3,.pod p{overflow-wrap:anywhere}
 }
+
+.robo-teaser{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .25s,transform .25s}
+.robo-teaser:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.robo-teaser strong{font:600 20px var(--display)}
+.robo-teaser span:not(.eye){color:var(--muted);flex:1;min-width:200px}
+.robo-teaser svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor}
 </style>
 <noscript><style>html.intro .lockup>*:not(.orbit),html.intro .hero-h>.word,html.intro header,html.intro .scroll-cue,html.intro .orbit .sat{opacity:1}.skip{display:none}.vid video{background:url(/assets/video/atlantia-promo.webp) center/cover}</style></noscript>
 <script src="/assets/boot.js?v=24a1635a21"></script>
@@ -978,6 +984,7 @@ section,.statement{padding:64px 0}
     <a href="#top" class="logo" aria-label="Atlantia STEM Olympiad"><picture><source type="image/avif" srcset="/assets/img/atlantia-emblem-96.avif 96w, /assets/img/atlantia-emblem-192.avif 192w, /assets/img/atlantia-emblem-520.avif 520w" sizes="42px"><img class="lg-e" src="/assets/img/atlantia-emblem.webp" srcset="/assets/img/atlantia-emblem-96.webp 96w, /assets/img/atlantia-emblem-192.webp 192w, /assets/img/atlantia-emblem.webp 520w" sizes="42px" alt="" width="520" height="525" style="aspect-ratio:520/525"></picture><picture><source type="image/avif" srcset="/assets/img/atlantia-wordmark-light-120.avif 120w, /assets/img/atlantia-wordmark-light-240.avif 240w, /assets/img/atlantia-wordmark-light-360.avif 360w, /assets/img/atlantia-wordmark-light-719.avif 719w" sizes="101px"><img class="lg-w" src="/assets/img/atlantia-wordmark-light.webp" srcset="/assets/img/atlantia-wordmark-light-120.webp 120w, /assets/img/atlantia-wordmark-light-240.webp 240w, /assets/img/atlantia-wordmark-light-360.webp 360w, /assets/img/atlantia-wordmark-light.webp 719w" sizes="101px" alt="Atlântia" width="719" height="114" style="aspect-ratio:719/114"></picture></a>
     <nav class="links" id="links">
       <a href="#subjects" data-i="nav.subj">Предметы</a>
+      <a href="/robotics" data-i="nav.robo">Робототехника</a>
       <a href="/polozhenie" data-i="nav.doc">Положение</a>
       <a href="/results" data-i="nav.res">Результаты</a>
       <a href="#stages" data-i="nav.stages">Этапы</a>
@@ -989,7 +996,7 @@ section,.statement{padding:64px 0}
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="kk">KZ</button><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button>
       </div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY1lyZDHb0lZazsxzeZyiAot3hg/viewform" target="_blank" rel="noopener noreferrer" data-reg class="btn btn-pri" data-i="nav.reg">Регистрация</a>
+      <a href="/register" data-reg class="btn btn-pri" data-i="nav.reg">Регистрация</a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -1022,7 +1029,7 @@ section,.statement{padding:64px 0}
     <h1 class="hero-h"><span class="word" id="word" aria-hidden="true">ATLANTIA</span><span class="sr-only">Atlantia STEM Olympiads — международные олимпиады по математике, физике, информатике, химии и биологии для школьников 3–11 классов Казахстана</span></h1>
     <div class="word-sub">STEM <b>Olympiads</b></div>
     <p class="hero-tag" data-i="hero.tag">Международные олимпиады по математике, физике, информатике, химии и биологии для 3–11(12) классов</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY1lyZDHb0lZazsxzeZyiAot3hg/viewform" target="_blank" rel="noopener noreferrer" data-reg class="btn btn-pri cta-main" id="ctaMain"><span data-i="hero.cta">Участвуй</span><svg><use href="#i-arrow"/></svg></a>
+    <a href="/register" data-reg class="btn btn-pri cta-main" id="ctaMain"><span data-i="hero.cta">Участвуй</span><svg><use href="#i-arrow"/></svg></a>
     <div class="hero-rep"><span data-i="hero.rep">Официальный представитель в Казахстане</span><picture><source type="image/avif" srcset="/assets/img/azgroup-light-400.avif 400w, /assets/img/azgroup-light-800.avif 800w, /assets/img/azgroup-light-1200.avif 1200w" sizes="247px"><img src="/assets/img/azgroup-light.webp" srcset="/assets/img/azgroup-light-400.webp 400w, /assets/img/azgroup-light-800.webp 800w, /assets/img/azgroup-light.webp 1200w" sizes="247px" alt="AZ GROUP Education Company" width="1200" height="107" style="aspect-ratio:1200/107"></picture></div>
   </div>
 
@@ -1090,6 +1097,7 @@ section,.statement{padding:64px 0}
       <div class="panel" tabindex="0" style="--c:var(--chem)"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1100&q=70 1100w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=70 1400w" sizes="(max-width: 400px) 450px, (max-width: 1080px) 104vw, 710px" alt="Олимпиада по химии Atlantia" loading="lazy" decoding="async"><span class="num">04</span><span class="ic"><svg><use href="#i-chem"/></svg></span><div class="txt"><h3 data-i="c.n">Химия</h3><p data-i="c.d">Вещества, реакции и их закономерности</p></div></div>
       <div class="panel" tabindex="0" style="--c:var(--bio)"><img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1100&q=70 1100w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1400&q=70 1400w" sizes="(max-width: 400px) 450px, (max-width: 1080px) 104vw, 710px" alt="Олимпиада по биологии Atlantia" loading="lazy" decoding="async"><span class="num">05</span><span class="ic"><svg><use href="#i-bio"/></svg></span><div class="txt"><h3 data-i="b.n">Биология</h3><p data-i="b.d">Живые системы — от клетки до экосистемы</p></div></div>
     </div>
+    <a class="robo-teaser" href="/robotics" data-r><span class="eye" data-i="robo.eye">Новое направление</span><strong data-i="robo.h">Робототехника</strong><span data-i="robo.p">Отдельная регистрация на республиканский и международный этапы</span><svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -1232,8 +1240,8 @@ section,.statement{padding:64px 0}
       <span class="eye" data-i="reg.eye">Регистрация</span>
       <h2 style="margin-top:16px;font-size:clamp(28px,3vw,42px)" data-i="reg.h">Три шага <em>до олимпиады</em></h2>
       <ol class="steps">
-        <li><div><strong data-i="r1.h">Регистрация на этом сайте</strong><span data-i="r1.p">Нажмите «Участвуй» — откроется форма; выберите категорию, предметы и город</span></div></li>
-        <li><div><strong data-i="r2.h">Оплата через Kaspi</strong><span data-i="r2.p">Безналичный перевод на счёт AZ GROUP LLC, г. Астана</span><a class="pay-link" href="https://kaspi.kz/pay/Schools?subservice_id=22083&amp;region_id=19&amp;started_from=share" target="_blank" rel="noopener noreferrer" data-pay><span data-i="pay.link">Оплатить в Kaspi</span> →</a></div></li>
+        <li><div><strong data-i="r1.h">Регистрация на этом сайте</strong><span data-i="r1.p">Нажмите «Участвуй»: выберите этап, заполните анкету, примите оферту и завершите регистрацию</span></div></li>
+        <li><div><strong data-i="r2.h">Оплата через Kaspi</strong><span data-i="r2.p">Безналичный перевод на счёт AZ GROUP LLC, г. Астана; затем загрузите чек на странице регистрации</span><a class="pay-link" href="https://kaspi.kz/pay/Schools?subservice_id=22083&amp;region_id=19&amp;started_from=share" target="_blank" rel="noopener noreferrer" data-pay><span data-i="pay.link">Оплатить в Kaspi</span> →</a></div></li>
         <li><div><strong data-i="r3.h">Олимпиада</strong><span data-i="r3.p">Место и время придут на e-mail минимум за 3 дня</span></div></li>
       </ol>
     </div>
@@ -1248,7 +1256,7 @@ section,.statement{padding:64px 0}
       </div>
       <div class="total"><span data-i="calc.total">Итого</span><div class="amount"><span id="sum">25 000</span><small>₸</small></div></div>
       <p data-i="price.p">25 000 ₸ за каждый предмет. Оплата покрывает проведение олимпиады, разработку заданий, церемонию награждения и призовой фонд. После проведения олимпиады оплата не возвращается.</p>
-      <div class="pay-row"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY1lyZDHb0lZazsxzeZyiAot3hg/viewform" target="_blank" rel="noopener noreferrer" data-reg class="btn btn-pri"><span data-i="price.cta">Перейти к регистрации</span><svg><use href="#i-arrow"/></svg></a><a href="https://kaspi.kz/pay/Schools?subservice_id=22083&amp;region_id=19&amp;started_from=share" target="_blank" rel="noopener noreferrer" data-pay class="btn btn-kaspi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span data-i="pay.btn">Оплатить через Kaspi</span></a></div>
+      <div class="pay-row"><a href="/register" data-reg class="btn btn-pri"><span data-i="price.cta">Перейти к регистрации</span><svg><use href="#i-arrow"/></svg></a><a href="https://kaspi.kz/pay/Schools?subservice_id=22083&amp;region_id=19&amp;started_from=share" target="_blank" rel="noopener noreferrer" data-pay class="btn btn-kaspi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span data-i="pay.btn">Оплатить через Kaspi</span></a></div>
       <small class="offer-note" data-i="price.offer">Оплачивая участие, вы принимаете условия <a href="/oferta">публичной оферты</a>.</small>
     </div>
   </div>
@@ -1298,7 +1306,7 @@ section,.statement{padding:64px 0}
   <div class="in" data-r>
     <h2 data-i="fin.h">Погрузитесь в науку <em>глубже</em></h2>
     <p data-i="fin.p">Выберите предмет, зарегистрируйтесь на республиканский этап и начните путь к мировому финалу.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY1lyZDHb0lZazsxzeZyiAot3hg/viewform" target="_blank" rel="noopener noreferrer" data-reg class="btn btn-pri cta-main" style="margin-top:0"><span data-i="hero.cta">Участвуй</span><svg><use href="#i-arrow"/></svg></a>
+    <a href="/register" data-reg class="btn btn-pri cta-main" style="margin-top:0"><span data-i="hero.cta">Участвуй</span><svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 </main>
@@ -1311,7 +1319,7 @@ section,.statement{padding:64px 0}
       <picture><source type="image/avif" srcset="/assets/img/astana-daryny-240.avif 240w, /assets/img/astana-daryny-480.avif 480w, /assets/img/astana-daryny-700.avif 700w" sizes="97px"><img class="foot-ad" src="/assets/img/astana-daryny.webp" srcset="/assets/img/astana-daryny-240.webp 240w, /assets/img/astana-daryny-480.webp 480w, /assets/img/astana-daryny.webp 700w" sizes="97px" alt="Astana Daryny" width="700" height="377" loading="lazy" style="aspect-ratio:700/377"></picture>
       <div class="soc"><a href="https://www.instagram.com/atlantia.olympiads.kz" target="_blank" rel="noopener noreferrer" data-soc="instagram" aria-label="Instagram: @atlantia.olympiads.kz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@atlantia.olympiads.kz</span></a></div>
       <div><strong>ATLANTIA STEM OLYMPIADS</strong><span data-i="foot.rep">Официальный представитель в Республике Казахстан — AZ GROUP LLC, г. Астана</span></div>
-      <div><a href="https://az-group.kz" target="_blank" rel="noopener noreferrer">az-group.kz</a> · <a class="wa-link" data-wa href="https://wa.me/77717001401" target="_blank" rel="noopener noreferrer">WhatsApp: +7 771 700 1401</a> · <a href="mailto:info@az-group.kz">info@az-group.kz</a><br><a class="offer-link" href="/polozhenie" data-i="nav.doc">Положение</a> · <a class="offer-link" href="/oferta" data-i="foot.offer">Публичная оферта</a><br>© 2026 AZ GROUP LLC</div>
+      <div><a href="https://az-group.kz" target="_blank" rel="noopener noreferrer">az-group.kz</a> · <a class="wa-link" data-wa href="https://wa.me/77717001401" target="_blank" rel="noopener noreferrer">WhatsApp: +7 771 700 1401</a> · <a href="mailto:info@az-group.kz">info@az-group.kz</a><br><a class="offer-link" href="/robotics" data-i="nav.robo">Робототехника</a> · <a class="offer-link" href="/register" data-i="nav.reg">Регистрация</a> · <a class="offer-link" href="/polozhenie" data-i="nav.doc">Положение</a> · <a class="offer-link" href="/oferta" data-i="foot.offer">Публичная оферта</a><br>© 2026 AZ GROUP LLC</div>
     </div>
     <div class="credit" data-i="foot.photo">Фото: Unsplash</div>
   </div>
@@ -1348,7 +1356,7 @@ section,.statement{padding:64px 0}
 
 <script src="/assets/vendor/gsap.min.js?v=28033e449a" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a" defer></script>
-<script src="/assets/app.js?v=d8dfc44294" defer></script>
+<script src="/assets/app.js?v=cfc64f6ece" defer></script>
 <script src="/assets/metrika.js?v=c11656b911" defer></script>
 </body>
 </html>
