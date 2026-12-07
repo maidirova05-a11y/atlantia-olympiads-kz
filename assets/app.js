@@ -1,10 +1,7 @@
-/* Registration link.
-   Paste the PUBLIC Google Form link here (…/viewform or forms.gle/…).
-   Never paste the /edit link — it gives edit access to anyone who opens the site. */
-const REG_URL='https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY1lyZDHb0lZazsxzeZyiAot3hg/viewform';
+/* Registration link: the on-site registration page (questionnaire → offer → payment → receipt upload). */
+const REG_URL='/register'; // анкета → оферта → оплата → чек (assets/register.js)
 (function(){
-  const ok=/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/|az-group\.kz)/.test(REG_URL)&&!/\/edit/.test(REG_URL);
-  if(!ok){console.warn('REG_URL is not a public Google Form link');return}
+  if(!/^\/[a-z]/.test(REG_URL)){console.warn('REG_URL must be a path on this site');return}
   document.querySelectorAll('a[data-reg]').forEach(a=>{a.href=REG_URL});
 })();
 
@@ -13,7 +10,7 @@ const REG_URL='https://docs.google.com/forms/d/e/1FAIpQLSfF8_fUPFQGo9sUSuAPn2UjY
 const T={
 "title":["Оқушыларға арналған халықаралық олимпиадалар 2026–2027 — Atlantia", "STEM olympiads for school students in Kazakhstan 2026–2027 — Atlantia"],
 "desc":["3–11 сынып оқушыларына арналған Atlantia олимпиадалары: математика, физика, информатика, химия, биология. Республикалық кезең 2026–2027, финал Түркия/Испанияда.", "Atlantia olympiads in maths, physics, informatics, chemistry and biology, grades 3–11. National round 2026–2027 in Kazakhstan, World Final in Turkey and Spain."],
-"nav.subj":["Пәндер","Subjects"],"nav.stages":["Кезеңдер","Stages"],"nav.format":["Формат","Format"],"nav.prizes":["Жүлделер","Prizes"],"nav.faq":["Сұрақтар","FAQ"],"nav.reg":["Тіркелу","Register"],
+"nav.subj":["Пәндер","Subjects"],"nav.robo":["Робототехника","Robotics"],"robo.eye":["Жаңа бағыт","New track"],"robo.h":["Робототехника","Robotics"],"robo.p":["Республикалық және халықаралық кезеңдерге жеке тіркеу","Separate registration for the national and international rounds"],"nav.stages":["Кезеңдер","Stages"],"nav.format":["Формат","Format"],"nav.prizes":["Жүлделер","Prizes"],"nav.faq":["Сұрақтар","FAQ"],"nav.reg":["Тіркелу","Register"],
 "hero.tag":["3–11(12) сыныптарға арналған математика, физика, информатика, химия және биология бойынша халықаралық олимпиадалар","International olympiads in maths, physics, computer science, chemistry and biology for grades 3–11(12)"],
 "hero.cta":["Қатыс","Take part"],"o1.r":["Ұйымдастырушы","Organiser"],"o1.p":["Өкілдігі Барселонада (Испания) орналасқан халықаралық компания.","An international company with a representative office in Barcelona, Spain."],"nav.doc":["Ереже","Regulations"],"nav.res":["Нәтижелер","Results"],"doc.t":["Олимпиадалар туралы ереже","Olympiad regulations"],"doc.s":["Ресми құжат · 2026–2027 маусымы","Official document · 2026–2027 season"],"trial.t":["Сынақ тапсырмалар","Practice tasks"],"trial.s":["Дайындыққа арналған материалдар · Google Диск","Preparation materials · Google Drive"],"pay.btn":["Kaspi арқылы төлеу","Pay via Kaspi"],"pay.link":["Kaspi-де төлеу","Pay in Kaspi"],"foot.offer":["Қоғамдық ұсыныс","Public offer"],"price.offer":["Қатысуды төлеу арқылы сіз <a href=\"/oferta\">қоғамдық ұсыныс</a> талаптарын қабылдайсыз.","By paying for participation you accept the terms of the <a href=\"/oferta\">public offer</a>."],"wa.label":["Кеңес алу","Get a consultation"],"wa.sub":["WhatsApp арқылы","on WhatsApp"],"hero.rep":["Қазақстандағы ресми өкіл","Official representative in Kazakhstan"],"hero.scroll":["Тереңге","Dive in"],"hero.skip":["Өткізіп жіберу","Skip"],
 "m.n":["Математика","Mathematics"],"p.n":["Физика","Physics"],"i.n":["Информатика","Computer Science"],"c.n":["Химия","Chemistry"],"b.n":["Биология","Biology"],"mq.f":["Әлемдік финал","World Final"],
@@ -71,8 +68,8 @@ const T={
 "pn2":["Ұпайлар тең болса, бір сынып төмен оқитын қатысушыға басымдық беріледі.","In case of a tie, priority goes to the participant in the lower grade."],
 "pn3":["Жүлделер ақшаға айырбасталмайды және бір ай ішінде алынуы тиіс.","Prizes cannot be exchanged for cash and must be collected within one month."],
 "reg.eye":["Тіркелу","Registration"],"reg.h":["Олимпиадаға дейін <em>үш қадам</em>","Three steps <em>to the olympiad</em>"],
-"r1.h":["Осы сайтта тіркелу","Register on this site"],"r1.p":["«Қатыс» батырмасын басыңыз — форма ашылады; санатты, пәндерді және қаланы таңдаңыз","Click “Take part” to open the form; choose your category, subjects and city"],
-"r2.h":["Kaspi арқылы төлеу","Pay via Kaspi"],"r2.p":["AZ GROUP LLC шотына қолма-қолсыз аударым, Астана қ.","Bank transfer to AZ GROUP LLC, Astana"],
+"r1.h":["Осы сайтта тіркелу","Register on this site"],"r1.p":["«Қатыс» батырмасын басыңыз: кезеңді таңдап, сауалнаманы толтырыңыз, ұсынысты қабылдап, тіркеуді аяқтаңыз","Click “Take part”: choose the stage, fill in the form, accept the offer and complete your registration"],
+"r2.h":["Kaspi арқылы төлеу","Pay via Kaspi"],"r2.p":["AZ GROUP LLC шотына қолма-қолсыз аударым, Астана қ.; содан кейін тіркеу бетінде түбіртекті жүктеңіз","Bank transfer to AZ GROUP LLC, Astana; then upload the receipt on the registration page"],
 "r3.h":["Олимпиада","The olympiad"],"r3.p":["Орны мен уақыты кемінде 3 күн бұрын e-mail-ге келеді","Venue and time will be emailed at least 3 days ahead"],
 "calc.h":["Құнын есептеңіз","Calculate your fee"],"calc.total":["Барлығы","Total"],
 "price.p":["Әр пән үшін 25 000 ₸. Төлем олимпиаданы өткізуге, тапсырмаларды әзірлеуге, марапаттау рәсіміне және жүлде қорына жұмсалады. Олимпиада өткеннен кейін төлем қайтарылмайды.","25,000 ₸ per subject. The fee covers running the olympiad, problem development, the awards ceremony and the prize fund. Fees are non-refundable after the olympiad."],
