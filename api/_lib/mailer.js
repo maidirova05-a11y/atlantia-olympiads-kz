@@ -11,7 +11,7 @@ const TEXT = {
   ru: {
     subject: 'Пароль для входа в личный кабинет — Atlantia Olympiads',
     hi: 'Здравствуйте!',
-    body: 'Вы запросили доступ к результатам олимпиад Atlantia STEM Olympiads.',
+    body: 'Вы запросили доступ к результатам олимпиад Atlantia Science & STEM Olympiads.',
     login: 'Логин',
     pass: 'Пароль',
     hint: 'Пароль действует 48 часов. Войдите с ним на странице результатов, затем при желании задайте свой пароль в личном кабинете.',
@@ -21,7 +21,7 @@ const TEXT = {
   kk: {
     subject: 'Жеке кабинетке кіру құпиясөзі — Atlantia Olympiads',
     hi: 'Сәлеметсіз бе!',
-    body: 'Сіз Atlantia STEM Olympiads нәтижелеріне қол жеткізуді сұрадыңыз.',
+    body: 'Сіз Atlantia Science & STEM Olympiads нәтижелеріне қол жеткізуді сұрадыңыз.',
     login: 'Логин',
     pass: 'Құпиясөз',
     hint: 'Құпиясөз 48 сағат жарамды. Нәтижелер бетінде осы құпиясөзбен кіріңіз, кейін жеке кабинетте өз құпиясөзіңізді қоюға болады.',
@@ -31,7 +31,7 @@ const TEXT = {
   en: {
     subject: 'Your sign-in password — Atlantia Olympiads',
     hi: 'Hello!',
-    body: 'You requested access to the Atlantia STEM Olympiads results.',
+    body: 'You requested access to the Atlantia Science & STEM Olympiads results.',
     login: 'Login',
     pass: 'Password',
     hint: 'The password is valid for 48 hours. Sign in with it on the results page; you can then set your own password in your account.',
@@ -50,7 +50,7 @@ function passwordLetter(email, password, lang) {
   const html = `<!doctype html><html><body style="margin:0;background:#F4F2EF;font-family:Arial,Helvetica,sans-serif;color:#0E0E0E">
 <div style="max-width:520px;margin:0 auto;padding:32px 20px">
 <div style="background:#fff;border:1px solid #E6E1DA;border-radius:16px;padding:28px">
-<p style="margin:0 0 6px;font-size:13px;color:#6E6860">Atlantia STEM Olympiads</p>
+<p style="margin:0 0 6px;font-size:13px;color:#6E6860">Atlantia Science &amp; STEM Olympiads</p>
 <p style="margin:0 0 14px;font-size:16px">${esc(t.hi)}</p>
 <p style="margin:0 0 18px;font-size:15px;line-height:1.5">${esc(t.body)}</p>
 <table style="border-collapse:collapse;margin:0 0 18px;font-size:15px">

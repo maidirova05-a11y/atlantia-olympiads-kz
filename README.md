@@ -1,4 +1,4 @@
-# Atlantia STEM Olympiads — Kazakhstan
+# Atlantia Science & STEM Olympiads — Kazakhstan
 
 Landing site: https://atlantia-olympiads.kz
 
