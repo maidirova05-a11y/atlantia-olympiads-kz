@@ -38,7 +38,7 @@
 
   window.REG_CONFIG={
     site:'atlantia',
-    siteName:'Atlantia STEM Olympiads',
+    siteName:'Atlantia Science & STEM Olympiads',
     api:'https://www.azgroup.kz/api/olympiad',
     wa:'https://wa.me/77717001401',
     ym:113420525,
