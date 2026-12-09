@@ -12,7 +12,7 @@
 // type:'receipt' — чек об оплате прямо в анкете; type:'number'; when:{key,value} — поле видно при выбранном значении;
 // maxAgeYears у даты; from/until — срок приёма анкет (время Астаны); truth — галочка «сведения достоверны»;
 // crossBorder — согласие на передачу данных иностранному организатору; team — текст согласия для руководителя команды;
-// name(values) — что показывать в админке вместо ФИО участника; stages[].byTrack — своё название этапа у направления.
+// steps — свои подписи шагов наверху (4 шт.); name(values) — что показывать в админке вместо ФИО участника; stages[].byTrack — своё название этапа у направления.
 // Сервер AZ Group тоже требует их для робототехники Atlantia (CERTIFICATE_FLOWS в shared/schemas.ts) — менять вместе.
 // После правки: node scripts/version-assets.mjs
 (function(){
@@ -136,6 +136,8 @@
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
+        // Чек прикладывается в самой анкете (раздел 5), вместо оферты — Положение и согласия.
+        steps:[t('Этап','Кезең','Stage'),t('Анкета и оплата','Сауалнама және төлем','Form & payment'),t('Согласия','Келісімдер','Consents'),t('Готово','Дайын','Done')],
         name:v=>'Команда «'+String(v.team||'').trim()+'» — '+String(v.leader_name||'').trim(),
         offer:{id:'atlantia-robotics-selection-2026',url:'/robotics-polozhenie',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
           read:t('Прочитайте Положение о республиканском отборе: категории, требования к призовым местам, сроки и оплата.','Республикалық іріктеу туралы ережемен танысыңыз: санаттар, жүлделі орындарға қойылатын талаптар, мерзімдер және төлем.','Read the Regulations on the national selection: categories, prize place requirements, deadlines and fees (in Russian).'),
