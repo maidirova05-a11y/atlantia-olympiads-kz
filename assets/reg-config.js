@@ -4,6 +4,8 @@
 // type: text | tel | email | date | select | checks | textarea; core: participantName | phone | email — обязательные
 // поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке).
 // Оплата: pay.url (kaspi: true — оплата AZ GROUP через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
+// certs: true — в анкете обязательный раздел «Сертификаты об участии в соревнованиях» (1–5 фото/сканов, JPG/PNG/PDF).
+// Сервер AZ Group тоже требует их для робототехники Atlantia (CERTIFICATE_FLOWS в shared/schemas.ts) — менять вместе.
 // После правки: node scripts/version-assets.mjs
 (function(){
   const t=(ru,kk,en)=>({ru,kk:kk||ru,en:en||ru});
@@ -53,8 +55,8 @@
     flows:{
       'subjects:republic':{fields:REPUBLIC,pay:KASPI,offer:{id:'atlantia-republic-2026',url:'/oferta'}},
       'subjects:international':{fields:INTERNATIONAL,pay:PARTNER,offer:{id:'atlantia-international-draft',url:''}},
-      'robotics:republic':{fields:ROBOTICS_REPUBLIC,pay:KASPI,offer:{id:'atlantia-robotics-republic-draft',url:''}},
-      'robotics:international':{fields:ROBOTICS_INTERNATIONAL,pay:PARTNER,offer:{id:'atlantia-robotics-international-draft',url:''}},
+      'robotics:republic':{fields:ROBOTICS_REPUBLIC,pay:KASPI,offer:{id:'atlantia-robotics-republic-draft',url:''},certs:true},
+      'robotics:international':{fields:ROBOTICS_INTERNATIONAL,pay:PARTNER,offer:{id:'atlantia-robotics-international-draft',url:''},certs:true},
     },
     nav:{
       ru:{n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},
