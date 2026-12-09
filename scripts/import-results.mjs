@@ -7,13 +7,16 @@
 //   … --fix "почта-из-таблицы=правильная-почта"      correct a mistyped address without editing the sheet (repeatable)
 //   … --also "почта-из-таблицы=ещё-одна-почта"      the same participants are also reachable by a second address (e.g. «Почта 2»); the first keeps working, and a code requested for either address is mailed to both (repeatable)
 //   … --rename "ФИО из таблицы=ФИО на сертификате"   correct a name (repeatable); the new one is printed on the certificate as is
+//   … --merge                                  add a new stage: results of other stages stay (archive for the admin «Результаты олимпиад»),
+//                                              rows of the stages in this sheet replace the earlier import of those stages, no address is removed
 //
 // On the server run it inside the app container: docker compose exec app node scripts/import-results.mjs <file>.
 // The sheet that has a «БАЛЛ»/«Результат» column is read (on the «24.10 Результаты» file it is «РЕГИСТРАЦИЯ»);
 // columns are found by their header text, so their order may change. The subject («Предмет») picks the
 // certificate design: math, physics, chemistry, informatics or biology; a row with another subject is skipped. A certificate is issued ONLY to the address in the «Почта» column (parent e-mail); rows without
 // it, without a score or with «Явка» = 0 are skipped and listed. One e-mail may have several children.
-// Re-running replaces the previous import completely (accounts and passwords are kept).
+// Without --merge re-running replaces the previous import completely (accounts and passwords are kept).
+// Every run records when each of its stages was published (key res:stages) — shown in the admin as «дата публикации».
 import { createRequire } from 'node:module';
 import { readXlsx } from './lib/xlsx.mjs';
 
@@ -25,6 +28,7 @@ const { subjectKey } = require('../api/_lib/subjects.js');
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
+const merge = args.includes('--merge');
 const adds = [];
 const fixes = new Map();
 const renames = new Map();
@@ -36,7 +40,7 @@ for (let i = 0; i < args.length; i++) {
   else if (args[i] === '--rename') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to) { console.error('bad --rename, expected "старое=новое"'); process.exit(1); } renames.set(from.replace(/\s+/g, ' ').trim().toLowerCase(), to.replace(/\s+/g, ' ').trim()); }
   else if (args[i] === '--also') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to || !isEmail(normEmail(to))) { console.error('bad --also, expected "почта-из-таблицы=другая-почта"'); process.exit(1); } alsos.push([normEmail(from), normEmail(to)]); }
   else if (args[i] === '--fix') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to) { console.error('bad --fix, expected "старая=новая"'); process.exit(1); } fixes.set(normEmail(from), normEmail(to)); }
-  else if (args[i] !== '--dry') file = args[i];
+  else if (args[i] !== '--dry' && args[i] !== '--merge') file = args[i];
 }
 if (!file) {
   console.error('usage: node scripts/import-results.mjs <file.xlsx> [--dry] [--add "ФИО|email|балл"]');
@@ -124,13 +128,36 @@ if (dry) process.exit(0);
 const db = store.get();
 if (!db) { console.error('no store: set DATABASE_URL (Postgres) or UPSTASH_REDIS_REST_URL/TOKEN'); process.exit(1); }
 const old = JSON.parse((await db.get('res:index')) || '[]');
+const where = { redis: 'Upstash Redis', postgres: 'Postgres (таблица kv)', file: '.data/dev-store.json' }[db.kind] || db.kind;
+const stages = [...new Set([...byEmail.values()].flat().map((p) => p.stage))];
+const now = new Date().toISOString();
 // Index first (old ∪ new): an interrupted import never leaves keys the next run does not know about.
 await db.set('res:index', JSON.stringify([...new Set([...old, ...byEmail.keys()])]));
-await db.del(...[...new Set([...old, ...byEmail.keys()])].map(key.cc)); // links come only from this run's --also
-for (const [email, list] of byEmail) await db.set(key.people(email), JSON.stringify(list));
-for (const [email, to] of ccMap) await db.set(key.cc(email), JSON.stringify(to));
-const gone = old.filter((e) => !byEmail.has(e));
-// Addresses no longer in the sheet lose their results, account (so sessions) and pending code.
-if (gone.length) await db.del(...gone.flatMap((e) => [key.cc(e), key.people(e), key.acct(e), key.otp(e), key.otpTry(e)]));
-await db.set('res:index', JSON.stringify([...byEmail.keys()]));
-console.log(`записано в ${{ redis: 'Upstash Redis', postgres: 'Postgres (таблица kv)', file: '.data/dev-store.json' }[db.kind] || db.kind}; удалено старых адресов: ${gone.length}`);
+if (merge) {
+  // New stage on top of the earlier ones: per address, drop the earlier rows of the stages in this sheet
+  // (a corrected sheet replaces them) and append the new rows. Nobody is removed; --also links are added.
+  let kept = 0;
+  for (const [email, list] of byEmail) {
+    const prev = (JSON.parse((await db.get(key.people(email))) || '[]') || []).filter((p) => !stages.includes(p.stage));
+    kept += prev.length;
+    await db.set(key.people(email), JSON.stringify([...prev, ...list]));
+  }
+  for (const [email, to] of ccMap) {
+    const prev = JSON.parse((await db.get(key.cc(email))) || '[]') || [];
+    await db.set(key.cc(email), JSON.stringify([...new Set([...prev, ...to])]));
+  }
+  const meta = JSON.parse((await db.get('res:stages')) || '{}') || {};
+  for (const s of stages) meta[s] = { importedAt: now };
+  await db.set('res:stages', JSON.stringify(meta));
+  console.log(`добавлено в ${where} (этапы: ${stages.join('; ')}); у этих адресов сохранено прежних результатов: ${kept}; всего адресов: ${new Set([...old, ...byEmail.keys()]).size}`);
+} else {
+  await db.del(...[...new Set([...old, ...byEmail.keys()])].map(key.cc)); // links come only from this run's --also
+  for (const [email, list] of byEmail) await db.set(key.people(email), JSON.stringify(list));
+  for (const [email, to] of ccMap) await db.set(key.cc(email), JSON.stringify(to));
+  const gone = old.filter((e) => !byEmail.has(e));
+  // Addresses no longer in the sheet lose their results, account (so sessions) and pending code.
+  if (gone.length) await db.del(...gone.flatMap((e) => [key.cc(e), key.people(e), key.acct(e), key.otp(e), key.otpTry(e)]));
+  await db.set('res:index', JSON.stringify([...byEmail.keys()]));
+  await db.set('res:stages', JSON.stringify(Object.fromEntries(stages.map((s) => [s, { importedAt: now }]))));
+  console.log(`записано в ${where}; удалено старых адресов: ${gone.length}`);
+}
