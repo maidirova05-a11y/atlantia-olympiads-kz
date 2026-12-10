@@ -6,7 +6,7 @@
 // Как поменять: поля — массивы REPUBLIC / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
 // type: text | tel | email | date | select | checks | textarea; core: participantName | phone | email — обязательные
 // поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке).
-// Оплата: pay.url (kaspi: true — оплата AZ GROUP через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
+// Оплата: pay.url (kaspi: true — оплата через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
 // certs: true — в анкете обязательный раздел «Сертификаты об участии в соревнованиях» (1–5 фото/сканов, JPG/PNG/PDF);
 // если в анкете есть блок type:'group' с cert:true (призовые места), файл прикладывается к каждой записи блока.
 // Ещё: {section} — заголовок раздела; type:'group' — повторяемый блок (fields, min/max, size(values) → [мин, макс]);
@@ -121,7 +121,7 @@
       {id:'robotics',name:t('Робототехника','Робототехника','Robotics'),desc:t('Отдельное направление со своей регистрацией','Жеке тіркеуі бар бөлек бағыт','A separate track with its own registration')},
     ],
     stages:[
-      {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата — AZ GROUP через Kaspi','Қазақстан қалаларында күндізгі. Төлем — AZ GROUP, Kaspi арқылы','In person in Kazakhstan. Payment to AZ GROUP via Kaspi'),
+      {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата через Kaspi','Қазақстан қалаларында күндізгі. Төлем — Kaspi арқылы','In person in Kazakhstan. Payment via Kaspi'),
         byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ per team via Kaspi')}}},
       {id:'international',name:t('Международный этап (мировой финал)','Халықаралық кезең (әлемдік финал)','International round (world final)'),desc:t('Регистрация и оплата — на сайте kz.atlantiaolympiad.com','Тіркеу және төлем — kz.atlantiaolympiad.com сайтында','Registration and payment on kz.atlantiaolympiad.com'),
         url:'https://kz.atlantiaolympiad.com/',note:t('Регистрация на международный этап и мировой финал, а также оплата проходят на официальном сайте олимпиады kz.atlantiaolympiad.com. На этом сайте — только республиканский этап.','Халықаралық кезеңге және әлемдік финалға тіркелу мен төлем олимпиаданың ресми сайтында — kz.atlantiaolympiad.com. Бұл сайтта тек республикалық кезең.','Registration and payment for the international round and the world final are on the official olympiad website kz.atlantiaolympiad.com. This site handles the national round only.')},
