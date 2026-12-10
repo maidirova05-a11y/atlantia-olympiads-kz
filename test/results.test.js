@@ -296,7 +296,7 @@ test('an older single-code record is still accepted', async () => {
 test.after(async () => { if (pgPool) await pgPool.end(); });
 
 
-test('me: the certificate subject and the world-final flag (score strictly above 50)', async () => {
+test('me: the certificate subject and the world-final flag (score 50 or more)', async () => {
   const list = [
     { name: 'A', score: 50, subject: 'physics' },
     { name: 'B', score: 50.5, subject: 'chemistry' },
@@ -311,7 +311,7 @@ test('me: the certificate subject and the world-final flag (score strictly above
   const r = await call('me', {});
   assert.equal(r.status, 200);
   assert.deepEqual(r.body.participants.map((p) => [p.name, p.subject, p.final]), [
-    ['A', 'physics', false], ['B', 'chemistry', true], ['C', 'informatics', true], ['D', 'biology', false], ['E', '', true], ['F', '', true],
+    ['A', 'physics', true], ['B', 'chemistry', true], ['C', 'informatics', true], ['D', 'biology', false], ['E', '', true], ['F', '', true],
   ]);
 });
 

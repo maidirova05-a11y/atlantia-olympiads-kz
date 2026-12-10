@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { subjectKey, isFinalist, SUBJECTS, FINAL_SCORE_ABOVE } = require('../api/_lib/subjects');
+const { subjectKey, isFinalist, SUBJECTS, FINAL_SCORE_MIN } = require('../api/_lib/subjects');
 
 test('subjectKey maps the registration sheet wording to a certificate design', () => {
   const cases = {
@@ -22,9 +22,11 @@ test('every subject key has its certificate design files', () => {
   }
 });
 
-test('world final: strictly above 50 points', () => {
-  assert.equal(FINAL_SCORE_ABOVE, 50);
-  assert.equal(isFinalist(50), false);
+test('world final: 50 points or more', () => {
+  assert.equal(FINAL_SCORE_MIN, 50);
+  assert.equal(isFinalist(50), true);
+  assert.equal(isFinalist(49.5), false);
+  assert.equal(isFinalist(''), false);
   assert.equal(isFinalist(50.5), true);
   assert.equal(isFinalist(51), true);
   assert.equal(isFinalist(100), true);

@@ -78,7 +78,7 @@ const readJson = (s) => {
 // Participants visible to this e-mail. Only what the cabinet shows — no phones, IIN or teacher data.
 async function participants(db, email) {
   const list = readJson(await db.get(key.people(email)));
-  // `final` (score above the threshold in subjects.js) is derived here, not stored, so changing the
+  // `final` (score at or above the threshold in subjects.js) is derived here, not stored, so changing the
   // threshold needs no re-import. An unknown subject is left empty: the page then shows no certificate for it.
   return Array.isArray(list)
     ? list.map((p) => ({ ...p, subject: SUBJECTS.includes(p.subject) ? p.subject : '', final: isFinalist(p.score) }))

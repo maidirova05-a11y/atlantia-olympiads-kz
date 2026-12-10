@@ -4,8 +4,8 @@
 
 const SUBJECTS = ['math', 'physics', 'chemistry', 'informatics', 'biology'];
 
-// A score strictly above this passes to the world final (50 itself does not).
-const FINAL_SCORE_ABOVE = 50;
+// This score or higher passes to the world final (50 itself passes).
+const FINAL_SCORE_MIN = 50;
 
 // Registration sheet wording → key: «Математика», «математика», «Биология (3-6 сынып / класс)», «Информатика» …
 // Kazakh names are accepted too. Returns '' for anything that is not a known subject.
@@ -19,6 +19,6 @@ function subjectKey(text) {
   return '';
 }
 
-const isFinalist = (score) => Number(score) > FINAL_SCORE_ABOVE;
+const isFinalist = (score) => Number(score) >= FINAL_SCORE_MIN;
 
-module.exports = { SUBJECTS, FINAL_SCORE_ABOVE, subjectKey, isFinalist };
+module.exports = { SUBJECTS, FINAL_SCORE_MIN, subjectKey, isFinalist };
