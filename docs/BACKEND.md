@@ -3,68 +3,19 @@
 Same layout and rules in atlantia-olympiads-kz and fibonacci-olympiads-kz. Only `api/_lib/site.js` differs
 (origin allow-list, default pipeline, deal title, source text). Keep every other file identical in both repos.
 
-## Layout
+## Consultation requests
 
-| File | Role |
-|---|---|
-| `api/lead.js` | Endpoint: HTTP flow only (method, origin/CORS, content type, size, honeypot, rate limit, call, respond) |
-| `api/_lib/validate.js` | Input validation and sanitising (the only place that reads the request body fields) |
-| `api/_lib/env.js` | Env validation, loaded lazily, never logs values |
-| `api/_lib/bitrix.js` | The only module that talks to the CRM |
-| `api/_lib/leads-db.js` | Optional Postgres copy of every lead (off without `DATABASE_URL`) |
-| `api/_lib/ratelimit.js`, `http.js`, `log.js` | Shared helpers |
-| `api/_lib/site.js` | Per-site config |
+This site does not receive applications itself. The «Получить консультацию» form and the registration form post straight to the AZ Group API
+(`https://www.azgroup.kz/api/leads` and `/api/olympiad`), which stores them in its database on a server in Kazakhstan. Nothing is copied to a CRM.
+The old `leads` table (`db/migrations/001_leads.sql`) is no longer written to; export what it holds before dropping it.
 
-Files starting with `_` are not exposed as routes by Vercel. New endpoints: one file in `api/`, reuse `_lib`.
-## Database (optional, self-hosted Docker only)
+## Layout and rules
 
-On Vercel there is no database: `DATABASE_URL` is unset and `leads-db.js` does nothing. In the Docker setup (`compose.yaml`) a Postgres container
-stores a copy of every lead **before** the CRM call, so a lead survives a CRM outage:
+`api/results/*` are the only endpoints; shared helpers live in `api/_lib` (`ratelimit.js`, `http.js`, `log.js`, per-site `site.js`).
+Files starting with `_` are not exposed as routes. Never log names, e-mails or raw IPs; secrets only in env vars.
 
-- Table `leads` (`db/migrations/001_leads.sql`): name, phone, question, lang, page, referrer, utm, origin, `ip_hash` (12-char hash, never the address), `crm_status` (`pending` / `ok` / `failed`), `crm_id`, `crm_error`.
-- `server/migrate.cjs` applies `db/migrations/*.sql` in order, once each (`schema_migrations`), before the server starts. New schema changes = a new numbered file.
-- `leads-db.js` uses parameterised queries only, a 1.5 s timeout, and never fails or delays the response beyond that: errors are logged with the SQLSTATE code only (no values). The response contract is unchanged (a failed CRM call still returns 502; the lead stays in the table as `failed`).
-- Not-yet-delivered leads: `select id, created_at, name, phone, crm_error from leads where crm_status <> 'ok' order by id;`
-- The database is not published outside the compose network. Backup/restore: `azhost backup` / `azhost db-import` (see az-group-projects `deploy/azhost`).
-- Leads contain personal data (name, phone): keep them on a server in Kazakhstan, delete when no longer needed, and mention it in the privacy policy.
-
-## Rules
-
-- Methods: `POST` and `OPTIONS` only. `Cache-Control: no-store` on every response.
-- CORS and CSRF: `Origin` is required and must match `site.originPattern` (production hosts, this project's Vercel previews, localhost), otherwise 403. Allowed origin is echoed with `Vary: Origin`.
-- Body: `application/json` only (415), max 16 KB (413), must be a JSON object (400).
-- Validation: every field is type-checked, stripped of control characters and length-capped. Unknown fields are ignored. Only `http(s)` URLs are kept.
-- Spam: hidden `website` honeypot (silent `200`), 5 requests / 10 min per address, same phone once per minute (429 + `Retry-After`). Limits are per process (per warm instance on Vercel — best effort; for a hard cap there add a Vercel Firewall rate-limit rule; in Docker it is a single process). A failed CRM call frees the phone slot.
-- Errors: always `{ "ok": false, "error": "<code>", "field"?: "...", "requestId": "..." }`; success is `{ "ok": true }`. The browser relies only on `ok` and `error`.
-
-| Status | `error` | Meaning |
-|---|---|---|
-| 400 | `bad_request`, `name`, `phone` | malformed body / invalid field |
-| 403 | `forbidden` | origin missing or not allowed |
-| 405 | `method_not_allowed` | |
-| 413 | `too_large` | |
-| 415 | `unsupported_media_type` | |
-| 429 | `rate_limited` | |
-| 500 | `config`, `internal` | invalid env, unexpected error |
-| 502 / 504 | `crm`, `crm_timeout` | Bitrix24 failed / timed out (4.5 s per call; `maxDuration` 15 s) |
-
-- Logging: one JSON line per event (`level`, `msg`, `id`, `t`, ...). `id` equals the `X-Request-Id` response header. Never log names, phones, free text, the webhook URL or raw IPs (a 12-char hash is used).
-- Secrets: only in Vercel env vars. Webhook value is checked for shape, never echoed.
-
-## Environment
-
-`BITRIX_WEBHOOK_URL` (required, secret, `https://<portal>.bitrix24.kz/rest/<user>/<code>/`);
-optional `BITRIX_DEAL_CATEGORY_ID` (digits or `lead`), `BITRIX_DEAL_STAGE_ID`, `BITRIX_STATUS_ID`,
-`BITRIX_SOURCE_ID`, `BITRIX_ASSIGNED_BY_ID` (digits). An invalid value returns 500 `config` and logs the variable name.
-Docker only: `DATABASE_URL` is set by `compose.yaml` (do not put it in `docker.env`).
-
-## Tests
-
-`npm test` (Node 20+) runs `test/lead.test.js` and `test/leads-db.test.js` with a mocked `fetch` and a fake database pool; no real CRM or database is used.
-
-## Docker (own server)
-
-`docker compose up -d --build` (see `compose.yaml`): site + functions via `server/index.cjs`, plus Postgres. Port `127.0.0.1:3106`; HTTPS and the public domain come from the reverse proxy (nginx/Caddy). In-memory rate limits are per process, which in a single container is a real limit (unlike Vercel instances).
+`npm test` (Node 20+) runs the tests with a mocked `fetch`. Docker: `docker compose up -d --build` (see `compose.yaml`), port `127.0.0.1:3106`;
+HTTPS and the public domain come from the reverse proxy.
 
 ## Results cabinet (`api/results/*`)
 
@@ -112,7 +63,7 @@ results, account and pending code are deleted. Without the Upstash env the impor
 
 ## Tests
 
-`npm test` (Node 20+, no dependencies) runs `test/lead.test.js`, `test/leads-db.test.js` and `test/results.test.js` with a mocked `fetch`, a temp-file store (or Postgres with `TEST_DATABASE_URL`), a fake lead-DB pool and a captured mailer; no real CRM, Redis or mail is called.
+`npm test` (Node 20+, no dependencies) runs `test/results.test.js` with a mocked `fetch`, a temp-file store (or Postgres with `TEST_DATABASE_URL`) and a captured mailer; no real Redis or mail is called.
 
 ## Own server (Docker + Postgres)
 
@@ -121,14 +72,12 @@ HTTPS and the public domain come from the reverse proxy (nginx/Caddy). Everythin
 `DATABASE_URL` is set by `compose.yaml`; secrets go to `docker.env` (copy `docker.env.example`).
 
 - `server/migrate.cjs` applies `db/migrations/*.sql` in order, once each (`schema_migrations`), before the server starts. Schema changes = a new numbered file.
-- **Leads** (`001_leads.sql`, `leads-db.js`): a copy of every lead is saved before the CRM call, so it survives a CRM outage. Columns: name, phone, question, lang, page, referrer, utm, origin, `ip_hash` (12-char hash, never the address), `crm_status` (`pending` / `ok` / `failed`), `crm_id`, `crm_error`.
-  Parameterised queries only, 1.5 s timeout, errors logged by SQLSTATE code only. The response contract is unchanged (a failed CRM call still returns 502; the lead stays as `failed`).
-  Undelivered leads: `select id, created_at, name, phone, crm_error from leads where crm_status <> 'ok' order by id;`
+- **Leads** (`001_leads.sql`): old table, no longer written to (applications go to the AZ Group API). Export what it holds before dropping it.
 - **Results cabinet** (`002_kv.sql`, `store.js` → `pgStore`): the same six operations as the Redis store (`get`, `set`, `del`, `setnx`, `incr`, `ttl`) on table `kv(k, v, expires_at)`;
   expired rows count as absent, `setnx`/`incr` are single atomic statements, the `incr` window is fixed from the first hit, `set` clears the TTL — exactly like Redis. Env: `RESULTS_SESSION_SECRET`, `RESEND_API_KEY`, `MAIL_FROM` (the letters are still sent by Resend).
 - Loading results into the container: `docker compose cp "Результаты.xlsx" app:/tmp/r.xlsx` then `docker compose exec app node scripts/import-results.mjs /tmp/r.xlsx` (add `--dry` first). It writes to Postgres because `DATABASE_URL` is set. With `azhost`: `cd /opt/apps/<name> && docker compose -p <name> exec app …`.
 - Moving data from Upstash Redis: re-run the import from the original results sheet (accounts/passwords are created again by parents via the e-mail code); nothing else needs migrating.
-- Personal data (children's names, scores, parents' e-mails, lead phones) lives only in this database: keep the server in Kazakhstan, restrict access, back it up (`azhost backup`), delete what is no longer needed and describe it in the privacy policy.
+- Personal data (children's names, scores, parents' e-mails) lives only in this database: keep the server in Kazakhstan, restrict access, back it up (`azhost backup`), delete what is no longer needed and describe it in the privacy policy.
 - Tests on Postgres: `TEST_DATABASE_URL=postgres://… npm test` (apply `server/migrate.cjs` first) runs the whole results suite and `test/kv-pg.test.js` on the real store.
 
 Subjects and the world final: the import maps the sheet's «Предмет» to `math | physics | chemistry | informatics | biology` (`api/_lib/subjects.js`; any other subject is skipped and listed). The API adds `final` = score **50 or more** (`FINAL_SCORE_MIN`), which the page turns into the congratulation on reaching the world final; changing the threshold needs no re-import. Server import: `docker compose exec app node scripts/import-results.mjs <file.xlsx>` (copy the file into the container first); `--add "ФИО|email|балл|предмет"` adds a test participant. A re-import replaces everything, so repeat or drop `--add`.
