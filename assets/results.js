@@ -50,14 +50,14 @@
   };
   const NAV={ru:{n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},kk:{n_subj:'Пәндер',n_robo:'Робототехника',n_doc:'Ереже',n_res:'Нәтижелер',n_stages:'Кезеңдер',n_format:'Формат',n_prizes:'Жүлделер',n_faq:'Сұрақтар'},en:{n_subj:'Subjects',n_robo:'Robotics',n_doc:'Regulations',n_res:'Results',n_stages:'Stages',n_format:'Format',n_prizes:'Prizes',n_faq:'FAQ'}};
   for(const k in NAV)Object.assign(UI[k],NAV[k]);
-  // Subject names (the certificate design follows the subject key from the API) and the world-final notice (score above 50).
+  // Subject names (the certificate design follows the subject key from the API) and the world-final notice (score 50 or more).
   const EXTRA={
     ru:{subject:'Предмет',subj:{math:'Математика',physics:'Физика',chemistry:'Химия',informatics:'Информатика',biology:'Биология'},
-      finalTitle:'Поздравляем с выходом в мировой финал!',finalText:'Результат выше 50 баллов открывает путь в мировой финал олимпиады Atlantia.',nocert:'Сертификат для этого предмета пока недоступен. Напишите организаторам в WhatsApp.'},
+      finalTitle:'Поздравляем с выходом в мировой финал!',finalText:'Результат от 50 баллов открывает путь в мировой финал олимпиады Atlantia.',nocert:'Сертификат для этого предмета пока недоступен. Напишите организаторам в WhatsApp.'},
     kk:{subject:'Пән',subj:{math:'Математика',physics:'Физика',chemistry:'Химия',informatics:'Информатика',biology:'Биология'},
-      finalTitle:'Әлемдік финалға шыққаныңызбен құттықтаймыз!',finalText:'50 баллдан жоғары нәтиже Atlantia олимпиадасының әлемдік финалына жол ашады.',nocert:'Бұл пән бойынша сертификат әзірге қолжетімсіз. Ұйымдастырушыларға WhatsApp арқылы жазыңыз.'},
+      finalTitle:'Әлемдік финалға шыққаныңызбен құттықтаймыз!',finalText:'50 және одан жоғары балл Atlantia олимпиадасының әлемдік финалына жол ашады.',nocert:'Бұл пән бойынша сертификат әзірге қолжетімсіз. Ұйымдастырушыларға WhatsApp арқылы жазыңыз.'},
     en:{subject:'Subject',subj:{math:'Maths',physics:'Physics',chemistry:'Chemistry',informatics:'Computer Science',biology:'Biology'},
-      finalTitle:'Congratulations on reaching the World Final!',finalText:'A score above 50 points opens the way to the Atlantia world final.',nocert:'The certificate for this subject is not available yet. Please message the organisers on WhatsApp.'}
+      finalTitle:'Congratulations on reaching the World Final!',finalText:'A score of 50 points or more opens the way to the Atlantia world final.',nocert:'The certificate for this subject is not available yet. Please message the organisers on WhatsApp.'}
   };
   for(const k in EXTRA)Object.assign(UI[k],EXTRA[k]);
 
