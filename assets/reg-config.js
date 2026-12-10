@@ -1,8 +1,9 @@
 // Настройки регистрации Atlantia (страница /register, логика — assets/register.js, общий с fibonacci-olympiads-kz).
-// ⚠ Поля анкет предметов и международного этапа — ЧЕРНОВИК: окончательный список пришлёт мс Кристи; тексты оферт — мс Айжан.
+// ⚠ Поля анкеты предметов — ЧЕРНОВИК: окончательный список пришлёт мс Кристи.
+// Международный этап и мировой финал Atlantia — регистрация и оплата на kz.atlantiaolympiad.com (stages[].url), здесь анкеты нет.
 // Анкета республиканского отбора по робототехнике (ROBOTICS_SELECTION) — по «Анкете заявки Atlantia» и Положению
 // (страница /robotics-polozhenie): одна анкета — одна команда в одной категории.
-// Как поменять: поля — массивы REPUBLIC / INTERNATIONAL / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
+// Как поменять: поля — массивы REPUBLIC / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
 // type: text | tel | email | date | select | checks | textarea; core: participantName | phone | email — обязательные
 // поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке).
 // Оплата: pay.url (kaspi: true — оплата AZ GROUP через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
@@ -12,7 +13,8 @@
 // type:'receipt' — чек об оплате прямо в анкете; type:'number'; when:{key,value} — поле видно при выбранном значении;
 // maxAgeYears у даты; from/until — срок приёма анкет (время Астаны); truth — галочка «сведения достоверны»;
 // crossBorder — согласие на передачу данных иностранному организатору; team — текст согласия для руководителя команды;
-// steps — свои подписи шагов наверху (4 шт.); name(values) — что показывать в админке вместо ФИО участника; stages[].byTrack — своё название этапа у направления.
+// steps — свои подписи шагов наверху (4 шт.); name(values) — что показывать в админке вместо ФИО участника; stages[].byTrack — своё название этапа у направления;
+// stages[].url (+ note) — этап регистрируется на другом сайте: вместо анкеты пояснение и кнопка-ссылка.
 // Сервер AZ Group тоже требует их для робототехники Atlantia (CERTIFICATE_FLOWS в shared/schemas.ts) — менять вместе.
 // После правки: node scripts/version-assets.mjs
 (function(){
@@ -22,7 +24,6 @@
   const LANGS=[t('Русский','Орыс тілі','Russian'),t('Казахский','Қазақ тілі','Kazakh'),t('Английский','Ағылшын тілі','English')];
 
   const name={key:'participant_name',core:'participantName',type:'text',required:true,max:160,auto:'off',label:t('ФИО участника','Қатысушының аты-жөні','Participant’s full name')};
-  const nameLatin={key:'participant_name',core:'participantName',type:'text',required:true,max:160,auto:'off',label:t('ФИО участника латиницей (как в паспорте)','Қатысушының аты-жөні латынша (төлқұжаттағыдай)','Participant’s full name (as in the passport)')};
   const birth={key:'birth_date',type:'date',required:true,label:t('Дата рождения участника','Қатысушының туған күні','Participant’s date of birth')};
   const grade={key:'grade',type:'select',required:true,options:GRADES,label:t('Класс','Сынып','Grade')};
   const school={key:'school',type:'text',required:true,max:200,label:t('Школа','Мектеп','School')};
@@ -33,10 +34,6 @@
   const phone={key:'phone',core:'phone',type:'tel',required:true,auto:'tel',placeholder:t('+7 (___) ___-__-__'),label:t('Телефон родителя (WhatsApp)','Ата-ананың телефоны (WhatsApp)','Parent’s phone (WhatsApp)')};
   const email={key:'email',core:'email',type:'email',required:true,max:200,auto:'email',label:t('E-mail для результатов и сертификата','Нәтижелер мен сертификатқа арналған e-mail','E-mail for results and the certificate')};
   const comment={key:'comment',type:'textarea',max:1000,label:t('Комментарий (необязательно)','Пікір (міндетті емес)','Comment (optional)')};
-  const finalCountry={key:'final_country',type:'select',required:true,options:[t('Турция (январь 2027)','Түркия (2027 ж. қаңтар)','Turkey (January 2027)'),t('Испания (май 2027)','Испания (2027 ж. мамыр)','Spain (May 2027)')],label:t('Страна мирового финала','Әлемдік финал елі','World final country')};
-  const finalSubjects={...subjects,key:'final_subjects',hint:t('Предметы, по которым участник прошёл в мировой финал','Қатысушы әлемдік финалға өткен пәндер','Subjects in which the participant qualified for the world final')};
-  const code={key:'participant_code',type:'text',max:40,label:t('Код участника республиканского этапа (если есть)','Республикалық кезеңдегі қатысушы коды (болса)','National round participant code (if any)')};
-  const team={key:'team',type:'text',max:120,label:t('Название команды (если есть)','Команда атауы (болса)','Team name (if any)')};
 
   /* ── Республиканский отбор по робототехнике ─────────────────────── */
   const REGIONS=[t('Астана'),t('Алматы'),t('Шымкент'),
@@ -98,7 +95,7 @@
         {key:'discipline',type:'text',required:true,max:160,label:t('Категория (дисциплина) соревнования','Жарыстың санаты (пәні)','Competition category (discipline)')},
         {key:'place',type:'select',required:true,options:PLACES,label:t('Занятое место','Алған орны','Place')}]},
     {section:t('5. Оплата участия в Отборе','5. Іріктеуге қатысу төлемі','5. Selection fee')},
-    {key:'receipt',type:'receipt',required:true,label:t('Чек (квитанция) об оплате участия в Отборе — 15 000 ₸','Іріктеуге қатысу төлемінің түбіртегі — 15 000 ₸','Payment receipt for the Selection — 15,000 ₸'),
+    {key:'receipt',type:'receipt',required:true,label:t('Чек (квитанция) об оплате участия в Отборе — 15 000 ₸ с команды','Іріктеуге қатысу төлемінің түбіртегі — командадан 15 000 ₸','Payment receipt for the Selection — 15,000 ₸ per team'),
       hint:t('Оплатите участие через Kaspi (кнопка ниже), в комментарии к платежу укажите название команды. Затем прикрепите скриншот или PDF чека — он загрузится вместе с анкетой.',
         'Қатысуды Kaspi арқылы төлеңіз (төмендегі батырма), төлемге пікірде команда атауын көрсетіңіз. Содан кейін түбіртектің скриншотын немесе PDF-ін тіркеңіз — ол сауалнамамен бірге жүктеледі.',
         'Pay via Kaspi (button below) and put the team name in the payment comment. Then attach a screenshot or PDF of the receipt — it will be uploaded together with the form.')},
@@ -109,11 +106,8 @@
   ];
 
   const REPUBLIC=[name,birth,grade,school,city,lang,subjects,parent,phone,email,comment];
-  const INTERNATIONAL=[nameLatin,birth,grade,school,city,finalSubjects,finalCountry,code,parent,phone,email,comment];
-  const ROBOTICS_INTERNATIONAL=[nameLatin,birth,grade,school,city,team,code,parent,phone,email,comment];
 
   const KASPI={url:'https://kaspi.kz/pay/CoursesUniversal?subservice_id=22083&region_id=19&started_from=share',kaspi:true};
-  const PARTNER={url:''}; // ссылка на оплату на сайте организатора в Европе — вставить, когда пришлют
 
   window.REG_CONFIG={
     site:'atlantia',
@@ -127,12 +121,12 @@
     ],
     stages:[
       {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата — AZ GROUP через Kaspi','Қазақстан қалаларында күндізгі. Төлем — AZ GROUP, Kaspi арқылы','In person in Kazakhstan. Payment to AZ GROUP via Kaspi'),
-        byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ via Kaspi')}}},
-      {id:'international',name:t('Международный этап (мировой финал)','Халықаралық кезең (әлемдік финал)','International round (world final)'),desc:t('Для прошедших в финал. Регистрация и оплата — организатору в Европе','Финалға өткендерге. Тіркеу және төлем — Еуропадағы ұйымдастырушыға','For finalists. Registration and payment to the organiser in Europe')},
+        byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ per team via Kaspi')}}},
+      {id:'international',name:t('Международный этап (мировой финал)','Халықаралық кезең (әлемдік финал)','International round (world final)'),desc:t('Регистрация и оплата — на сайте kz.atlantiaolympiad.com','Тіркеу және төлем — kz.atlantiaolympiad.com сайтында','Registration and payment on kz.atlantiaolympiad.com'),
+        url:'https://kz.atlantiaolympiad.com/',note:t('Регистрация на международный этап и мировой финал, а также оплата проходят на официальном сайте олимпиады kz.atlantiaolympiad.com. На этом сайте — только республиканский этап.','Халықаралық кезеңге және әлемдік финалға тіркелу мен төлем олимпиаданың ресми сайтында — kz.atlantiaolympiad.com. Бұл сайтта тек республикалық кезең.','Registration and payment for the international round and the world final are on the official olympiad website kz.atlantiaolympiad.com. This site handles the national round only.')},
     ],
     flows:{
       'subjects:republic':{fields:REPUBLIC,pay:KASPI,offer:{id:'atlantia-republic-2026',url:'/oferta'}},
-      'subjects:international':{fields:INTERNATIONAL,pay:PARTNER,offer:{id:'atlantia-international-draft',url:''}},
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
@@ -148,7 +142,6 @@
           'Команда деректерін (жетекші мен қатысушылардың аты-жөні, сыныбы, команда мен ұйым атауы, жетекшінің байланыс деректері) Еуразиялық чемпионатқа тіркеу үшін халықаралық ұйымдастырушы Atlantia International STEM Olympiad-қа, оның ішінде Қазақстан Республикасының шегінен тыс жерге беруге келісім беремін (ҚР «Дербес деректер және оларды қорғау туралы» Заңының 16-бабы).',
           'I consent to the transfer of the team’s data (names of the leader and participants, grades, team and organisation names, the leader’s contact details) to the international organiser Atlantia International STEM Olympiad for registration for the Eurasian Championship, including outside the Republic of Kazakhstan (Article 16 of the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”).'),
         another:t('Подать анкету ещё одной команды','Тағы бір команданың сауалнамасын беру','Submit a form for another team')},
-      'robotics:international':{fields:ROBOTICS_INTERNATIONAL,pay:PARTNER,offer:{id:'atlantia-robotics-international-draft',url:''},certs:true},
     },
     nav:{
       ru:{n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},
