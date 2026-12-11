@@ -127,7 +127,8 @@
         url:'https://kz.atlantiaolympiad.com/',note:t('Регистрация на международный этап и мировой финал, а также оплата проходят на официальном сайте олимпиады kz.atlantiaolympiad.com. На этом сайте — только республиканский этап.','Халықаралық кезеңге және әлемдік финалға тіркелу мен төлем олимпиаданың ресми сайтында — kz.atlantiaolympiad.com. Бұл сайтта тек республикалық кезең.','Registration and payment for the international round and the world final are on the official olympiad website kz.atlantiaolympiad.com. This site handles the national round only.')},
     ],
     flows:{
-      'subjects:republic':{fields:REPUBLIC,pay:KASPI,offer:{id:'atlantia-republic-2026',url:'/oferta'}},
+      // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
+      'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-republic-2026',url:'/oferta'}},
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
