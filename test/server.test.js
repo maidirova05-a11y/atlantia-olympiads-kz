@@ -21,6 +21,7 @@ const get = (p, init) => fetch(base + p, { redirect: 'manual', ...init });
 test('pages and clean URLs', async () => {
   assert.equal((await get('/')).status, 200);
   assert.equal((await get('/oferta')).status, 200);
+  assert.equal((await get('/robotics-oferta')).status, 200);
   const r = await get('/oferta.html');
   assert.equal(r.status, 308);
   assert.equal(new URL(r.headers.get('location'), base).pathname, '/oferta');

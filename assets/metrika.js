@@ -25,7 +25,7 @@ const YM_ID=113420525;
     else if(a.matches('[data-soc]'))goal(a.dataset.soc+'_click');
     else if(a.matches('[data-trial]'))goal('trial_tasks_open');
     else if(a.matches('[data-dl]'))goal('regulations_pdf_'+a.dataset.dl);
-    else if(href==='/oferta')goal('offer_open');
+    else if(href==='/oferta'||href==='/robotics-oferta')goal('offer_open');
     else if(href==='/polozhenie')goal('regulations_open');
     else if(href.startsWith('mailto:'))goal('email_click');
     else if(a.matches('.vid-play'))goal('video_play');

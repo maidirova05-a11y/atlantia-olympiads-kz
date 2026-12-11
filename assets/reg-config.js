@@ -5,7 +5,8 @@
 // (страница /robotics-polozhenie): одна анкета — одна команда в одной категории.
 // Как поменять: поля — массивы REPUBLIC / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
 // type: text | tel | email | date | select | checks | textarea; core: participantName | phone | email — обязательные
-// поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке).
+// поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке);
+// у каждого направления своя: предметы — /oferta, робототехника — /robotics-oferta; offer.more — ещё ссылки (Положение).
 // Оплата: pay.url (kaspi: true — оплата AZ GROUP через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
 // certs: true — в анкете обязательный раздел «Сертификаты об участии в соревнованиях» (1–5 фото/сканов, JPG/PNG/PDF);
 // если в анкете есть блок type:'group' с cert:true (призовые места), файл прикладывается к каждой записи блока.
@@ -27,6 +28,9 @@
   // Категория вместо класса: участник выбирает свою возрастную категорию.
   const CATEGORIES_BY_GRADE=[['1','3–4'],['2','5–6'],['3','7–8'],['4','9–10'],['5','11–12']].map(([n,g])=>t('Категория '+n+' ('+g+' классы)',n+'-санат ('+g+' сыныптар)','Category '+n+' (grades '+g+')'));
   const grade={key:'category',type:'select',required:true,options:CATEGORIES_BY_GRADE,label:t('Категория','Санат','Category')};
+  // Класс — только из классов выбранной категории («Категория 1 (3–4 классы)» → 3 или 4 класс); поле появляется после выбора категории.
+  const classOf=v=>{const m=/\((\d+)–(\d+)/.exec(v.category||'');if(!m)return [];const out=[];for(let g=+m[1];g<=+m[2];g++)out.push(t(g+' класс',g+' сынып','Grade '+g));return out};
+  const klass={key:'grade',type:'select',required:true,options:classOf,label:t('Класс','Сынып','Grade')};
   const school={key:'school',type:'text',required:true,max:200,label:t('Школа','Мектеп','School')};
   const city={key:'city',type:'text',required:true,max:80,label:t('Город','Қала','City')};
   const lang={key:'olympiad_lang',type:'select',required:true,options:LANGS,label:t('Язык выполнения заданий','Тапсырмаларды орындау тілі','Language of the tasks')};
@@ -59,6 +63,9 @@
     t('9–10 классы — Innovators','9–10 сыныптар — Innovators','Grades 9–10 — Innovators'),
     t('11–12 классы — Future Architects','11–12 сыныптар — Future Architects','Grades 11–12 — Future Architects')];
   const MEMBER_GRADES=[t('Детский сад','Балабақша','Kindergarten'),...Array.from({length:12},(_,i)=>t((i+1)+' класс',(i+1)+' сынып','Grade '+(i+1)))];
+  // Класс участника — в пределах возрастной группы команды (как класс по категории в анкете предметов): индексы в MEMBER_GRADES (0 — детский сад).
+  const AGE_GRADES=[[0,0],[1,2],[3,4],[5,6],[7,8],[9,10],[11,12]];
+  const memberGrades=v=>{const i=AGE_GROUPS.findIndex(o=>o.ru===v.age_group);return i<0?MEMBER_GRADES:MEMBER_GRADES.slice(AGE_GRADES[i][0],AGE_GRADES[i][1]+1)};
   const PLACES=[t('1 место','1-орын','1st place'),t('2 место','2-орын','2nd place'),t('3 место','3-орын','3rd place')];
 
   const ROBOTICS_SELECTION=[
@@ -74,13 +81,14 @@
     {key:'organization',type:'text',required:true,max:200,label:t('Организация (школа, клуб, центр)','Ұйым (мектеп, клуб, орталық)','Organisation (school, club, centre)')},
     {key:'category',type:'select',required:true,wide:true,options:CATEGORIES,label:t('Категория на Евразийском чемпионате','Еуразиялық чемпионаттағы санат','Category at the Eurasian Championship'),
       hint:t('Одна анкета — одна команда в одной категории. Для другой команды или категории подайте отдельную анкету.','Бір сауалнама — бір санаттағы бір команда. Басқа команда немесе санат үшін бөлек сауалнама беріңіз.','One form — one team in one category. For another team or category, submit a separate form.')},
-    {key:'age_group',type:'select',required:true,wide:true,options:AGE_GROUPS,label:t('Возрастная группа команды','Команданың жас тобы','Team age group')},
+    {key:'age_group',type:'select',required:true,wide:true,options:AGE_GROUPS,label:t('Возрастная группа команды','Команданың жас тобы','Team age group'),
+      hint:t('Класс каждого участника выбирается в пределах этой группы.','Әр қатысушының сыныбы осы топ шегінде таңдалады.','Each participant’s grade is chosen within this group.')},
     {section:t('3. Состав команды','3. Команда құрамы','3. Team members')},
     {key:'members',type:'group',min:1,max:5,size:teamSize,label:t('Участники команды','Команда қатысушылары','Team members'),item:t('Участник','Қатысушы','Participant'),
       count:t('Количество участников'),add:t('Добавить участника','Қатысушы қосу','Add a participant'),
       hint:t('RB14, RB16–RB19 — от 3 до 5 участников; остальные категории — от 1 до 5 (по регламенту категории).','RB14, RB16–RB19 — 3-тен 5-ке дейін қатысушы; басқа санаттар — 1-ден 5-ке дейін (санат регламенті бойынша).','RB14, RB16–RB19 — 3 to 5 participants; other categories — 1 to 5 (according to the category rules).'),
       fields:[{key:'name',type:'text',required:true,max:160,auto:'off',label:t('ФИО участника','Қатысушының аты-жөні','Participant’s full name')},
-        {key:'grade',type:'select',required:true,options:MEMBER_GRADES,label:t('Класс или возрастная группа','Сынып немесе жас тобы','Grade or age group')}]},
+        {key:'grade',type:'select',required:true,options:memberGrades,label:t('Класс или возрастная группа','Сынып немесе жас тобы','Grade or age group')}]},
     {section:t('4. Подтверждение призового места','4. Жүлделі орынды растау','4. Prize place confirmation'),
       intro:t('Укажите не менее одного призового места (1, 2 или 3), занятого командой или её участниками за последние 2 года, и приложите к каждому сертификат или диплом команды или тренера (п. 7.2–7.4 Положения).',
         'Команда немесе оның қатысушылары соңғы 2 жылда иеленген кемінде бір жүлделі орынды (1, 2 немесе 3) көрсетіп, әрқайсысына команданың немесе жаттықтырушының сертификатын не дипломын тіркеңіз (Ереженің 7.2–7.4-тармақтары).',
@@ -106,7 +114,7 @@
       hint:t('Необязательно. Евразийский чемпионат — 16–20 января 2027 года, Анталья (Турция).','Міндетті емес. Еуразиялық чемпионат — 2027 жылғы 16–20 қаңтар, Анталья (Түркия).','Optional. The Eurasian Championship takes place on 16–20 January 2027 in Antalya (Turkey).')},
   ];
 
-  const REPUBLIC=[name,birth,grade,school,city,lang,subjects,parent,phone,email,comment];
+  const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
 
   const KASPI={url:'https://kaspi.kz/pay/CoursesUniversal?subservice_id=22083&region_id=19&started_from=share',kaspi:true};
 
@@ -128,17 +136,19 @@
     ],
     flows:{
       // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
-      'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-republic-2026',url:'/oferta'}},
+      'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-subjects-offer-2026-10-02',url:'/oferta'}},
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
         // Чек прикладывается в самой анкете (раздел 5), вместо оферты — Положение и согласия.
         steps:[t('Этап','Кезең','Stage'),t('Анкета и оплата','Сауалнама және төлем','Form & payment'),t('Согласия','Келісімдер','Consents'),t('Готово','Дайын','Done')],
         name:v=>'Команда «'+String(v.team||'').trim()+'» — '+String(v.leader_name||'').trim(),
-        offer:{id:'atlantia-robotics-selection-2026',url:'/robotics-polozhenie',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
-          read:t('Прочитайте Положение о республиканском отборе: категории, требования к призовым местам, сроки и оплата.','Республикалық іріктеу туралы ережемен танысыңыз: санаттар, жүлделі орындарға қойылатын талаптар, мерзімдер және төлем.','Read the Regulations on the national selection: categories, prize place requirements, deadlines and fees (in Russian).'),
-          open:t('Открыть Положение','Ережені ашу','Open the Regulations'),
-          accept:t('Я ознакомлен(а) с Положением об Отборе и принимаю его условия.','Іріктеу туралы ережемен таныстым және оның шарттарын қабылдаймын.','I have read the Regulations on the Selection and accept their terms.')},
+        // Своя оферта робототехники (/robotics-oferta); Положение — её неотъемлемая часть (п. 1.3 оферты).
+        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
+          read:t('Прочитайте публичную оферту об участии в республиканском отборе по робототехнике и Положение об Отборе: условия, оплата, возврат, категории и требования к призовым местам.','Робототехника бойынша республикалық іріктеуге қатысу туралы жария офертамен және Іріктеу туралы ережемен танысыңыз: шарттар, төлем, қайтару, санаттар және жүлделі орындарға қойылатын талаптар.','Read the public offer for the national robotics selection and the Regulations on the Selection: terms, payment, refunds, categories and prize place requirements (in Russian and Kazakh).'),
+          open:t('Открыть публичную оферту','Жария офертаны ашу','Open the public offer'),
+          more:[{url:'/robotics-polozhenie',open:t('Открыть Положение','Ережені ашу','Open the Regulations')}],
+          accept:t('Я ознакомлен(а) с публичной офертой и Положением об Отборе и принимаю их условия.','Жария офертамен және Іріктеу туралы ережемен таныстым және олардың шарттарын қабылдаймын.','I have read the public offer and the Regulations on the Selection and accept their terms.')},
         truth:t('Подтверждаю достоверность сведений в анкете и подлинность приложенных документов.','Сауалнамадағы мәліметтердің дұрыстығын және тіркелген құжаттардың түпнұсқалығын растаймын.','I confirm that the information in the form is accurate and the attached documents are genuine.'),
         crossBorder:t('Даю согласие на передачу данных команды (ФИО руководителя и участников, класс, название команды и организации, контакты руководителя) международному организатору Atlantia International STEM Olympiad для регистрации на Евразийский чемпионат, в том числе за пределы Республики Казахстан (ст. 16 Закона РК «О персональных данных и их защите»).',
           'Команда деректерін (жетекші мен қатысушылардың аты-жөні, сыныбы, команда мен ұйым атауы, жетекшінің байланыс деректері) Еуразиялық чемпионатқа тіркеу үшін халықаралық ұйымдастырушы Atlantia International STEM Olympiad-қа, оның ішінде Қазақстан Республикасының шегінен тыс жерге беруге келісім беремін (ҚР «Дербес деректер және оларды қорғау туралы» Заңының 16-бабы).',

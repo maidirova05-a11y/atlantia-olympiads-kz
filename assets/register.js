@@ -225,7 +225,17 @@
   const getV=(f,ctx)=>ctx?ctx.row[f.key]:S.values[f.key];
   const putV=(f,ctx,v)=>{if(ctx)ctx.row[f.key]=v;else S.values[f.key]=v};
   // when:{key,value} — поле видно, только когда в другом поле выбрано это значение (например, статус «Другое»).
-  const shown=f=>!f.when||S.values[f.when.key]===f.when.value;
+  // options может быть функцией от ответов (например, классы выбранной категории); пока вариантов нет — поле скрыто.
+  const optsOf=f=>typeof f.options==='function'?(f.options(S.values)||[]):f.options;
+  const shown=f=>(!f.when||S.values[f.when.key]===f.when.value)&&(typeof f.options!=='function'||optsOf(f).length>0);
+  // Сменился выбор, от которого зависят варианты другого поля, — сбрасываем ответ, которого больше нет в списке.
+  function dropStale(){
+    const stale=(f,v)=>typeof f.options==='function'&&v&&!optsOf(f).some(o=>o.ru===v);
+    for(const g of (flow()||{}).fields||[]){
+      if(g.type==='group'){for(const row of rowsOf(g))for(const sf of g.fields)if(stale(sf,row[sf.key]))delete row[sf.key]}
+      else if(stale(g,S.values[g.key]))delete S.values[g.key];
+    }
+  }
   const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   // maxAgeYears — дата не позже сегодняшнего дня и не раньше, чем столько лет назад.
   const dateBounds=f=>{if(!f.maxAgeYears)return null;const now=new Date(),min=new Date(now);min.setFullYear(now.getFullYear()-f.maxAgeYears);return {min:isoDay(min),max:isoDay(now)}};
@@ -245,8 +255,8 @@
     let ctl;
     if(f.type==='select'){
       // Выбор может показать или скрыть другие поля и подсказки — перерисовываем и возвращаем фокус.
-      const pick=e=>{set(e);render();const el=document.getElementById(id);if(el)el.focus()};
-      ctl=h('select',{...common,onchange:pick},h('option',{value:''},'—'),f.options.map(o=>h('option',{value:o.ru,selected:v===o.ru},L(o))));
+      const pick=e=>{set(e);dropStale();render();const el=document.getElementById(id);if(el)el.focus()};
+      ctl=h('select',{...common,onchange:pick},h('option',{value:''},'—'),optsOf(f).map(o=>h('option',{value:o.ru,selected:v===o.ru},L(o))));
     }else if(f.type==='checks'){
       const cur=new Set(Array.isArray(v)?v:[]);
       const toggle=(o,on)=>{
@@ -407,6 +417,8 @@
       h('section',{class:'r-card r-offer'},h('h2',null,offer.title?L(offer.title):T().offer),
         h('p',null,offerUrl?(offer.read?L(offer.read):T().offerRead):T().offerPending),
         offerUrl&&h('p',null,h('a',{href:offerUrl,target:'_blank',rel:'noopener'},offer.open?L(offer.open):T().offerOpen,' ↗')),
+        // offer.more: [{url, open}] — ещё документы рядом с офертой (например, Положение)
+        ...(offerUrl&&Array.isArray(offer.more)?offer.more.filter(m=>safeUrl(m.url)).map(m=>h('p',null,h('a',{href:safeUrl(m.url),target:'_blank',rel:'noopener'},L(m.open),' ↗'))):[]),
         ...consentBox('accepted','_offer','f-offer',offer.accept?L(offer.accept):T().accept),
         ...(F.truth?consentBox('truth','_truth','f-truth',L(F.truth)):[])),
       !F.certs&&pdCard,
