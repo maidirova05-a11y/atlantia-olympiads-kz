@@ -28,6 +28,9 @@
   // Категория вместо класса: участник выбирает свою возрастную категорию.
   const CATEGORIES_BY_GRADE=[['1','3–4'],['2','5–6'],['3','7–8'],['4','9–10'],['5','11–12']].map(([n,g])=>t('Категория '+n+' ('+g+' классы)',n+'-санат ('+g+' сыныптар)','Category '+n+' (grades '+g+')'));
   const grade={key:'category',type:'select',required:true,options:CATEGORIES_BY_GRADE,label:t('Категория','Санат','Category')};
+  // Класс — только из классов выбранной категории («Категория 1 (3–4 классы)» → 3 или 4 класс); поле появляется после выбора категории.
+  const classOf=v=>{const m=/\((\d+)–(\d+)/.exec(v.category||'');if(!m)return [];const out=[];for(let g=+m[1];g<=+m[2];g++)out.push(t(g+' класс',g+' сынып','Grade '+g));return out};
+  const klass={key:'grade',type:'select',required:true,options:classOf,label:t('Класс','Сынып','Grade')};
   const school={key:'school',type:'text',required:true,max:200,label:t('Школа','Мектеп','School')};
   const city={key:'city',type:'text',required:true,max:80,label:t('Город','Қала','City')};
   const lang={key:'olympiad_lang',type:'select',required:true,options:LANGS,label:t('Язык выполнения заданий','Тапсырмаларды орындау тілі','Language of the tasks')};
@@ -107,7 +110,7 @@
       hint:t('Необязательно. Евразийский чемпионат — 16–20 января 2027 года, Анталья (Турция).','Міндетті емес. Еуразиялық чемпионат — 2027 жылғы 16–20 қаңтар, Анталья (Түркия).','Optional. The Eurasian Championship takes place on 16–20 January 2027 in Antalya (Turkey).')},
   ];
 
-  const REPUBLIC=[name,birth,grade,school,city,lang,subjects,parent,phone,email,comment];
+  const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
 
   const KASPI={url:'https://kaspi.kz/pay/CoursesUniversal?subservice_id=22083&region_id=19&started_from=share',kaspi:true};
 
