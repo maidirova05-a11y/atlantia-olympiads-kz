@@ -229,7 +229,13 @@
   const optsOf=f=>typeof f.options==='function'?(f.options(S.values)||[]):f.options;
   const shown=f=>(!f.when||S.values[f.when.key]===f.when.value)&&(typeof f.options!=='function'||optsOf(f).length>0);
   // Сменился выбор, от которого зависят варианты другого поля, — сбрасываем ответ, которого больше нет в списке.
-  function dropStale(){for(const g of (flow()||{}).fields||[])if(typeof g.options==='function'&&S.values[g.key]&&!optsOf(g).some(o=>o.ru===S.values[g.key]))delete S.values[g.key]}
+  function dropStale(){
+    const stale=(f,v)=>typeof f.options==='function'&&v&&!optsOf(f).some(o=>o.ru===v);
+    for(const g of (flow()||{}).fields||[]){
+      if(g.type==='group'){for(const row of rowsOf(g))for(const sf of g.fields)if(stale(sf,row[sf.key]))delete row[sf.key]}
+      else if(stale(g,S.values[g.key]))delete S.values[g.key];
+    }
+  }
   const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   // maxAgeYears — дата не позже сегодняшнего дня и не раньше, чем столько лет назад.
   const dateBounds=f=>{if(!f.maxAgeYears)return null;const now=new Date(),min=new Date(now);min.setFullYear(now.getFullYear()-f.maxAgeYears);return {min:isoDay(min),max:isoDay(now)}};

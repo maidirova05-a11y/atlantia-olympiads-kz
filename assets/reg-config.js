@@ -63,6 +63,9 @@
     t('9–10 классы — Innovators','9–10 сыныптар — Innovators','Grades 9–10 — Innovators'),
     t('11–12 классы — Future Architects','11–12 сыныптар — Future Architects','Grades 11–12 — Future Architects')];
   const MEMBER_GRADES=[t('Детский сад','Балабақша','Kindergarten'),...Array.from({length:12},(_,i)=>t((i+1)+' класс',(i+1)+' сынып','Grade '+(i+1)))];
+  // Класс участника — в пределах возрастной группы команды (как класс по категории в анкете предметов): индексы в MEMBER_GRADES (0 — детский сад).
+  const AGE_GRADES=[[0,0],[1,2],[3,4],[5,6],[7,8],[9,10],[11,12]];
+  const memberGrades=v=>{const i=AGE_GROUPS.findIndex(o=>o.ru===v.age_group);return i<0?MEMBER_GRADES:MEMBER_GRADES.slice(AGE_GRADES[i][0],AGE_GRADES[i][1]+1)};
   const PLACES=[t('1 место','1-орын','1st place'),t('2 место','2-орын','2nd place'),t('3 место','3-орын','3rd place')];
 
   const ROBOTICS_SELECTION=[
@@ -78,13 +81,14 @@
     {key:'organization',type:'text',required:true,max:200,label:t('Организация (школа, клуб, центр)','Ұйым (мектеп, клуб, орталық)','Organisation (school, club, centre)')},
     {key:'category',type:'select',required:true,wide:true,options:CATEGORIES,label:t('Категория на Евразийском чемпионате','Еуразиялық чемпионаттағы санат','Category at the Eurasian Championship'),
       hint:t('Одна анкета — одна команда в одной категории. Для другой команды или категории подайте отдельную анкету.','Бір сауалнама — бір санаттағы бір команда. Басқа команда немесе санат үшін бөлек сауалнама беріңіз.','One form — one team in one category. For another team or category, submit a separate form.')},
-    {key:'age_group',type:'select',required:true,wide:true,options:AGE_GROUPS,label:t('Возрастная группа команды','Команданың жас тобы','Team age group')},
+    {key:'age_group',type:'select',required:true,wide:true,options:AGE_GROUPS,label:t('Возрастная группа команды','Команданың жас тобы','Team age group'),
+      hint:t('Класс каждого участника выбирается в пределах этой группы.','Әр қатысушының сыныбы осы топ шегінде таңдалады.','Each participant’s grade is chosen within this group.')},
     {section:t('3. Состав команды','3. Команда құрамы','3. Team members')},
     {key:'members',type:'group',min:1,max:5,size:teamSize,label:t('Участники команды','Команда қатысушылары','Team members'),item:t('Участник','Қатысушы','Participant'),
       count:t('Количество участников'),add:t('Добавить участника','Қатысушы қосу','Add a participant'),
       hint:t('RB14, RB16–RB19 — от 3 до 5 участников; остальные категории — от 1 до 5 (по регламенту категории).','RB14, RB16–RB19 — 3-тен 5-ке дейін қатысушы; басқа санаттар — 1-ден 5-ке дейін (санат регламенті бойынша).','RB14, RB16–RB19 — 3 to 5 participants; other categories — 1 to 5 (according to the category rules).'),
       fields:[{key:'name',type:'text',required:true,max:160,auto:'off',label:t('ФИО участника','Қатысушының аты-жөні','Participant’s full name')},
-        {key:'grade',type:'select',required:true,options:MEMBER_GRADES,label:t('Класс или возрастная группа','Сынып немесе жас тобы','Grade or age group')}]},
+        {key:'grade',type:'select',required:true,options:memberGrades,label:t('Класс или возрастная группа','Сынып немесе жас тобы','Grade or age group')}]},
     {section:t('4. Подтверждение призового места','4. Жүлделі орынды растау','4. Prize place confirmation'),
       intro:t('Укажите не менее одного призового места (1, 2 или 3), занятого командой или её участниками за последние 2 года, и приложите к каждому сертификат или диплом команды или тренера (п. 7.2–7.4 Положения).',
         'Команда немесе оның қатысушылары соңғы 2 жылда иеленген кемінде бір жүлделі орынды (1, 2 немесе 3) көрсетіп, әрқайсысына команданың немесе жаттықтырушының сертификатын не дипломын тіркеңіз (Ереженің 7.2–7.4-тармақтары).',
