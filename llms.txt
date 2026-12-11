@@ -6,8 +6,9 @@
 
 - [Home / registration / FAQ](https://atlantia-olympiads.kz/): subjects, stages, format, prizes, fee calculator, FAQ, consultation form
 - [Regulations 2026–2027 (Положение)](https://atlantia-olympiads.kz/polozhenie): official rules in Russian and Kazakh, PDF downloads
-- [Robotics selection regulations (Положение, робототехника)](https://atlantia-olympiads.kz/robotics-polozhenie): national online selection, categories RB01–RB19, in Russian
-- [Public offer (Публичная оферта)](https://atlantia-olympiads.kz/oferta): participation terms, payment and refund rules
+- [Robotics selection regulations (Положение, робототехника)](https://atlantia-olympiads.kz/robotics-polozhenie): national online selection, categories RB01–RB19, in Kazakh and Russian
+- [Public offer — subject olympiad (Публичная оферта)](https://atlantia-olympiads.kz/oferta): national round and world final terms, payment and refund rules, in Russian and Kazakh
+- [Public offer — robotics selection (Публичная оферта, робототехника)](https://atlantia-olympiads.kz/robotics-oferta): national robotics selection, Eurasian Championship and world final terms, in Russian and Kazakh
 
 ## Contacts
 

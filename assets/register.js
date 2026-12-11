@@ -407,6 +407,8 @@
       h('section',{class:'r-card r-offer'},h('h2',null,offer.title?L(offer.title):T().offer),
         h('p',null,offerUrl?(offer.read?L(offer.read):T().offerRead):T().offerPending),
         offerUrl&&h('p',null,h('a',{href:offerUrl,target:'_blank',rel:'noopener'},offer.open?L(offer.open):T().offerOpen,' ↗')),
+        // offer.more: [{url, open}] — ещё документы рядом с офертой (например, Положение)
+        ...(offerUrl&&Array.isArray(offer.more)?offer.more.filter(m=>safeUrl(m.url)).map(m=>h('p',null,h('a',{href:safeUrl(m.url),target:'_blank',rel:'noopener'},L(m.open),' ↗'))):[]),
         ...consentBox('accepted','_offer','f-offer',offer.accept?L(offer.accept):T().accept),
         ...(F.truth?consentBox('truth','_truth','f-truth',L(F.truth)):[])),
       !F.certs&&pdCard,
