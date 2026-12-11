@@ -2,11 +2,11 @@
 // переключатель языка меняет меню и подсказку. Ключ хранилища языка общий с основным сайтом.
 (function(){
   const UI={
-    ru:{back:'На главную',print:'Распечатать',title:'Положение: робототехника',note:'',reg:'Подать анкету команды →',robo:'Робототехника на сайте',
+    ru:{back:'На главную',print:'Распечатать',title:'Положение: робототехника',note:'',reg:'Подать анкету команды →',robo:'Робототехника на сайте',offer:'Публичная оферта',
       n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},
-    kk:{back:'Басты бетке',print:'Басып шығару',title:'Ереже: робототехника',note:'Ереже қазір тек орыс тілінде жарияланған. Сұрақтар болса, WhatsApp арқылы жазыңыз.',reg:'Команда сауалнамасын беру →',robo:'Сайттағы робототехника',
+    kk:{back:'Басты бетке',print:'Басып шығару',title:'Ереже: робототехника',note:'Ереже қазір тек орыс тілінде жарияланған. Сұрақтар болса, WhatsApp арқылы жазыңыз.',reg:'Команда сауалнамасын беру →',robo:'Сайттағы робототехника',offer:'Жария оферта',
       n_subj:'Пәндер',n_robo:'Робототехника',n_doc:'Ереже',n_res:'Нәтижелер',n_stages:'Кезеңдер',n_format:'Формат',n_prizes:'Жүлделер',n_faq:'Сұрақтар'},
-    en:{back:'Back to home',print:'Print',title:'Regulations: robotics',note:'The regulations are currently published in Russian only. If you have questions, message us on WhatsApp.',reg:'Submit the team form →',robo:'Robotics on this site',
+    en:{back:'Back to home',print:'Print',title:'Regulations: robotics',note:'The regulations are currently published in Russian only. If you have questions, message us on WhatsApp.',reg:'Submit the team form →',robo:'Robotics on this site',offer:'Public offer',
       n_subj:'Subjects',n_robo:'Robotics',n_doc:'Regulations',n_res:'Results',n_stages:'Stages',n_format:'Format',n_prizes:'Prizes',n_faq:'FAQ'}
   };
   const root=document.documentElement,key=root.dataset.store;

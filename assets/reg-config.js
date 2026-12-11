@@ -5,7 +5,8 @@
 // (страница /robotics-polozhenie): одна анкета — одна команда в одной категории.
 // Как поменять: поля — массивы REPUBLIC / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
 // type: text | tel | email | date | select | checks | textarea; core: participantName | phone | email — обязательные
-// поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке).
+// поля, которые админка показывает отдельно). Оферта: offer.url (страница с текстом) и offer.id (версия, сохраняется в заявке);
+// у каждого направления своя: предметы — /oferta, робототехника — /robotics-oferta; offer.more — ещё ссылки (Положение).
 // Оплата: pay.url (kaspi: true — оплата AZ GROUP через Kaspi; иначе — сайт партнёра; пусто — ссылку пришлёт менеджер).
 // certs: true — в анкете обязательный раздел «Сертификаты об участии в соревнованиях» (1–5 фото/сканов, JPG/PNG/PDF);
 // если в анкете есть блок type:'group' с cert:true (призовые места), файл прикладывается к каждой записи блока.
@@ -128,17 +129,19 @@
     ],
     flows:{
       // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
-      'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-republic-2026',url:'/oferta'}},
+      'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-subjects-offer-2026-10-02',url:'/oferta'}},
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
         // Чек прикладывается в самой анкете (раздел 5), вместо оферты — Положение и согласия.
         steps:[t('Этап','Кезең','Stage'),t('Анкета и оплата','Сауалнама және төлем','Form & payment'),t('Согласия','Келісімдер','Consents'),t('Готово','Дайын','Done')],
         name:v=>'Команда «'+String(v.team||'').trim()+'» — '+String(v.leader_name||'').trim(),
-        offer:{id:'atlantia-robotics-selection-2026',url:'/robotics-polozhenie',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
-          read:t('Прочитайте Положение о республиканском отборе: категории, требования к призовым местам, сроки и оплата.','Республикалық іріктеу туралы ережемен танысыңыз: санаттар, жүлделі орындарға қойылатын талаптар, мерзімдер және төлем.','Read the Regulations on the national selection: categories, prize place requirements, deadlines and fees (in Russian).'),
-          open:t('Открыть Положение','Ережені ашу','Open the Regulations'),
-          accept:t('Я ознакомлен(а) с Положением об Отборе и принимаю его условия.','Іріктеу туралы ережемен таныстым және оның шарттарын қабылдаймын.','I have read the Regulations on the Selection and accept their terms.')},
+        // Своя оферта робототехники (/robotics-oferta); Положение — её неотъемлемая часть (п. 1.3 оферты).
+        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
+          read:t('Прочитайте публичную оферту об участии в республиканском отборе по робототехнике и Положение об Отборе: условия, оплата, возврат, категории и требования к призовым местам.','Робототехника бойынша республикалық іріктеуге қатысу туралы жария офертамен және Іріктеу туралы ережемен танысыңыз: шарттар, төлем, қайтару, санаттар және жүлделі орындарға қойылатын талаптар.','Read the public offer for the national robotics selection and the Regulations on the Selection: terms, payment, refunds, categories and prize place requirements (in Russian and Kazakh).'),
+          open:t('Открыть публичную оферту','Жария офертаны ашу','Open the public offer'),
+          more:[{url:'/robotics-polozhenie',open:t('Открыть Положение','Ережені ашу','Open the Regulations')}],
+          accept:t('Я ознакомлен(а) с публичной офертой и Положением об Отборе и принимаю их условия.','Жария офертамен және Іріктеу туралы ережемен таныстым және олардың шарттарын қабылдаймын.','I have read the public offer and the Regulations on the Selection and accept their terms.')},
         truth:t('Подтверждаю достоверность сведений в анкете и подлинность приложенных документов.','Сауалнамадағы мәліметтердің дұрыстығын және тіркелген құжаттардың түпнұсқалығын растаймын.','I confirm that the information in the form is accurate and the attached documents are genuine.'),
         crossBorder:t('Даю согласие на передачу данных команды (ФИО руководителя и участников, класс, название команды и организации, контакты руководителя) международному организатору Atlantia International STEM Olympiad для регистрации на Евразийский чемпионат, в том числе за пределы Республики Казахстан (ст. 16 Закона РК «О персональных данных и их защите»).',
           'Команда деректерін (жетекші мен қатысушылардың аты-жөні, сыныбы, команда мен ұйым атауы, жетекшінің байланыс деректері) Еуразиялық чемпионатқа тіркеу үшін халықаралық ұйымдастырушы Atlantia International STEM Olympiad-қа, оның ішінде Қазақстан Республикасының шегінен тыс жерге беруге келісім беремін (ҚР «Дербес деректер және оларды қорғау туралы» Заңының 16-бабы).',
