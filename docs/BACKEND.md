@@ -82,6 +82,13 @@ HTTPS and the public domain come from the reverse proxy (nginx/Caddy). Everythin
 
 Subjects and the world final: the import maps the sheet's «Предмет» to `math | physics | chemistry | informatics | biology` (`api/_lib/subjects.js`; any other subject is skipped and listed). The API adds `final` = score **50 or more** (`FINAL_SCORE_MIN`), which the page turns into the congratulation on reaching the world final; changing the threshold needs no re-import. Server import: `docker compose exec app node scripts/import-results.mjs <file.xlsx>` (copy the file into the container first); `--add "ФИО|email|балл|предмет"` adds a test participant. A re-import replaces everything, so repeat or drop `--add`.
 
+Mailing the passwords after an import: `scripts/send-passwords.mjs "<stage, e.g. 21.11.2026, Астана>"` mails every address
+of that stage the login (e-mail) and a 6-digit password, which becomes the account password (`resultsLetter` in `mailer.js`,
+language of the participant). Parents who set an own password keep it (their letter has no password). `--dry` lists the
+recipients, `--test <e-mail>` sends one sample and stores nothing, `--again` re-sends; sent letters are recorded in
+`res:sent:<stage>:<email>`, so a re-run after a mail failure writes only to the rest. `scripts/` is not in the Docker image:
+copy it in first (`docker compose cp scripts app:/app/`).
+
 ## Results export for the AZ Group admin (`api/results/export.js`)
 `GET /api/results/export` with `Authorization: Bearer <RESULTS_EXPORT_TOKEN>` returns every imported row
 (`email, code, name, score, grade, school, city, stage, lang`, plus `subject` and `final` on Atlantia) and
