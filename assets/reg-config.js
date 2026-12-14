@@ -79,7 +79,7 @@
     {section:t('2. Команда и категория','2. Команда және санат','2. Team and category')},
     {key:'team',type:'text',required:true,max:120,label:t('Название команды','Команда атауы','Team name')},
     {key:'organization',type:'text',required:true,max:200,label:t('Организация (школа, клуб, центр)','Ұйым (мектеп, клуб, орталық)','Organisation (school, club, centre)')},
-    {key:'category',type:'select',required:true,wide:true,options:CATEGORIES,label:t('Категория на Евразийском чемпионате','Еуразиялық чемпионаттағы санат','Category at the Eurasian Championship'),
+    {key:'category',type:'select',required:true,wide:true,options:CATEGORIES,label:t('Категория','Санат','Category'),
       hint:t('Одна анкета — одна команда в одной категории. Для другой команды или категории подайте отдельную анкету.','Бір сауалнама — бір санаттағы бір команда. Басқа команда немесе санат үшін бөлек сауалнама беріңіз.','One form — one team in one category. For another team or category, submit a separate form.')},
     {key:'age_group',type:'select',required:true,wide:true,options:AGE_GROUPS,label:t('Возрастная группа команды','Команданың жас тобы','Team age group'),
       hint:t('Класс каждого участника выбирается в пределах этой группы.','Әр қатысушының сыныбы осы топ шегінде таңдалады.','Each participant’s grade is chosen within this group.')},
@@ -109,9 +109,6 @@
         'Қатысуды Kaspi арқылы төлеңіз (төмендегі батырма), төлемге пікірде команда атауын көрсетіңіз. Содан кейін түбіртектің скриншотын немесе PDF-ін тіркеңіз — ол сауалнамамен бірге жүктеледі.',
         'Pay via Kaspi (button below) and put the team name in the payment comment. Then attach a screenshot or PDF of the receipt — it will be uploaded together with the form.')},
     {key:'payer',type:'text',required:true,max:160,label:t('ФИО или название плательщика','Төлеушінің аты-жөні немесе атауы','Payer’s name')},
-    {section:t('6. Планы на Евразийский чемпионат','6. Еуразиялық чемпионатқа жоспарлар','6. Plans for the Eurasian Championship')},
-    {key:'trip_people',type:'number',min:1,max:200,wide:true,label:t('Ориентировочное число человек для поездки (участники и сопровождающие)','Сапарға баратындардың болжамды саны (қатысушылар мен ертіп жүрушілер)','Approximate number of people travelling (participants and accompanying adults)'),
-      hint:t('Необязательно. Евразийский чемпионат — 16–20 января 2027 года, Анталья (Турция).','Міндетті емес. Еуразиялық чемпионат — 2027 жылғы 16–20 қаңтар, Анталья (Түркия).','Optional. The Eurasian Championship takes place on 16–20 January 2027 in Antalya (Turkey).')},
   ];
 
   const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
@@ -144,7 +141,7 @@
         steps:[t('Этап','Кезең','Stage'),t('Анкета и оплата','Сауалнама және төлем','Form & payment'),t('Согласия','Келісімдер','Consents'),t('Готово','Дайын','Done')],
         name:v=>'Команда «'+String(v.team||'').trim()+'» — '+String(v.leader_name||'').trim(),
         // Своя оферта робототехники (/robotics-oferta); Положение — её неотъемлемая часть (п. 1.3 оферты).
-        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('7. Согласия и подтверждения','7. Келісімдер мен растаулар','7. Consents and confirmations'),
+        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('6. Согласия и подтверждения','6. Келісімдер мен растаулар','6. Consents and confirmations'),
           read:t('Прочитайте публичную оферту об участии в республиканском отборе по робототехнике и Положение об Отборе: условия, оплата, возврат, категории и требования к призовым местам.','Робототехника бойынша республикалық іріктеуге қатысу туралы жария офертамен және Іріктеу туралы ережемен танысыңыз: шарттар, төлем, қайтару, санаттар және жүлделі орындарға қойылатын талаптар.','Read the public offer for the national robotics selection and the Regulations on the Selection: terms, payment, refunds, categories and prize place requirements (in Russian and Kazakh).'),
           open:t('Открыть публичную оферту','Жария офертаны ашу','Open the public offer'),
           more:[{url:'/robotics-polozhenie',open:t('Открыть Положение','Ережені ашу','Open the Regulations')}],
