@@ -1,6 +1,6 @@
 // Настройки регистрации Atlantia (страница /register, логика — assets/register.js, общий с fibonacci-olympiads-kz).
 // ⚠ Поля анкеты предметов — ЧЕРНОВИК: окончательный список пришлёт мс Кристи.
-// Международный этап и мировой финал Atlantia — регистрация и оплата на kz.atlantiaolympiad.com (stages[].url), здесь анкеты нет.
+// Регистрация на сайте — только на республиканский этап (с 14.12.2026 международный этап убран из выбора).
 // Анкета республиканского отбора по робототехнике (ROBOTICS_SELECTION) — по «Анкете заявки Atlantia» и Положению
 // (страница /robotics-polozhenie): одна анкета — одна команда в одной категории.
 // Как поменять: поля — массивы REPUBLIC / ROBOTICS_* ниже (key — латиницей, label — ru/kk/en;
@@ -131,8 +131,8 @@
     stages:[
       {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата — AZ GROUP через Kaspi','Қазақстан қалаларында күндізгі. Төлем — AZ GROUP, Kaspi арқылы','In person in Kazakhstan. Payment to AZ GROUP via Kaspi'),
         byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ per team via Kaspi')}}},
-      {id:'international',name:t('Международный этап (мировой финал)','Халықаралық кезең (әлемдік финал)','International round (world final)'),desc:t('Регистрация и оплата — на сайте kz.atlantiaolympiad.com','Тіркеу және төлем — kz.atlantiaolympiad.com сайтында','Registration and payment on kz.atlantiaolympiad.com'),
-        url:'https://kz.atlantiaolympiad.com/',note:t('Регистрация на международный этап и мировой финал, а также оплата проходят на официальном сайте олимпиады kz.atlantiaolympiad.com. На этом сайте — только республиканский этап.','Халықаралық кезеңге және әлемдік финалға тіркелу мен төлем олимпиаданың ресми сайтында — kz.atlantiaolympiad.com. Бұл сайтта тек республикалық кезең.','Registration and payment for the international round and the world final are on the official olympiad website kz.atlantiaolympiad.com. This site handles the national round only.')},
+      // Международный этап убран из регистрации (решение владельца, 14.12.2026): на сайте — только республиканский.
+      // Вернуть: {id:'international',…,url:'https://kz.atlantiaolympiad.com/',note:…} — см. историю git.
     ],
     flows:{
       // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
