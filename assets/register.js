@@ -122,6 +122,13 @@
   for(const k in UI2)Object.assign(UI[k],UI2[k]);
   let lang='ru';
   const T=()=>UI[lang];
+  // Страница /register показывает программу мирового финала (PDF); анкета остаётся только у робототехники (?track=robotics).
+  const WF={
+    ru:{title:'Мировой финал Atlantia',dl:'Скачать программу (PDF)',alt:'Программа мирового финала, страница',noEn:''},
+    kk:{title:'Әлемдік финал Atlantia',dl:'Бағдарламаны жүктеу (PDF)',alt:'Әлемдік финал бағдарламасы, бет',noEn:''},
+    en:{title:'Atlantia world final',dl:'Download the programme (PDF)',alt:'World final programme, page',noEn:'The programme is available in Russian and Kazakh.'}
+  };
+  const W=()=>WF[lang]||WF.ru;
   const L=o=>o==null?'':typeof o==='string'?o:(o[lang]||o.ru||'');
 
   /* ── DOM ─────────────────────────────────────────────────────────── */
@@ -169,6 +176,8 @@
   const q=new URLSearchParams(location.search);
   const S={view:'choose',track:tracks.some(t=>t.id===q.get('track'))?q.get('track'):tracks[0].id,stage:stages.some(s=>s.id===q.get('stage'))?q.get('stage'):stages.length===1?stages[0].id:'',
     values:{},errors:{},accepted:false,truth:false,pd:false,cb:false,sending:false,error:'',current:null,draft:newDraft(),certs:[],certErr:'',receipt:null,receiptErr:''};
+  // Робототехника: только республиканский отбор (мировой финал — на странице программы).
+  if(S.track==='robotics')S.stage='republic';
   const flow=()=>C.flows[S.track+':'+S.stage]||C.flows['*:'+S.stage];
   // Название и описание этапа; у направления могут быть свои (stages[].byTrack в reg-config.js).
   const stg=(s,track)=>s?{...s,...((s.byTrack||{})[track||S.track]||{})}:null;
@@ -185,19 +194,31 @@
   }
 
   /* ── шаг 1: этап ─────────────────────────────────────────────────── */
-  function viewChoose(){
+  function savedCard(){
     const saved=readSaved();
+    if(!saved.length)return null;
+    return h('section',{class:'r-card r-mine'},h('h2',null,T().mine),
+      h('ul',null,saved.map(r=>h('li',null,
+        h('span',null,h('b',null,'№'+r.id+' · '+(r.name||'')),h('small',null,[L(tracks.find(t=>t.id===r.track)?.name),L(stg(stages.find(s=>s.id===r.stage),r.track)?.name)].filter(Boolean).join(' · '))),
+        h('button',{class:'btn',type:'button',onclick:()=>openSaved(r)},T().open)))));
+  }
+  const isProgram=()=>S.view==='choose'&&S.track!=='robotics';
+  function viewProgram(){
+    const w=W(),code=lang==='kk'?'kk':'ru';
+    const kids=[];
+    if(w.noEn)kids.push(h('p',{class:'r-hint'},w.noEn));
+    kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↓')));
+    kids.push(h('div',{class:'wf-pages'},[1,2,3,4].map(n=>h('img',{src:'/assets/world-final/wf-'+code+'-'+n+'.webp',alt:w.alt+' '+n+'/4',width:1076,height:1521,loading:n===1?'eager':'lazy',decoding:'async'}))));
+    const mine=savedCard();if(mine)kids.push(mine);
+    return kids;
+  }
+  function viewChoose(){
     const kids=[stepper(0)];
-    if(saved.length){
-      kids.push(h('section',{class:'r-card r-mine'},h('h2',null,T().mine),
-        h('ul',null,saved.map(r=>h('li',null,
-          h('span',null,h('b',null,'№'+r.id+' · '+(r.name||'')),h('small',null,[L(tracks.find(t=>t.id===r.track)?.name),L(stg(stages.find(s=>s.id===r.stage),r.track)?.name)].filter(Boolean).join(' · '))),
-          h('button',{class:'btn',type:'button',onclick:()=>openSaved(r)},T().open))))));
-    }
-    if(tracks.length>1){
+    const mine=savedCard();if(mine)kids.push(mine);
+    if(tracks.length>1&&S.track!=='robotics'){
       kids.push(h('fieldset',{class:'r-card'},h('legend',null,T().track),h('div',{class:'r-options'},tracks.map(t=>option('track',t)))));
     }
-    kids.push(h('fieldset',{class:'r-card'},h('legend',null,T().stage),h('div',{class:'r-options'},stages.map(s=>option('stage',stg(s))))));
+    kids.push(h('fieldset',{class:'r-card'},h('legend',null,T().stage),h('div',{class:'r-options'},stages.filter(s=>S.track!=='robotics'||s.id==='republic').map(s=>option('stage',stg(s))))));
     // Этап с url (reg-config.js) регистрируется на чужом сайте: вместо анкеты — пояснение и ссылка.
     const ext=stg(stages.find(s=>s.id===S.stage)),extUrl=ext&&safeUrl(ext.url);
     if(extUrl){
@@ -738,8 +759,11 @@
 
   /* ── отрисовка и язык ────────────────────────────────────────────── */
   function render(scroll){
-    const kids=S.view==='done'&&S.current?viewDone():S.view==='form'&&S.stage&&flow()?viewForm():viewChoose();
-    app.replaceChildren(h('h1',{class:'r-title'},T().title),...kids);
+    const prog=isProgram();
+    const kids=S.view==='done'&&S.current?viewDone():S.view==='form'&&S.stage&&flow()?viewForm():prog?viewProgram():viewChoose();
+    app.classList.toggle('wf',prog);
+    document.title=(prog?W().title:T().title)+' — '+(C.siteName||document.title.split(' — ').slice(1).join(' — '));
+    app.replaceChildren(h('h1',{class:'r-title'},prog?W().title:T().title),...kids);
     if(scroll){window.scrollTo({top:0});const d=document.getElementById('r-done-h');d&&d.focus()}
   }
   function setLang(l){
@@ -748,7 +772,6 @@
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
     const N=(C.nav&&C.nav[lang])||{};
     document.querySelectorAll('[data-ui]').forEach(e=>{const k=e.dataset.ui;if(k==='back')e.textContent=T().back;else if(N[k])e.textContent=N[k]});
-    document.title=T().title+' — '+(C.siteName||document.title.split(' — ').slice(1).join(' — '));
     try{localStorage.setItem(store,lang)}catch(e){}
     render();
   }

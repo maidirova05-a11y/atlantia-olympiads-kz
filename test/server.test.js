@@ -29,6 +29,15 @@ test('pages and clean URLs', async () => {
   assert.equal((await get('/no-such-page')).status, 404);
 });
 
+test('world-final programme (images and PDF, ru + kk) is served', async () => {
+  for (const lang of ['ru', 'kk']) {
+    for (let n = 1; n <= 4; n++) assert.equal((await get(`/assets/world-final/wf-${lang}-${n}.webp`)).status, 200, `${lang} ${n}`);
+    const pdf = await get(`/assets/world-final/atlantia-world-final-${lang}.pdf`);
+    assert.equal(pdf.status, 200);
+    assert.match(pdf.headers.get('content-type') || '', /application\/pdf/);
+  }
+});
+
 test('service files and folders are never served', async () => {
   for (const p of ['/api/lead.js', '/package.json', '/package-lock.json', '/vercel.json', '/test/server.test.js', '/server/index.cjs',
     '/db/migrations/001_leads.sql', '/Dockerfile', '/compose.yaml', '/docker.env', '/.git/config', '/docs/BACKEND.md', '/README.md', '/utm-links.csv']) {
