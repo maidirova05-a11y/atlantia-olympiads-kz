@@ -2,6 +2,7 @@
 (function(){
   const UI={
  "ru": {
+  "word": "РОБОТОТЕХНИКА",
   "title": "Робототехника",
   "back": "На главную",
   "eye": "Atlantia STEM Olympiad · Робототехника и автоматизация",
@@ -116,6 +117,7 @@
   "cost_lead": "Отбор оплачивается AZ Group, чемпионат и финал — международному организатору."
  },
  "kk": {
+  "word": "РОБОТОТЕХНИКА",
   "title": "Робототехника",
   "back": "Басты бетке",
   "eye": "Atlantia STEM Olympiad · Робототехника және автоматтандыру",
@@ -230,6 +232,7 @@
   "cost_lead": "Іріктеу AZ Group-қа, чемпионат пен финал халықаралық ұйымдастырушыға төленеді."
  },
  "en": {
+  "word": "ROBOTICS",
   "title": "Robotics",
   "back": "Back to home",
   "eye": "Atlantia STEM Olympiad · Robotics & Automation",
@@ -349,6 +352,8 @@
   function set(l){
     if(!UI[l])l='ru';
     document.querySelectorAll('[data-ui]').forEach(e=>{const v=UI[l][e.dataset.ui];if(v)e.textContent=v});
+    const wd=document.getElementById('word');
+    if(wd&&wd.textContent!==UI[l].word)wd.innerHTML=[...UI[l].word].map(c=>'<span class="ch"><span>'+c+'</span></span>').join('');
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
     root.lang=l;document.title=UI[l].title+' — Atlantia Science & STEM Olympiads';
     try{localStorage.setItem(key,l)}catch(e){}
