@@ -111,6 +111,49 @@
     {key:'payer',type:'text',required:true,max:160,label:t('ФИО или название плательщика','Төлеушінің аты-жөні немесе атауы','Payer’s name')},
   ];
 
+
+  /* ── Анкета финалиста мирового финала (по «Анкете регистрации финалистов Atlantia Science Olympiads») ── */
+  const latin=t('Заполняется латиницей','Латын әріптерімен толтырылады','Fill in using Latin letters');
+  const YN=[t('Да','Иә','Yes'),t('Нет','Жоқ','No')];
+  const ROOMS=[t('Двухместное','Екі орындық','Double'),t('Трёхместное','Үш орындық','Triple'),t('Одноместное','Бір орындық','Single')];
+  const GRADES=Array.from({length:12},(_,i)=>t(String(i+1),String(i+1),String(i+1)));
+  const FIN_CATEGORIES=['3–4','5–6','7–8','9–10','11–12'].map(g=>t(g+' кл',g+' сынып',g+' gr.'));
+  const esc={when:{key:'escorts',value:'Да'}};
+  const FINALIST=[
+    {section:t('1. Участник','1. Қатысушы','1. Participant')},
+    {...name,label:t('ФИО участника (латиницей, как в документе)','Қатысушының аты-жөні (латынша, құжаттағыдай)','Participant’s full name (Latin, as in the passport)'),hint:latin},
+    {key:'passport',type:'text',required:true,max:30,auto:'off',label:t('Номер паспорта','Төлқұжат нөмірі','Passport number')},
+    {key:'passport_exp',type:'date',label:t('Срок действия паспорта','Төлқұжаттың жарамдылық мерзімі','Passport expiry date')},
+    {key:'iin',type:'text',required:true,max:12,digits:12,auto:'off',label:t('ИИН участника (12 цифр)','Қатысушының ЖСН (12 сан)','Participant’s IIN (12 digits)')},
+    {key:'gender',type:'select',required:true,options:[t('Мужской','Ер','Male'),t('Женский','Әйел','Female')],label:t('Пол','Жынысы','Gender')},
+    {...birth,label:t('Дата рождения','Туған күні','Date of birth')},
+    {key:'citizenship',type:'text',required:true,max:80,label:t('Гражданство','Азаматтығы','Citizenship')},
+    {key:'country',type:'text',required:true,max:80,label:t('Страна','Ел','Country')},
+    {...city},
+    {...school},
+    {key:'grade',type:'select',required:true,options:GRADES,label:t('Класс','Сынып','Grade')},
+    {section:t('2. Законный представитель','2. Заңды өкіл','2. Legal representative'),intro:latin},
+    {key:'parent_name',type:'text',required:true,max:160,auto:'off',label:t('ФИО законного представителя (латиницей, как в документе)','Заңды өкілдің аты-жөні (латынша, құжаттағыдай)','Legal representative’s full name (Latin, as in the passport)')},
+    {...phone,label:t('Телефон законного представителя','Заңды өкілдің телефоны','Legal representative’s phone'),placeholder:t('+7 XXX XXX XX XX')},
+    {...email,label:t('Email законного представителя','Заңды өкілдің email-ы','Legal representative’s e-mail')},
+    {section:t('3. Олимпиада','3. Олимпиада','3. Olympiad')},
+    {key:'subject',type:'select',required:true,options:SUBJECTS,label:t('Предмет сдачи','Тапсыратын пән','Subject')},
+    {key:'olympiad_lang',type:'select',required:true,options:[t('Английский','Ағылшын тілі','English'),t('Казахский','Қазақ тілі','Kazakh'),t('Русский','Орыс тілі','Russian')],label:t('Язык сдачи Олимпиады','Олимпиада тапсыру тілі','Language of the Olympiad')},
+    {key:'category',type:'select',required:true,options:FIN_CATEGORIES,label:t('Категория','Санат','Category')},
+    {section:t('4. Сопровождающие и виза','4. Ілесіп жүретіндер және виза','4. Escorts and visa')},
+    {key:'escorts',type:'select',required:true,options:YN,wide:true,label:t('Поедут ли с участником свои сопровождающие (например, родитель или учитель)?','Қатысушымен бірге өз ілесіп жүретіндері (мысалы, ата-ана немесе мұғалім) барады ма?','Will escorts (e.g. a parent or teacher) travel with the participant?')},
+    {key:'escorts_count',type:'number',min:1,max:20,...esc,label:t('Сколько сопровождающих поедут?','Неше адам ілесіп барады?','How many escorts will travel?')},
+    {key:'escorts_names',type:'textarea',max:900,...esc,label:t('ФИО сопровождающих латиницей, как в паспорте','Ілесіп жүретіндердің аты-жөні (латынша, төлқұжаттағыдай)','Escorts’ full names (Latin, as in the passport)'),hint:t('Каждый с новой строки','Әрқайсысы жаңа жолдан','One per line')},
+    {key:'escorts_passport',type:'textarea',max:900,...esc,label:t('Номер паспорта сопровождающих','Ілесіп жүретіндердің төлқұжат нөмірі','Escorts’ passport numbers'),hint:t('В том же порядке, что и ФИО; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order as the names; one per line')},
+    {key:'escorts_passport_exp',type:'textarea',required:true,max:900,...esc,label:t('Срок действия паспорта сопровождающих','Ілесіп жүретіндердің төлқұжат мерзімі','Escorts’ passport expiry dates'),hint:t('В том же порядке; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order; one per line')},
+    {key:'escorts_iin',type:'textarea',max:900,...esc,label:t('ИИН сопровождающих (12 цифр)','Ілесіп жүретіндердің ЖСН (12 сан)','Escorts’ IINs (12 digits)'),hint:t('В том же порядке; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order; one per line')},
+    {key:'visa',type:'select',required:true,options:YN,label:t('Нужна ли вам виза?','Сізге виза қажет пе?','Do you need a visa?')},
+    {section:t('5. Проживание','5. Тұру','5. Accommodation')},
+    {key:'room',type:'select',required:true,options:ROOMS,label:t('Тип размещения УЧАСТНИКА','ҚАТЫСУШЫНЫҢ орналасу түрі','Participant’s room type')},
+    {key:'escorts_rooms',type:'textarea',max:900,...esc,label:t('Тип размещения сопровождающих','Ілесіп жүретіндердің орналасу түрі','Escorts’ room types'),hint:t('Для каждого: двухместное / трёхместное / одноместное. Каждый с новой строки, в том же порядке, что и в списке выше','Әрқайсысы үшін: екі / үш / бір орындық. Әрқайсысы жаңа жолдан, жоғарыдағы тізім ретімен','For each: double / triple / single. One per line, in the same order as above')},
+    {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро за одного участника. Ссылка на оплату появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро төленеді. Төлем сілтемесі сауалнама жіберілген соң көрсетіледі.','The total is 750 euro per participant. The payment link appears right after you submit the form.')},
+  ];
+
   const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
 
   const KASPI={url:'https://kaspi.kz/pay/CoursesUniversal?subservice_id=22083&region_id=19&started_from=share',kaspi:true};
@@ -124,16 +167,27 @@
     tracks:[
       {id:'subjects',name:t('Предметы','Пәндер','Subjects'),desc:t('Математика, физика, информатика, химия, биология','Математика, физика, информатика, химия, биология','Mathematics, physics, computer science, chemistry, biology')},
       {id:'robotics',name:t('Робототехника','Робототехника','Robotics'),desc:t('Отдельное направление со своей регистрацией','Жеке тіркеуі бар бөлек бағыт','A separate track with its own registration')},
+      {id:'finalists',name:t('Финалисты','Финалистер','Finalists'),desc:t('Анкета финалиста мирового финала','Әлемдік финал финалисінің сауалнамасы','World final finalist form')},
     ],
     stages:[
       {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата — AZ GROUP через Kaspi','Қазақстан қалаларында күндізгі. Төлем — AZ GROUP, Kaspi арқылы','In person in Kazakhstan. Payment to AZ GROUP via Kaspi'),
         byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ per team via Kaspi')}}},
+      // Только для направления «финалисты» (анкета финалиста): на сервере международный этап открыт лишь для atlantia:finalists.
+      {id:'international',name:t('Мировой финал','Әлемдік финал','World final'),desc:t('Анкета финалиста. Оплата — международному организатору в евро','Финалист сауалнамасы. Төлем — халықаралық ұйымдастырушыға еурода','Finalist form. Payment to the international organiser in euro')},
       // Международный этап убран из регистрации (решение владельца, 14.12.2026): на сайте — только республиканский.
       // Вернуть: {id:'international',…,url:'https://kz.atlantiaolympiad.com/',note:…} — см. историю git.
     ],
     flows:{
       // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
       'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-subjects-offer-2026-10-02',url:'/oferta'}},
+      'finalists:international':{fields:FINALIST,pay:{url:'https://kz.atlantiaolympiad.com/index.php'},formTitle:t('Анкета финалиста','Финалист сауалнамасы','Finalist form'),
+        name:v=>String(v.participant_name||'').trim(),
+        offer:{id:'atlantia-finalists-offer-2026-12-15',url:'/oferta',
+          read:t('Прочитайте публичную оферту, Положение и регламент олимпиады: условия мирового финала, стоимость, оплата и возврат.','Жария офертаны, Ережені және олимпиада регламентін оқыңыз: әлемдік финал шарттары, құны, төлемі және қайтару.','Read the public offer, the Regulations and the olympiad rules: terms of the world final, price, payment and refunds.'),
+          more:[{url:'/polozhenie',open:t('Открыть Положение','Ережені ашу','Open the Regulations')}],
+          accept:t('Ознакомлен(а) с Положением, Офертой и регламентом олимпиады и принимаю их условия.','Ережемен, Офертамен және олимпиада регламентімен таныстым және олардың шарттарын қабылдаймын.','I have read the Regulations, the Offer and the olympiad rules and accept their terms.')},
+        truth:t('Законный представитель согласен на поездку несовершеннолетнего участника; документы для выезда обеспечены.','Заңды өкіл кәмелетке толмаған қатысушының сапарына келіседі; шығуға қажетті құжаттар қамтамасыз етілген.','The legal representative consents to the minor participant’s trip; the documents needed for departure are in place.'),
+        crossBorder:t('Даю согласие на обработку и передачу персональных данных участника и сопровождающих международному организатору.','Қатысушының және ілесіп жүретіндердің дербес деректерін өңдеуге және халықаралық ұйымдастырушыға беруге келісім беремін.','I consent to the processing and transfer of the personal data of the participant and escorts to the international organiser.')},
       // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
       'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
