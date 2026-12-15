@@ -145,6 +145,7 @@
       count:t('Количество сопровождающих','Ілесіп жүретіндер саны','Number of escorts'),add:t('Добавить сопровождающего','Ілесіп жүретін адамды қосу','Add an escort'),
       hint:t('ФИО и номер паспорта — латиницей, как в паспорте','Аты-жөні мен төлқұжат нөмірі — латынша, төлқұжаттағыдай','Name and passport number — Latin letters, as in the passport'),
       fields:[{key:'name',short:t('ФИО'),type:'text',required:true,max:160,auto:'off',label:t('ФИО сопровождающего (латиницей, как в паспорте)','Ілесіп жүретін адамның аты-жөні (латынша, төлқұжаттағыдай)','Escort’s full name (Latin, as in the passport)')},
+        {key:'role',short:t('Кто'),type:'select',required:true,options:[t('Родитель','Ата-ана','Parent'),t('Брат / сестра','Аға-іні / апа-сіңлі','Sibling'),t('Учитель','Мұғалім','Teacher'),t('Тренер','Жаттықтырушы','Coach'),t('Другое','Басқа','Other')],label:t('Кем приходится участнику','Қатысушыға кім болып келеді','Relation to the participant')},
         {key:'passport',short:t('Паспорт №'),type:'text',required:true,max:30,auto:'off',label:t('Номер паспорта сопровождающего','Ілесіп жүретін адамның төлқұжат нөмірі','Escort’s passport number')},
         {key:'passport_exp',short:t('до'),type:'date',required:true,label:t('Срок действия паспорта','Төлқұжаттың жарамдылық мерзімі','Passport expiry date')},
         {key:'iin',short:t('ИИН'),type:'text',required:true,max:12,digits:12,auto:'off',label:t('ИИН сопровождающего (12 цифр)','Ілесіп жүретін адамның ЖСН (12 сан)','Escort’s IIN (12 digits)')},
