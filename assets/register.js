@@ -496,11 +496,11 @@
     const val=(f,raw)=>{const v=Array.isArray(raw)?raw.join(', '):(raw||'').trim();return f.type==='date'&&/^\d{4}-\d\d-\d\d$/.test(v)&&f.maxAgeYears?v.split('-').reverse().join('.'):v};
     for(const f of F.fields){
       if(f.section||f.type==='receipt'||!shown(f))continue;
-      if(f.type!=='group'){const v=val(f,S.values[f.key]);if(f.core)core[f.core]=v;else answers.push({key:f.key,label:f.label.ru,value:v});continue}
+      if(f.type!=='group'){const v=val(f,S.values[f.key]);if(f.core)core[f.core]=v;else answers.push({key:f.key,label:(f.short||f.label).ru,value:v});continue}
       const rows=rowsOf(f);
       if(f.count)answers.push({key:f.key+'_count',label:f.count.ru,value:String(rows.length)});
       rows.forEach((row,i)=>{
-        const parts=f.fields.map(sf=>[sf.label.ru,val(sf,row[sf.key])]).filter(p=>p[1]);
+        const parts=f.fields.map(sf=>[(sf.short||sf.label).ru,val(sf,row[sf.key])]).filter(p=>p[1]);
         let value=f.fields.length>2?parts.map(p=>p[0]+': '+p[1]).join('; '):parts.map(p=>p[1]).join(' — ');
         if(f.cert&&row.cert)value+='; Документ: сертификат №'+(i+1)+' ('+row.cert.name+')';
         answers.push({key:f.key+'_'+(i+1),label:f.item.ru+' '+(i+1),value:value.slice(0,1000)});
