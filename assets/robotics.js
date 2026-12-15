@@ -1,4 +1,4 @@
-// Страница «Робототехника» (/robotics): переключение языка (ключ хранилища общий с основным сайтом).
+// Страница «Робототехника» (/robotics): язык, вступительная анимация (как на главной), «дорожки платы» на canvas, появление блоков.
 (function(){
   const UI={
  "ru": {
@@ -11,13 +11,13 @@
   "doc": "Положение об отборе",
   "offer": "Публичная оферта",
   "f1n": "19",
-  "f1t": "категорий соревнований: RB01–RB19",
+  "f1t": "категорий соревнований",
   "f2n": "3",
-  "f2t": "этапа: отбор, Анталья, Барселона",
+  "f2t": "этапа олимпиады",
   "f3n": "15 000 ₸",
-  "f3t": "с команды — участие в отборе",
+  "f3t": "с команды за отбор",
   "f4n": "13 января",
-  "f4t": "последний день приёма анкет",
+  "f4t": "последний день приёма",
   "st_h": "Три этапа",
   "st1d": "1 декабря 2026 — 13 января 2027",
   "st1h": "Республиканский отбор",
@@ -102,7 +102,18 @@
   "n_stages": "Этапы",
   "n_format": "Формат",
   "n_prizes": "Призы",
-  "n_faq": "Вопросы"
+  "n_faq": "Вопросы",
+  "sub": "Atlantia STEM Olympiad",
+  "e_st": "Этапы",
+  "e_who": "Участие",
+  "e_cat": "Категории",
+  "e_cost": "Стоимость",
+  "e_aw": "Награды",
+  "e_faq": "Вопросы",
+  "scroll": "Листайте вниз",
+  "st_lead": "От онлайн-отбора в Казахстане — к чемпионату в Анталье и Мировому финалу в Барселоне.",
+  "cat_lead": "Четыре группы: от автономного сумо до роботов с компьютерным зрением.",
+  "cost_lead": "Отбор оплачивается AZ Group, чемпионат и финал — международному организатору."
  },
  "kk": {
   "title": "Робототехника",
@@ -114,13 +125,13 @@
   "doc": "Іріктеу туралы ереже",
   "offer": "Жария оферта",
   "f1n": "19",
-  "f1t": "жарыс санаты: RB01–RB19",
+  "f1t": "жарыс санаты",
   "f2n": "3",
-  "f2t": "кезең: іріктеу, Анталья, Барселона",
+  "f2t": "олимпиада кезеңі",
   "f3n": "15 000 ₸",
-  "f3t": "командадан — іріктеуге қатысу",
+  "f3t": "командадан іріктеуге",
   "f4n": "13 қаңтар",
-  "f4t": "сауалнама қабылдаудың соңғы күні",
+  "f4t": "қабылдаудың соңғы күні",
   "st_h": "Үш кезең",
   "st1d": "2026 жылғы 1 желтоқсан — 2027 жылғы 13 қаңтар",
   "st1h": "Республикалық іріктеу",
@@ -205,7 +216,18 @@
   "n_stages": "Кезеңдер",
   "n_format": "Формат",
   "n_prizes": "Жүлделер",
-  "n_faq": "Сұрақтар"
+  "n_faq": "Сұрақтар",
+  "sub": "Atlantia STEM Olympiad",
+  "e_st": "Кезеңдер",
+  "e_who": "Қатысу",
+  "e_cat": "Санаттар",
+  "e_cost": "Құны",
+  "e_aw": "Марапаттар",
+  "e_faq": "Сұрақтар",
+  "scroll": "Төмен айналдырыңыз",
+  "st_lead": "Қазақстандағы онлайн іріктеуден — Антальядағы чемпионатқа және Барселонадағы Әлемдік финалға.",
+  "cat_lead": "Төрт топ: автономды сумодан компьютерлік көруі бар роботтарға дейін.",
+  "cost_lead": "Іріктеу AZ Group-қа, чемпионат пен финал халықаралық ұйымдастырушыға төленеді."
  },
  "en": {
   "title": "Robotics",
@@ -217,11 +239,11 @@
   "doc": "Selection regulations",
   "offer": "Public offer",
   "f1n": "19",
-  "f1t": "competition categories: RB01–RB19",
+  "f1t": "competition categories",
   "f2n": "3",
-  "f2t": "stages: selection, Antalya, Barcelona",
+  "f2t": "olympiad stages",
   "f3n": "15,000 ₸",
-  "f3t": "per team — selection fee",
+  "f3t": "per team for the selection",
   "f4n": "13 January",
   "f4t": "last day to apply",
   "st_h": "Three stages",
@@ -308,10 +330,22 @@
   "n_stages": "Stages",
   "n_format": "Format",
   "n_prizes": "Prizes",
-  "n_faq": "FAQ"
+  "n_faq": "FAQ",
+  "sub": "Atlantia STEM Olympiad",
+  "e_st": "Stages",
+  "e_who": "Taking part",
+  "e_cat": "Categories",
+  "e_cost": "Cost",
+  "e_aw": "Awards",
+  "e_faq": "Questions",
+  "scroll": "Scroll down",
+  "st_lead": "From an online selection in Kazakhstan to the championship in Antalya and the World Final in Barcelona.",
+  "cat_lead": "Four groups, from autonomous sumo to robots with computer vision.",
+  "cost_lead": "The selection is paid to AZ Group; the championship and final to the international organiser."
  }
 };
   const root=document.documentElement,key=root.dataset.store;
+  root.classList.add('js');
   function set(l){
     if(!UI[l])l='ru';
     document.querySelectorAll('[data-ui]').forEach(e=>{const v=UI[l][e.dataset.ui];if(v)e.textContent=v});
@@ -323,11 +357,76 @@
   let l=new URLSearchParams(location.search).get('lang');
   if(!l){try{l=localStorage.getItem(key)}catch(e){}}
   set(l||'ru');
-  // Плавное появление блоков при прокрутке.
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* «Дорожки платы»: тонкие линии с бегущими импульсами — вместо пузырьков главной. */
   (function(){
+    const c=document.getElementById('traces');if(!c)return;
+    const x=c.getContext('2d');let w,h,T=[];
+    function build(){
+      const r=Math.min(devicePixelRatio||1,2);w=c.offsetWidth;h=c.offsetHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+      T=[];const g=40,n=Math.min(26,Math.round(w/55));
+      for(let i=0;i<n;i++){
+        let px=Math.round(Math.random()*w/g)*g,py=Math.round(Math.random()*h/g)*g;const pts=[[px,py]];
+        for(let k=0;k<4;k++){const len=(2+Math.floor(Math.random()*4))*g;if(k%2===0)px+=Math.random()<.5?len:-len;else py+=Math.random()<.5?len:-len;pts.push([px,py])}
+        let L=0;const seg=[];for(let k=1;k<pts.length;k++){const d=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(d);L+=d}
+        T.push({pts,seg,L,t:Math.random()*L,s:.6+Math.random()*1.1});
+      }
+    }
+    function at(tr,d){let k=0;while(k<tr.seg.length&&d>tr.seg[k]){d-=tr.seg[k];k++}if(k>=tr.seg.length)return tr.pts[tr.pts.length-1];const a=tr.pts[k],b=tr.pts[k+1],f=d/tr.seg[k];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+    function draw(){
+      x.clearRect(0,0,w,h);
+      for(const tr of T){
+        x.beginPath();tr.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
+        x.strokeStyle='rgba(130,220,255,.10)';x.lineWidth=1;x.stroke();
+        const e=tr.pts[tr.pts.length-1];x.beginPath();x.arc(e[0],e[1],2.5,0,6.283);x.fillStyle='rgba(130,220,255,.25)';x.fill();
+        const p=at(tr,tr.t);x.beginPath();x.arc(p[0],p[1],1.8,0,6.283);x.fillStyle='rgba(47,227,210,.85)';x.fill();
+      }
+    }
+    build();addEventListener('resize',()=>{build();draw()});
+    if(reduce){draw();return}
+    let vis=true,run=true;
+    new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(f)}}).observe(c);
+    function f(){if(!vis||document.hidden){run=false;return}for(const tr of T){tr.t+=tr.s;if(tr.t>tr.L)tr.t=0}draw();requestAnimationFrame(f)}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!run){run=true;requestAnimationFrame(f)}});
+    f();
+  })();
+
+  /* Появление блоков при прокрутке. */
+  const reveal=()=>{
     const els=document.querySelectorAll('[data-r]');
-    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
     els.forEach(e=>io.observe(e));
-  })();
+  };
+
+  /* Вступление как на главной: спутники слетаются на орбиту, буквы поднимаются, линия этапов заполняется при прокрутке. */
+  addEventListener('DOMContentLoaded',()=>{
+    reveal();
+    const g=window.gsap;if(!g)return;
+    const sats=document.querySelectorAll('.sat'),letters=document.querySelectorAll('.word .ch>span');
+    const rest=['.word-sub','.hero-tag','.hero-cta','.scroll-cue'];
+    if(window.ScrollTrigger){g.registerPlugin(ScrollTrigger);
+      g.to('.tline-track i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tline',start:'top 80%',end:'bottom 60%',scrub:true}});}
+    if(reduce)return;
+    g.set('.hero-bg img',{autoAlpha:0,scale:1.12});
+    g.set('.orbit .ring',{scale:.3,autoAlpha:0});
+    g.set('.emblem',{autoAlpha:0,scale:.7});
+    sats.forEach((s,i)=>{const a=i/sats.length*Math.PI*2;g.set(s,{x:Math.cos(a)*innerWidth*.5,y:Math.sin(a)*innerHeight*.5,autoAlpha:0,scale:.4})});
+    g.set(letters,{yPercent:120,autoAlpha:0});
+    g.set(rest,{autoAlpha:0,y:20});
+    g.set('.waves',{yPercent:100});
+    const tl=g.timeline({defaults:{ease:'expo.out'}});
+    // страховка: если анимация не дошла до конца (вкладка в фоне, медленное устройство) — показать всё сразу
+    setTimeout(()=>{if(tl.progress()<1)tl.progress(1)},4500);
+    tl
+     .to('.hero-bg img',{autoAlpha:.5,scale:1,duration:2.2,ease:'power2.out'},0)
+     .to('.emblem',{autoAlpha:1,scale:1,duration:1.2},.1)
+     .to('.orbit .ring',{scale:1,autoAlpha:1,duration:1.4},.2)
+     .to(sats,{x:0,y:0,autoAlpha:1,scale:1,duration:1.4,stagger:.08},.3)
+     .to(letters,{yPercent:0,autoAlpha:1,duration:1.1,stagger:.05},.7)
+     .to('.waves',{yPercent:0,duration:1.4,ease:'power3.out'},.8)
+     .to(rest,{autoAlpha:1,y:0,duration:.9,stagger:.1},1.2);
+  });
 })();
