@@ -124,9 +124,9 @@
   const T=()=>UI[lang];
   // Страница /register показывает программу мирового финала (PDF); анкета остаётся только у робототехники (?track=robotics).
   const WF={
-    ru:{title:'Мировой финал Atlantia',dl:'Скачать программу (PDF)',alt:'Программа мирового финала, страница',noEn:''},
-    kk:{title:'Әлемдік финал Atlantia',dl:'Бағдарламаны жүктеу (PDF)',alt:'Әлемдік финал бағдарламасы, бет',noEn:''},
-    en:{title:'Atlantia world final',dl:'Download the programme (PDF)',alt:'World final programme, page',noEn:'The programme is available in Russian and Kazakh.'}
+    ru:{title:'Мировой финал Atlantia',dl:'Скачать программу (PDF)',reg:'Регистрация',alt:'Программа мирового финала, страница',noEn:''},
+    kk:{title:'Әлемдік финал Atlantia',dl:'Бағдарламаны жүктеу (PDF)',reg:'Тіркелу',alt:'Әлемдік финал бағдарламасы, бет',noEn:''},
+    en:{title:'Atlantia world final',dl:'Download the programme (PDF)',reg:'Register',alt:'World final programme, page',noEn:'The programme is available in Russian and Kazakh.'}
   };
   const W=()=>WF[lang]||WF.ru;
   const L=o=>o==null?'':typeof o==='string'?o:(o[lang]||o.ru||'');
@@ -203,11 +203,12 @@
         h('button',{class:'btn',type:'button',onclick:()=>openSaved(r)},T().open)))));
   }
   const isProgram=()=>S.view==='choose'&&S.track!=='robotics';
+  const finalistFlow=()=>C.flows['finalists:international'];
   function viewProgram(){
     const w=W(),code=lang==='kk'?'kk':'ru';
     const kids=[];
     if(w.noEn)kids.push(h('p',{class:'r-hint'},w.noEn));
-    kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↓')));
+    kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↓'),finalistFlow()&&h('button',{class:'btn btn-pri',type:'button',onclick:()=>{S.track='finalists';S.stage='international';S.view='form';S.errors={};S.error='';render(true)}},w.reg)));
     kids.push(h('div',{class:'wf-pages'},[1,2,3,4].map(n=>h('img',{src:'/assets/world-final/wf-'+code+'-'+n+'.webp',alt:w.alt+' '+n+'/4',width:1076,height:1521,loading:n===1?'eager':'lazy',decoding:'async'}))));
     const mine=savedCard();if(mine)kids.push(mine);
     return kids;
@@ -455,6 +456,7 @@
     const s=(v||'').trim();
     if(f.required&&!s){e[key]=T().e_req;return}
     if(!s)return;
+    if(f.digits&&!new RegExp('^\\d{'+f.digits+'}$').test(s))e[key]=T().e_req;
     if(f.type==='tel'&&(!PHONE_RE.test(s)||s.replace(/\D/g,'').length<10))e[key]=T().e_phone;
     if(f.type==='email'&&!EMAIL_RE.test(s))e[key]=T().e_email;
     if(f.type==='number'&&(!/^\d{1,6}$/.test(s)||(f.min!=null&&+s<f.min)||(f.max!=null&&+s>f.max)))e[key]=T().e_num;
