@@ -153,7 +153,7 @@
     {key:'visa',short:t('Виза'),type:'select',required:true,options:YN,label:t('Нужна ли вам виза?','Сізге виза қажет пе?','Do you need a visa?')},
     {section:t('5. Проживание','5. Тұру','5. Accommodation')},
     {key:'room',short:t('Размещение участника'),type:'select',required:true,options:ROOMS,label:t('Тип размещения УЧАСТНИКА','ҚАТЫСУШЫНЫҢ орналасу түрі','Participant’s room type')},
-    {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро за одного участника. Оплата — через Kaspi, кнопка оплаты появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро төленеді. Төлем — Kaspi арқылы, төлем батырмасы сауалнама жіберілген соң көрсетіледі.','The total is 750 euro per participant. Payment is via Kaspi; the payment button appears right after you submit the form.')},
+    {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро или 390 000 тенге за одного участника. Оплата — через Kaspi, кнопка оплаты появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро немесе 390 000 теңге төленеді. Төлем — Kaspi арқылы, төлем батырмасы сауалнама жіберілген соң көрсетіледі.','The total is 750 euro or 390,000 tenge per participant. Payment is via Kaspi; the payment button appears right after you submit the form.')},
   ];
 
   const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
