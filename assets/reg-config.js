@@ -141,7 +141,7 @@
     {key:'category',short:t('Категория'),type:'select',required:true,options:FIN_CATEGORIES,label:t('Категория','Санат','Category')},
     {section:t('4. Сопровождающие и виза','4. Ілесіп жүретіндер және виза','4. Escorts and visa')},
     {key:'escorts',short:t('Сопровождающие'),type:'select',required:true,options:YN,wide:true,label:t('Поедут ли с участником свои сопровождающие (например, родитель или учитель)?','Қатысушымен бірге өз ілесіп жүретіндері (мысалы, ата-ана немесе мұғалім) барады ма?','Will escorts (e.g. a parent or teacher) travel with the participant?')},
-    {key:'escorts_list',type:'group',min:1,max:3,when:{key:'escorts',value:'Да'},label:t('Сопровождающие (до 3)','Ілесіп жүретіндер (3-ке дейін)','Escorts (up to 3)'),item:t('Сопровождающий','Ілесіп жүретін адам','Escort'),
+    {key:'escorts_list',type:'group',min:1,max:30,when:{key:'escorts',value:'Да'},label:t('Сопровождающие','Ілесіп жүретіндер','Escorts'),item:t('Сопровождающий','Ілесіп жүретін адам','Escort'),
       count:t('Количество сопровождающих','Ілесіп жүретіндер саны','Number of escorts'),add:t('Добавить сопровождающего','Ілесіп жүретін адамды қосу','Add an escort'),
       hint:t('ФИО и номер паспорта — латиницей, как в паспорте','Аты-жөні мен төлқұжат нөмірі — латынша, төлқұжаттағыдай','Name and passport number — Latin letters, as in the passport'),
       fields:[{key:'name',short:t('ФИО'),type:'text',required:true,max:160,auto:'off',label:t('ФИО сопровождающего (латиницей, как в паспорте)','Ілесіп жүретін адамның аты-жөні (латынша, төлқұжаттағыдай)','Escort’s full name (Latin, as in the passport)')},
