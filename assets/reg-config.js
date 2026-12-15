@@ -118,7 +118,6 @@
   const ROOMS=[t('Двухместное','Екі орындық','Double'),t('Трёхместное','Үш орындық','Triple'),t('Одноместное','Бір орындық','Single')];
   const GRADES=Array.from({length:12},(_,i)=>t(String(i+1),String(i+1),String(i+1)));
   const FIN_CATEGORIES=['3–4','5–6','7–8','9–10','11–12'].map(g=>t(g+' кл',g+' сынып',g+' gr.'));
-  const esc={when:{key:'escorts',value:'Да'}};
   const FINALIST=[
     {section:t('1. Участник','1. Қатысушы','1. Participant')},
     {...name,label:t('ФИО участника (латиницей, как в документе)','Қатысушының аты-жөні (латынша, құжаттағыдай)','Participant’s full name (Latin, as in the passport)'),hint:latin},
@@ -142,15 +141,17 @@
     {key:'category',type:'select',required:true,options:FIN_CATEGORIES,label:t('Категория','Санат','Category')},
     {section:t('4. Сопровождающие и виза','4. Ілесіп жүретіндер және виза','4. Escorts and visa')},
     {key:'escorts',type:'select',required:true,options:YN,wide:true,label:t('Поедут ли с участником свои сопровождающие (например, родитель или учитель)?','Қатысушымен бірге өз ілесіп жүретіндері (мысалы, ата-ана немесе мұғалім) барады ма?','Will escorts (e.g. a parent or teacher) travel with the participant?')},
-    {key:'escorts_count',type:'number',min:1,max:20,...esc,label:t('Сколько сопровождающих поедут?','Неше адам ілесіп барады?','How many escorts will travel?')},
-    {key:'escorts_names',type:'textarea',max:900,...esc,label:t('ФИО сопровождающих латиницей, как в паспорте','Ілесіп жүретіндердің аты-жөні (латынша, төлқұжаттағыдай)','Escorts’ full names (Latin, as in the passport)'),hint:t('Каждый с новой строки','Әрқайсысы жаңа жолдан','One per line')},
-    {key:'escorts_passport',type:'textarea',max:900,...esc,label:t('Номер паспорта сопровождающих','Ілесіп жүретіндердің төлқұжат нөмірі','Escorts’ passport numbers'),hint:t('В том же порядке, что и ФИО; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order as the names; one per line')},
-    {key:'escorts_passport_exp',type:'textarea',required:true,max:900,...esc,label:t('Срок действия паспорта сопровождающих','Ілесіп жүретіндердің төлқұжат мерзімі','Escorts’ passport expiry dates'),hint:t('В том же порядке; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order; one per line')},
-    {key:'escorts_iin',type:'textarea',max:900,...esc,label:t('ИИН сопровождающих (12 цифр)','Ілесіп жүретіндердің ЖСН (12 сан)','Escorts’ IINs (12 digits)'),hint:t('В том же порядке; каждый с новой строки','Сол ретпен; әрқайсысы жаңа жолдан','In the same order; one per line')},
+    {key:'escorts_list',type:'group',min:1,max:3,when:{key:'escorts',value:'Да'},label:t('Сопровождающие (до 3)','Ілесіп жүретіндер (3-ке дейін)','Escorts (up to 3)'),item:t('Сопровождающий','Ілесіп жүретін адам','Escort'),
+      count:t('Количество сопровождающих','Ілесіп жүретіндер саны','Number of escorts'),add:t('Добавить сопровождающего','Ілесіп жүретін адамды қосу','Add an escort'),
+      hint:t('ФИО и номер паспорта — латиницей, как в паспорте','Аты-жөні мен төлқұжат нөмірі — латынша, төлқұжаттағыдай','Name and passport number — Latin letters, as in the passport'),
+      fields:[{key:'name',type:'text',required:true,max:160,auto:'off',label:t('ФИО сопровождающего (латиницей, как в паспорте)','Ілесіп жүретін адамның аты-жөні (латынша, төлқұжаттағыдай)','Escort’s full name (Latin, as in the passport)')},
+        {key:'passport',type:'text',required:true,max:30,auto:'off',label:t('Номер паспорта сопровождающего','Ілесіп жүретін адамның төлқұжат нөмірі','Escort’s passport number')},
+        {key:'passport_exp',type:'date',required:true,label:t('Срок действия паспорта','Төлқұжаттың жарамдылық мерзімі','Passport expiry date')},
+        {key:'iin',type:'text',required:true,max:12,digits:12,auto:'off',label:t('ИИН сопровождающего (12 цифр)','Ілесіп жүретін адамның ЖСН (12 сан)','Escort’s IIN (12 digits)')},
+        {key:'room',type:'select',required:true,options:ROOMS,label:t('Тип размещения сопровождающего','Ілесіп жүретін адамның орналасу түрі','Escort’s room type')}]},
     {key:'visa',type:'select',required:true,options:YN,label:t('Нужна ли вам виза?','Сізге виза қажет пе?','Do you need a visa?')},
     {section:t('5. Проживание','5. Тұру','5. Accommodation')},
     {key:'room',type:'select',required:true,options:ROOMS,label:t('Тип размещения УЧАСТНИКА','ҚАТЫСУШЫНЫҢ орналасу түрі','Participant’s room type')},
-    {key:'escorts_rooms',type:'textarea',max:900,...esc,label:t('Тип размещения сопровождающих','Ілесіп жүретіндердің орналасу түрі','Escorts’ room types'),hint:t('Для каждого: двухместное / трёхместное / одноместное. Каждый с новой строки, в том же порядке, что и в списке выше','Әрқайсысы үшін: екі / үш / бір орындық. Әрқайсысы жаңа жолдан, жоғарыдағы тізім ретімен','For each: double / triple / single. One per line, in the same order as above')},
     {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро за одного участника. Ссылка на оплату появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро төленеді. Төлем сілтемесі сауалнама жіберілген соң көрсетіледі.','The total is 750 euro per participant. The payment link appears right after you submit the form.')},
   ];
 
