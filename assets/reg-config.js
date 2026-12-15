@@ -153,7 +153,7 @@
     {key:'visa',short:t('Виза'),type:'select',required:true,options:YN,label:t('Нужна ли вам виза?','Сізге виза қажет пе?','Do you need a visa?')},
     {section:t('5. Проживание','5. Тұру','5. Accommodation')},
     {key:'room',short:t('Размещение участника'),type:'select',required:true,options:ROOMS,label:t('Тип размещения УЧАСТНИКА','ҚАТЫСУШЫНЫҢ орналасу түрі','Participant’s room type')},
-    {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро за одного участника. Ссылка на оплату появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро төленеді. Төлем сілтемесі сауалнама жіберілген соң көрсетіледі.','The total is 750 euro per participant. The payment link appears right after you submit the form.')},
+    {section:t('6. Оплата','6. Төлем','6. Payment'),intro:t('Итого к оплате 750 евро за одного участника. Оплата — через Kaspi, кнопка оплаты появится сразу после отправки анкеты.','Бір қатысушы үшін барлығы 750 еуро төленеді. Төлем — Kaspi арқылы, төлем батырмасы сауалнама жіберілген соң көрсетіледі.','The total is 750 euro per participant. Payment is via Kaspi; the payment button appears right after you submit the form.')},
   ];
 
   const REPUBLIC=[name,birth,grade,klass,school,city,lang,subjects,parent,phone,email,comment];
@@ -182,7 +182,7 @@
     flows:{
       // Приём анкет на республиканский этап (очная олимпиада 12.12.2026) закрыт с 11.12.2026; чтобы открыть снова — убрать until.
       'subjects:republic':{fields:REPUBLIC,pay:KASPI,until:'2026-12-11T00:00:00+05:00',offer:{id:'atlantia-subjects-offer-2026-10-02',url:'/oferta'}},
-      'finalists:international':{fields:FINALIST,pay:{url:'https://kz.atlantiaolympiad.com/index.php'},formTitle:t('Анкета финалиста','Финалист сауалнамасы','Finalist form'),
+      'finalists:international':{fields:FINALIST,pay:KASPI,formTitle:t('Анкета финалиста','Финалист сауалнамасы','Finalist form'),
         name:v=>String(v.participant_name||'').trim(),
         offer:{id:'atlantia-finalists-offer-2026-12-15',url:'/oferta',
           read:t('Прочитайте публичную оферту, Положение и регламент олимпиады: условия мирового финала, стоимость, оплата и возврат.','Жария офертаны, Ережені және олимпиада регламентін оқыңыз: әлемдік финал шарттары, құны, төлемі және қайтару.','Read the public offer, the Regulations and the olympiad rules: terms of the world final, price, payment and refunds.'),
