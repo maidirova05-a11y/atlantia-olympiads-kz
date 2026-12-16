@@ -87,8 +87,8 @@ Mailing the passwords after an import: `scripts/send-passwords.mjs "<stage, e.g.
 of that stage the login (e-mail) and a 6-digit password, which becomes the account password (`resultsLetter` in `mailer.js`,
 language of the participant). Parents who set an own password keep it (their letter has no password). `--dry` lists the
 recipients, `--test <e-mail>` sends one sample and stores nothing, `--again` re-sends; sent letters are recorded in
-`res:sent:<stage>:<email>`, so a re-run after a mail failure writes only to the rest. `scripts/` is not in the Docker image:
-copy it in first (`docker compose cp scripts app:/app/`).
+`res:sent:<stage>:<email>`, so a re-run after a mail failure writes only to the rest. `scripts/` is part of the Docker image
+(it is never served: `server/index.cjs` closes it), so no copying is needed.
 
 ## Results export for the AZ Group admin (`api/results/export.js`)
 `GET /api/results/export` with `Authorization: Bearer <RESULTS_EXPORT_TOKEN>` returns every imported row
