@@ -11,13 +11,16 @@
 //                                              read «28.11.2026 Только для школы …» or registrants picked another date
 //   … --merge                                  add a new stage: results of other stages stay (archive for the admin «Результаты олимпиад»),
 //                                              rows of the stages in this sheet replace the earlier import of those stages, no address is removed
+//   … --replace                                without --merge: allow the import to remove stages that are stored but not in this sheet
+//                                              (otherwise it stops and names them, so a new stage is never loaded over the old ones by mistake)
 //
 // On the server run it inside the app container: docker compose exec app node scripts/import-results.mjs <file>.
 // The sheet that has a «БАЛЛ»/«Результат» column is read (on the «24.10 Результаты» file it is «РЕГИСТРАЦИЯ»);
 // columns are found by their header text, so their order may change. The subject («Предмет») picks the
 // certificate design: math, physics, chemistry, informatics or biology; a row with another subject is skipped. A certificate is issued ONLY to the address in the «Почта» column (parent e-mail); rows without
 // it, without a score or with «Явка» = 0 are skipped and listed. One e-mail may have several children.
-// Without --merge re-running replaces the previous import completely (accounts and passwords are kept).
+// Without --merge re-running replaces the previous import completely (accounts and passwords are kept); if that would remove
+// stored stages that are not in this sheet, it stops unless --replace is given.
 // Every run records when each of its stages was published (key res:stages) — shown in the admin as «дата публикации».
 import { createRequire } from 'node:module';
 import { readXlsx } from './lib/xlsx.mjs';
@@ -31,6 +34,7 @@ const { subjectKey } = require('../api/_lib/subjects.js');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const merge = args.includes('--merge');
+const replace = args.includes('--replace');
 const adds = [];
 const fixes = new Map();
 const renames = new Map();
@@ -44,7 +48,7 @@ for (let i = 0; i < args.length; i++) {
   else if (args[i] === '--also') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to || !isEmail(normEmail(to))) { console.error('bad --also, expected "почта-из-таблицы=другая-почта"'); process.exit(1); } alsos.push([normEmail(from), normEmail(to)]); }
   else if (args[i] === '--fix') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to) { console.error('bad --fix, expected "старая=новая"'); process.exit(1); } fixes.set(normEmail(from), normEmail(to)); }
   else if (args[i] === '--stage') stageArg = String(args[++i] || '').replace(/\s+/g, ' ').trim();
-  else if (args[i] !== '--dry' && args[i] !== '--merge') file = args[i];
+  else if (args[i] !== '--dry' && args[i] !== '--merge' && args[i] !== '--replace') file = args[i];
 }
 if (!file) {
   console.error('usage: node scripts/import-results.mjs <file.xlsx> [--dry] [--add "ФИО|email|балл"]');
@@ -148,6 +152,15 @@ const old = JSON.parse((await db.get('res:index')) || '[]');
 const where = { redis: 'Upstash Redis', postgres: 'Postgres (таблица kv)', file: '.data/dev-store.json' }[db.kind] || db.kind;
 const stages = [...new Set([...byEmail.values()].flat().map((p) => p.stage))];
 const now = new Date().toISOString();
+if (!merge && !replace) {
+  // A full re-import drops every stage that is not in this sheet (from the cabinet and from the admin): never by accident.
+  const lost = Object.keys(JSON.parse((await db.get('res:stages')) || '{}') || {}).filter((s) => !stages.includes(s));
+  if (lost.length) {
+    console.error(`в ${where} уже есть этапы, которых нет в этой таблице: ${lost.join('; ')}.\n` +
+      'Новый этап загружайте с --merge (прежние сохранятся). Чтобы действительно заменить всё и удалить эти этапы, добавьте --replace. Ничего не записано.');
+    process.exit(1);
+  }
+}
 // Index first (old ∪ new): an interrupted import never leaves keys the next run does not know about.
 await db.set('res:index', JSON.stringify([...new Set([...old, ...byEmail.keys()])]));
 if (merge) {
@@ -163,6 +176,14 @@ if (merge) {
     const prev = JSON.parse((await db.get(key.cc(email))) || '[]') || [];
     await db.set(key.cc(email), JSON.stringify([...new Set([...prev, ...to])]));
   }
+  // Addresses that are not in this sheet keep their earlier rows of its stages (e.g. an address corrected with --fix):
+  // nothing is removed here, they are only listed so the operator can check them.
+  const others = old.filter((e) => !byEmail.has(e));
+  const stale = (await db.getMany(others.map(key.people))).flatMap((v, i) => {
+    let list; try { list = JSON.parse(v || '[]'); } catch { list = []; }
+    return Array.isArray(list) && list.some((p) => p && stages.includes(p.stage)) ? [others[i]] : [];
+  });
+  if (stale.length) console.log(`  внимание: у ${stale.length} адресов, которых нет в этой таблице, остались прежние результаты этих этапов (не удалены): ${stale.join(', ')}`);
   const meta = JSON.parse((await db.get('res:stages')) || '{}') || {};
   for (const s of stages) meta[s] = { importedAt: now };
   await db.set('res:stages', JSON.stringify(meta));

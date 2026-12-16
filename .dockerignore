@@ -13,3 +13,5 @@ docker.env.*
 !docker.env.example
 *.bak*
 *.sh
+.env.*
+.data

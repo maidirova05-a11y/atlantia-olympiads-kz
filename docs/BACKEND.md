@@ -58,7 +58,8 @@ Loading results: `vercel env pull .env.local`, then `npm run import-results -- "
 check the sheet, `--add "ФИО|email|балл"` for an extra row). Columns are found by header (`Код участника`, `ФИО`,
 `Результат`, `Город`, `Школа`, `Явка`, `Класс`, `Почта`, `Язык`); the stage date is the `17.10.2026, Астана` cell.
 Re-importing replaces all results; accounts and passwords stay, except for addresses no longer in the sheet: their
-results, account and pending code are deleted. Without the Upstash env the import writes to
+results, account and pending code are deleted. If the store holds stages that are not in the sheet, a re-import without
+`--merge` stops and names them (nothing is written): load a new stage with `--merge`, or add `--replace` to really drop them. Without the Upstash env the import writes to
 `.data/dev-store.json` for `npm run dev`.
 
 ## Tests
@@ -86,8 +87,8 @@ Mailing the passwords after an import: `scripts/send-passwords.mjs "<stage, e.g.
 of that stage the login (e-mail) and a 6-digit password, which becomes the account password (`resultsLetter` in `mailer.js`,
 language of the participant). Parents who set an own password keep it (their letter has no password). `--dry` lists the
 recipients, `--test <e-mail>` sends one sample and stores nothing, `--again` re-sends; sent letters are recorded in
-`res:sent:<stage>:<email>`, so a re-run after a mail failure writes only to the rest. `scripts/` is not in the Docker image:
-copy it in first (`docker compose cp scripts app:/app/`).
+`res:sent:<stage>:<email>`, so a re-run after a mail failure writes only to the rest. `scripts/` is part of the Docker image
+(it is never served: `server/index.cjs` closes it), so no copying is needed.
 
 ## Results export for the AZ Group admin (`api/results/export.js`)
 `GET /api/results/export` with `Authorization: Bearer <RESULTS_EXPORT_TOKEN>` returns every imported row
