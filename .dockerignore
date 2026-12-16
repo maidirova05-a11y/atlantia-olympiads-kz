@@ -4,7 +4,6 @@
 node_modules
 test
 docs
-scripts
 *.md
 *.csv
 docker.env

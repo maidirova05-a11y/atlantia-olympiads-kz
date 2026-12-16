@@ -7,6 +7,8 @@
 //   … --fix "почта-из-таблицы=правильная-почта"      correct a mistyped address without editing the sheet (repeatable)
 //   … --also "почта-из-таблицы=ещё-одна-почта"      the same participants are also reachable by a second address (e.g. «Почта 2»); the first keeps working, and a code requested for either address is mailed to both (repeatable)
 //   … --rename "ФИО из таблицы=ФИО на сертификате"   correct a name (repeatable); the new one is printed on the certificate as is
+//   … --stage "28.11.2026, Астана"             one stage for every row (the sheet's own date cells are ignored), e.g. when they
+//                                              read «28.11.2026 Только для школы …» or registrants picked another date
 //   … --merge                                  add a new stage: results of other stages stay (archive for the admin «Результаты олимпиад»),
 //                                              rows of the stages in this sheet replace the earlier import of those stages, no address is removed
 //
@@ -35,11 +37,13 @@ const renames = new Map();
 const alsos = [];
 const ccMap = new Map(); // address → other addresses that get the same code letter
 let file = '';
+let stageArg = '';
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--add') adds.push(args[++i] || '');
   else if (args[i] === '--rename') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to) { console.error('bad --rename, expected "старое=новое"'); process.exit(1); } renames.set(from.replace(/\s+/g, ' ').trim().toLowerCase(), to.replace(/\s+/g, ' ').trim()); }
   else if (args[i] === '--also') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to || !isEmail(normEmail(to))) { console.error('bad --also, expected "почта-из-таблицы=другая-почта"'); process.exit(1); } alsos.push([normEmail(from), normEmail(to)]); }
   else if (args[i] === '--fix') { const [from, to] = String(args[++i] || '').split('='); if (!from || !to) { console.error('bad --fix, expected "старая=новая"'); process.exit(1); } fixes.set(normEmail(from), normEmail(to)); }
+  else if (args[i] === '--stage') stageArg = String(args[++i] || '').replace(/\s+/g, ' ').trim();
   else if (args[i] !== '--dry' && args[i] !== '--merge') file = args[i];
 }
 if (!file) {
@@ -60,18 +64,25 @@ const hasScore = (s) => s.rows[0] && Object.values(s.rows[0]).some((v) => /^\s*(
 const sheet = sheets.find(hasScore) || sheets[0];
 const [header, ...rows] = sheet.rows;
 const col = (re) => Object.keys(header).find((k) => re.test(clean(header[k])));
+// Bilingual headers of the registration form («Қатысушының ТАӘ … ФИО участника», «Мектеп Школа», «Ата-анасының … почтасы
+// Электронная почта родителя») are recognised too; the teacher's e-mail column is never taken.
 const C = {
-  code: col(/^код/i), name: col(/^фио$/i), score: col(/^результат|^балл/i), city: col(/^город/i),
-  school: col(/^школа/i), attended: col(/^явка/i), grade: col(/^класс/i), email: col(/^почта$/i), lang: col(/^язык/i), subject: col(/^предмет/i),
+  code: col(/^код/i), name: col(/^фио$/i) || col(/фио участника/i), score: col(/^результат|^балл/i), city: col(/^город/i) || col(/(^|\s)город$/i),
+  school: col(/^школа/i) || col(/(^|\s)школа$/i), attended: col(/^явка/i), grade: col(/^класс/i) || col(/(^|\s)класс$/i),
+  email: col(/^почта$/i) || col(/почта родителя|ата-анасының.*почта/i), lang: col(/^язык/i) || col(/язык участия/i),
+  subject: col(/^предмет/i) || col(/предмет олимпиады/i),
 };
-for (const k of ['name', 'score', 'email', 'subject']) if (!C[k]) { console.error(`column not found: ${k} (sheet «${sheet.name}»)`); process.exit(1); }
+for (const k of ['name', 'score', 'email', 'subject']) if (!C[k]) { console.error(`column not found: ${k} (sheet «${sheet.name}») — подпишите в первой строке столбцы «ФИО», «Балл», «Почта», «Предмет»`); process.exit(1); }
 
 // Stage date/place ("17.10.2026, Астана") sits in an unnamed column; take it per row, else the most common.
 const DATE = /^\d{2}\.\d{2}\.\d{4}(,\s*[^,]+)?$/;
-const stageOf = (r) => Object.values(r).map(clean).find((v) => DATE.test(v)) || '';
+if (stageArg && !DATE.test(stageArg)) { console.error(`bad --stage «${stageArg}», expected "ДД.ММ.ГГГГ, Город"`); process.exit(1); }
+const stageOf = (r) => stageArg || Object.values(r).map(clean).find((v) => DATE.test(v)) || '';
 const counts = {};
 for (const r of rows) { const s = stageOf(r); if (s) counts[s] = (counts[s] || 0) + 1; }
 const commonStage = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+if (!commonStage) { console.error('в таблице нет даты этапа вида «28.11.2026, Астана» — укажите её: --stage "ДД.ММ.ГГГГ, Город"'); process.exit(1); }
+let noStage = 0; // rows without a date cell of their own: they get the most common stage
 
 const byEmail = new Map();
 const skipped = [];
@@ -95,7 +106,7 @@ for (const r of rows) {
     grade: clean(r[C.grade]),
     school: clean(r[C.school]),
     city: clean(r[C.city]),
-    stage: stageOf(r) || commonStage,
+    stage: stageOf(r) || (noStage++, commonStage),
     lang: langOf(clean(r[C.lang])),
     subject: subjectKey(r[C.subject]),
   });
@@ -119,11 +130,17 @@ for (const a of adds) {
 const total = [...byEmail.values()].reduce((n, l) => n + l.length, 0);
 console.log(`лист «${sheet.name}»: ${total} участников, ${byEmail.size} адресов почты`);
 for (const [e, l] of byEmail) if (l.length > 1) console.log(`  несколько детей на одной почте: ${e} — ${l.map((p) => p.name).join(', ')}`);
+if (noStage) console.log(`  без своей даты этапа: ${noStage} — записаны в «${commonStage}»; если это не так, укажите --stage "ДД.ММ.ГГГГ, Город"`);
+if (Object.keys(counts).length > 1 && !stageArg) console.log(`  в таблице несколько этапов: ${Object.entries(counts).map(([k, n]) => `${k} (${n})`).join('; ')}`);
 if (skipped.length) {
   console.log(`пропущено ${skipped.length} (сертификат не выдаётся, пока в таблице нет почты):`);
   for (const s of skipped) console.log('  ' + s);
 }
-if (dry) process.exit(0);
+if (dry) {
+  console.log('столбцы: ' + Object.entries(C).filter(([, v]) => v).map(([k, v]) => k + '=' + v).join(' '));
+  console.log('пример: ' + JSON.stringify([...byEmail.values()][0]?.[0]));
+  process.exit(0);
+}
 
 const db = store.get();
 if (!db) { console.error('no store: set DATABASE_URL (Postgres) or UPSTASH_REDIS_REST_URL/TOKEN'); process.exit(1); }
