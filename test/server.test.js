@@ -32,8 +32,17 @@ test('pages and clean URLs', async () => {
 test('world-final programme (images and PDF, ru + kk) is served', async () => {
   for (const lang of ['ru', 'kk']) {
     for (let n = 1; n <= 4; n++) assert.equal((await get(`/assets/world-final/wf-${lang}-${n}.webp`)).status, 200, `${lang} ${n}`);
+    for (let n = 1; n <= 2; n++) assert.equal((await get(`/assets/world-final/wf-${lang}-wide-${n}.webp`)).status, 200, `${lang} wide ${n}`);
     const pdf = await get(`/assets/world-final/atlantia-world-final-${lang}.pdf`);
     assert.equal(pdf.status, 200);
+    assert.match(pdf.headers.get('content-type') || '', /application\/pdf/);
+  }
+});
+
+test('robotics regulations PDF (ru + kk) is served', async () => {
+  for (const lang of ['ru', 'kk']) {
+    const pdf = await get(`/assets/docs/robotics-polozhenie-${lang}.pdf`);
+    assert.equal(pdf.status, 200, lang);
     assert.match(pdf.headers.get('content-type') || '', /application\/pdf/);
   }
 });

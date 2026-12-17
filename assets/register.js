@@ -209,7 +209,12 @@
     const kids=[];
     if(w.noEn)kids.push(h('p',{class:'r-hint'},w.noEn));
     kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↓'),finalistFlow()&&h('button',{class:'btn btn-pri',type:'button',onclick:()=>{S.track='finalists';S.stage='international';S.view='form';S.errors={};S.error='';render(true)}},w.reg)));
-    kids.push(h('div',{class:'wf-pages'},[1,2,3,4].map(n=>h('img',{src:'/assets/world-final/wf-'+code+'-'+n+'.webp',alt:w.alt+' '+n+'/4',width:1076,height:1521,loading:n===1?'eager':'lazy',decoding:'async'}))));
+    // Телефон: 4 вертикальные страницы (wf-<lang>-N). Компьютер (от 900px): 2 горизонтальные (wf-<lang>-wide-N) —
+    // они идут вместо страниц 1–2, страницы 3–4 скрыты (lazy, поэтому скрытые не загружаются).
+    const WIDE='(min-width: 900px)',wf=n=>'/assets/world-final/wf-'+code+'-'+n+'.webp';
+    kids.push(h('div',{class:'wf-pages'},[1,2,3,4].map(n=>h('picture',{class:n>2?'wf-m':null},
+      n<=2&&h('source',{media:WIDE,srcset:wf('wide-'+n),width:1600,height:1132}),
+      h('img',{src:wf(n),alt:w.alt+' '+n,width:1076,height:1521,loading:n===1?'eager':'lazy',decoding:'async'})))));
     const mine=savedCard();if(mine)kids.push(mine);
     return kids;
   }
