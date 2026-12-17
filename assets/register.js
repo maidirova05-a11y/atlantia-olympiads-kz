@@ -432,22 +432,27 @@
       if(shown(f))card.fields.push(f);
     }
     const cbText=F.crossBorder&&typeof F.crossBorder==='object'?L(F.crossBorder):T().cb;
+    // Оферта и подтверждения: в анкетах с сертификатами оферта и её галочка — в первом блоке вместе с согласием на персональные данные (до анкеты),
+    // а подтверждение достоверности сведений (offer.truthTitle) — в конце, после загрузки файлов.
+    const truthBox=F.truth?consentBox('truth','_truth','f-truth',L(F.truth)):[];
+    const offerBits=[h('p',null,offerUrl?(offer.read?L(offer.read):T().offerRead):T().offerPending),
+        offerUrl&&h('p',null,h('a',{href:offerUrl,target:'_blank',rel:'noopener'},offer.open?L(offer.open):T().offerOpen,' ↗')),
+        // offer.more: [{url, open}] — ещё документы рядом с офертой (например, Положение)
+        ...(offerUrl&&Array.isArray(offer.more)?offer.more.filter(m=>safeUrl(m.url)).map(m=>h('p',null,h('a',{href:safeUrl(m.url),target:'_blank',rel:'noopener'},L(m.open),' ↗'))):[]),
+        ...consentBox('accepted','_offer','f-offer',offer.accept?L(offer.accept):T().accept)];
+    const offerCard=h('section',{class:'r-card r-offer'},h('h2',null,offer.title?L(offer.title):T().offer),...offerBits,...(F.certs?[]:truthBox));
     // Согласие на персональные данные: в анкетах с сертификатами — первым блоком, до загрузки файлов.
-    const pdCard=h('section',{class:'r-card r-offer'},h('h2',null,T().pd),
+    const pdCard=h('section',{class:'r-card r-offer'},h('h2',null,F.certs&&offer.title?L(offer.title):T().pd),
         ...consentBox('pd','_pd','f-pd',[F.team?T().pdTeamA:T().pdA,h('a',{href:azUrl('/consent'),target:'_blank',rel:'noopener'},T().pdLink),F.team?T().pdTeam:T().pdB,
           h('a',{href:azUrl('/privacy'),target:'_blank',rel:'noopener'},T().pdPol),T().pdC]),
-        ...(needCb()?consentBox('cb','_cb','f-cb',cbText):[]));
+        ...(needCb()?consentBox('cb','_cb','f-cb',cbText):[]),
+        ...(F.certs?offerBits:[]));
+    const truthCard=F.certs&&F.truth?h('section',{class:'r-card r-offer'},h('h2',null,offer.truthTitle?L(offer.truthTitle):T().offer),...truthBox):null;
     const form=h('form',{class:'r-form',novalidate:true,onsubmit:submit},
       F.certs&&pdCard,
       cards.map(c=>h('section',{class:'r-card'},h('h2',null,c.title),c.intro&&h('p',{class:'r-hint r-intro'},L(c.intro)),h('div',{class:'r-grid'},c.fields.map(f=>field(f))))),
       F.certs&&!certGroup(F)&&viewCerts(),
-      h('section',{class:'r-card r-offer'},h('h2',null,offer.title?L(offer.title):T().offer),
-        h('p',null,offerUrl?(offer.read?L(offer.read):T().offerRead):T().offerPending),
-        offerUrl&&h('p',null,h('a',{href:offerUrl,target:'_blank',rel:'noopener'},offer.open?L(offer.open):T().offerOpen,' ↗')),
-        // offer.more: [{url, open}] — ещё документы рядом с офертой (например, Положение)
-        ...(offerUrl&&Array.isArray(offer.more)?offer.more.filter(m=>safeUrl(m.url)).map(m=>h('p',null,h('a',{href:safeUrl(m.url),target:'_blank',rel:'noopener'},L(m.open),' ↗'))):[]),
-        ...consentBox('accepted','_offer','f-offer',offer.accept?L(offer.accept):T().accept),
-        ...(F.truth?consentBox('truth','_truth','f-truth',L(F.truth)):[])),
+      F.certs?truthCard:offerCard,
       !F.certs&&pdCard,
       h('input',{class:'hp',name:'website',tabindex:'-1',autocomplete:'off','aria-hidden':'true',id:'f-website'}),
       S.error&&h('p',{class:'r-alert',role:'alert'},S.error),

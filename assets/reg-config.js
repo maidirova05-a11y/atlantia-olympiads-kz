@@ -173,7 +173,7 @@
     ],
     stages:[
       {id:'republic',name:t('Республиканский этап','Республикалық кезең','National round'),desc:t('Очно в городах Казахстана. Оплата — AZ GROUP через Kaspi','Қазақстан қалаларында күндізгі. Төлем — AZ GROUP, Kaspi арқылы','In person in Kazakhstan. Payment to AZ GROUP via Kaspi'),
-        byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 13 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 13 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 13 January. Fee: 15,000 ₸ per team via Kaspi')}}},
+        byTrack:{robotics:{name:t('Республиканский отбор (онлайн)','Республикалық іріктеу (онлайн)','National selection (online)'),desc:t('Анкета команды и подтверждение призового места. Приём анкет — с 1 декабря по 11 января. Участие — 15 000 ₸ с команды через Kaspi','Команда сауалнамасы және жүлделі орынды растау. Сауалнама қабылдау — 1 желтоқсаннан 11 қаңтарға дейін. Қатысу — командадан 15 000 ₸, Kaspi арқылы','Team form and prize place confirmation. Applications: 1 December – 11 January. Fee: 15,000 ₸ per team via Kaspi')}}},
       // Только для направления «финалисты» (анкета финалиста): на сервере международный этап открыт лишь для atlantia:finalists.
       {id:'international',name:t('Мировой финал','Әлемдік финал','World final'),desc:t('Анкета финалиста. Оплата — международному организатору в евро','Финалист сауалнамасы. Төлем — халықаралық ұйымдастырушыға еурода','Finalist form. Payment to the international organiser in euro')},
       // Международный этап убран из регистрации (решение владельца, 14.12.2026): на сайте — только республиканский.
@@ -190,14 +190,14 @@
           accept:t('Ознакомлен(а) с Положением, Офертой и регламентом олимпиады и принимаю их условия.','Ережемен, Офертамен және олимпиада регламентімен таныстым және олардың шарттарын қабылдаймын.','I have read the Regulations, the Offer and the olympiad rules and accept their terms.')},
         truth:t('Законный представитель согласен на поездку несовершеннолетнего участника; документы для выезда обеспечены.','Заңды өкіл кәмелетке толмаған қатысушының сапарына келіседі; шығуға қажетті құжаттар қамтамасыз етілген.','The legal representative consents to the minor participant’s trip; the documents needed for departure are in place.'),
         crossBorder:t('Даю согласие на обработку и передачу персональных данных участника и сопровождающих международному организатору.','Қатысушының және ілесіп жүретіндердің дербес деректерін өңдеуге және халықаралық ұйымдастырушыға беруге келісім беремін.','I consent to the processing and transfer of the personal data of the participant and escorts to the international organiser.')},
-      // Приём анкет: с 1 декабря по 13 января включительно (п. 6.2 Положения), время Астаны.
-      'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-14T00:00:00+05:00',
+      // Приём анкет: с 1 декабря по 11 января включительно (по решению владельца, 17.12.2026; в Положении и оферте пока 13 января), время Астаны.
+      'robotics:republic':{fields:ROBOTICS_SELECTION,pay:KASPI,certs:true,team:true,from:'2026-12-01T00:00:00+05:00',until:'2027-01-12T00:00:00+05:00',
         formTitle:t('Анкета команды','Команда сауалнамасы','Team form'),
         // Чек прикладывается в самой анкете (раздел 5), вместо оферты — Положение и согласия.
         steps:[t('Этап','Кезең','Stage'),t('Анкета и оплата','Сауалнама және төлем','Form & payment'),t('Согласия','Келісімдер','Consents'),t('Готово','Дайын','Done')],
         name:v=>'Команда «'+String(v.team||'').trim()+'» — '+String(v.leader_name||'').trim(),
         // Своя оферта робототехники (/robotics-oferta); Положение — её неотъемлемая часть (п. 1.3 оферты).
-        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('6. Согласия и подтверждения','6. Келісімдер мен растаулар','6. Consents and confirmations'),
+        offer:{id:'atlantia-robotics-offer-2026-12-01',url:'/robotics-oferta',title:t('Персональные данные и публичная оферта','Дербес деректер және жария оферта','Personal data and public offer'),truthTitle:t('6. Подтверждение достоверности','6. Деректердің дұрыстығын растау','6. Confirmation of accuracy'),
           read:t('Прочитайте публичную оферту об участии в республиканском отборе по робототехнике и Положение об Отборе: условия, оплата, возврат, категории и требования к призовым местам.','Робототехника бойынша республикалық іріктеуге қатысу туралы жария офертамен және Іріктеу туралы ережемен танысыңыз: шарттар, төлем, қайтару, санаттар және жүлделі орындарға қойылатын талаптар.','Read the public offer for the national robotics selection and the Regulations on the Selection: terms, payment, refunds, categories and prize place requirements (in Russian and Kazakh).'),
           open:t('Открыть публичную оферту','Жария офертаны ашу','Open the public offer'),
           more:[{url:'/robotics-polozhenie',open:t('Открыть Положение','Ережені ашу','Open the Regulations')}],
