@@ -2,11 +2,11 @@
 // в EN показывается русский текст с пояснением. Переключатель языка меняет текст, меню и подсказку. Ключ хранилища языка общий с основным сайтом.
 (function(){
   const UI={
-    ru:{back:'На главную',print:'Распечатать',title:'Положение: робототехника',note:'',reg:'Подать анкету команды →',robo:'Робототехника на сайте',offer:'Публичная оферта',dl_ru:'Смотреть оригинал с подписями · русский',dl_kk:'Смотреть оригинал с подписями · казахский',
+    ru:{back:'На главную',print:'Распечатать',title:'Положение: робототехника',note:'',reg:'Подать анкету команды →',robo:'Робототехника на сайте',offer:'Публичная оферта',dl_ru:'Смотреть «Положение» · русский',dl_kk:'Смотреть «Положение» · казахский',
       n_subj:'Предметы',n_robo:'Робототехника',n_doc:'Положение',n_res:'Результаты',n_stages:'Этапы',n_format:'Формат',n_prizes:'Призы',n_faq:'Вопросы'},
-    kk:{back:'Басты бетке',print:'Басып шығару',title:'Ереже: робототехника',note:'',reg:'Команда сауалнамасын беру →',robo:'Сайттағы робототехника',offer:'Жария оферта',dl_ru:'Қолы бар түпнұсқаны қарау · орысша',dl_kk:'Қолы бар түпнұсқаны қарау · қазақша',
+    kk:{back:'Басты бетке',print:'Басып шығару',title:'Ереже: робототехника',note:'',reg:'Команда сауалнамасын беру →',robo:'Сайттағы робототехника',offer:'Жария оферта',dl_ru:'«Ережені» қарау · орысша',dl_kk:'«Ережені» қарау · қазақша',
       n_subj:'Пәндер',n_robo:'Робототехника',n_doc:'Ереже',n_res:'Нәтижелер',n_stages:'Кезеңдер',n_format:'Формат',n_prizes:'Жүлделер',n_faq:'Сұрақтар'},
-    en:{back:'Back to home',print:'Print',title:'Regulations: robotics',note:'The regulations are published in Kazakh and Russian. The Russian text is shown below; switch to KZ for the Kazakh text. If you have questions, message us on WhatsApp.',reg:'Submit the team form →',robo:'Robotics on this site',offer:'Public offer',dl_ru:'View the signed original · Russian',dl_kk:'View the signed original · Kazakh',
+    en:{back:'Back to home',print:'Print',title:'Regulations: robotics',note:'The regulations are published in Kazakh and Russian. The Russian text is shown below; switch to KZ for the Kazakh text. If you have questions, message us on WhatsApp.',reg:'Submit the team form →',robo:'Robotics on this site',offer:'Public offer',dl_ru:'View the regulations · Russian',dl_kk:'View the regulations · Kazakh',
       n_subj:'Subjects',n_robo:'Robotics',n_doc:'Regulations',n_res:'Results',n_stages:'Stages',n_format:'Format',n_prizes:'Prizes',n_faq:'FAQ'}
   };
   const root=document.documentElement,key=root.dataset.store;
