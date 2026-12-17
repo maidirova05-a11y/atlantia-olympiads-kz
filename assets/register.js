@@ -419,11 +419,9 @@
   function viewForm(){
     const F=flow();
     const offer=F.offer||{},offerUrl=safeUrl(offer.url);
-    const head=h('div',{class:'r-card r-picked'},
-      h('span',null,h('small',null,T().stage),h('b',null,[tracks.length>1?L(tracks.find(t=>t.id===S.track).name):'',L(stg(stages.find(s=>s.id===S.stage)).name)].filter(Boolean).join(' · '))),
-      h('button',{class:'btn',type:'button',onclick:()=>{S.view='choose';render(true)}},T().change));
+    // Карточка «Этап олимпиады · Изменить» убрана (решение владельца 17.12.2026): этап выбран на шаге 1, регистрация идёт только на республиканский.
     const cl=closedState(F);
-    if(cl)return [stepper(1),head,h('section',{class:'r-card'},h('p',{class:'r-alert',role:'status'},cl==='early'?T().notYet(fmtDay(F.from)):T().closed))];
+    if(cl)return [stepper(1),h('section',{class:'r-card'},h('p',{class:'r-alert',role:'status'},cl==='early'?T().notYet(fmtDay(F.from)):T().closed))];
     // {section:…} в списке полей начинает новую карточку анкеты.
     const cards=[];let card=null;
     for(const f of F.fields){
@@ -458,7 +456,7 @@
       S.error&&h('p',{class:'r-alert',role:'alert'},S.error),
       h('div',{class:'r-actions'},h('button',{class:'btn btn-pri',type:'submit',id:'r-finish',disabled:!canFinish()},S.sending?T().sending:T().finish)),
       F.certs&&!certsReady(F)&&h('p',{class:'r-hint'},allCerts(F).some(c=>c.busy)?T().cWait:certGroup(F)?T().docNeed:T().cNeed));
-    return [stepper(consentsReady()?2:1),head,form];
+    return [stepper(consentsReady()?2:1),form];
   }
   function checkValue(f,v,ctx,e){
     const key=ekey(f,ctx);
