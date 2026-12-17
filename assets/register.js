@@ -124,9 +124,9 @@
   const T=()=>UI[lang];
   // Страница /register показывает программу мирового финала (PDF); анкета остаётся только у робототехники (?track=robotics).
   const WF={
-    ru:{title:'Мировой финал Atlantia',dl:'Скачать программу (PDF)',reg:'Регистрация',alt:'Программа мирового финала, страница',noEn:''},
-    kk:{title:'Әлемдік финал Atlantia',dl:'Бағдарламаны жүктеу (PDF)',reg:'Тіркелу',alt:'Әлемдік финал бағдарламасы, бет',noEn:''},
-    en:{title:'Atlantia world final',dl:'Download the programme (PDF)',reg:'Register',alt:'World final programme, page',noEn:'The programme is available in Russian and Kazakh.'}
+    ru:{title:'Мировой финал Atlantia',dl:'Смотреть программу (PDF)',reg:'Регистрация',alt:'Программа мирового финала, страница',noEn:''},
+    kk:{title:'Әлемдік финал Atlantia',dl:'Бағдарламаны қарау (PDF)',reg:'Тіркелу',alt:'Әлемдік финал бағдарламасы, бет',noEn:''},
+    en:{title:'Atlantia world final',dl:'View the programme (PDF)',reg:'Register',alt:'World final programme, page',noEn:'The programme is available in Russian and Kazakh.'}
   };
   const W=()=>WF[lang]||WF.ru;
   const L=o=>o==null?'':typeof o==='string'?o:(o[lang]||o.ru||'');
@@ -208,7 +208,7 @@
     const w=W(),code=lang==='kk'?'kk':'ru';
     const kids=[];
     if(w.noEn)kids.push(h('p',{class:'r-hint'},w.noEn));
-    kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↓'),finalistFlow()&&h('button',{class:'btn btn-pri',type:'button',onclick:()=>{S.track='finalists';S.stage='international';S.view='form';S.errors={};S.error='';render(true)}},w.reg)));
+    kids.push(h('div',{class:'r-actions'},h('a',{class:'btn btn-pri',href:'/assets/world-final/atlantia-world-final-'+code+'.pdf',target:'_blank',rel:'noopener'},w.dl,' ↗'),finalistFlow()&&h('button',{class:'btn btn-pri',type:'button',onclick:()=>{S.track='finalists';S.stage='international';S.view='form';S.errors={};S.error='';render(true)}},w.reg)));
     // Телефон: 4 вертикальные страницы (wf-<lang>-N). Компьютер (от 900px): 2 горизонтальные (wf-<lang>-wide-N) —
     // они идут вместо страниц 1–2, страницы 3–4 скрыты (lazy, поэтому скрытые не загружаются).
     const WIDE='(min-width: 900px)',wf=n=>'/assets/world-final/wf-'+code+'-'+n+'.webp';
