@@ -883,15 +883,6 @@ summary{padding:16px 24px}
 .orgs{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1080px){.orgs{grid-template-columns:1fr 1fr}}
 @media (max-width:680px){.orgs{grid-template-columns:1fr}}
-.vid{position:relative;width:min(100%,360px);aspect-ratio:9/16;align-self:center;border-radius:24px;overflow:hidden;background:#020B16;border:1px solid var(--stroke);}
-.vid video{display:block;width:100%;height:100%;object-fit:cover}
-.vid-play{position:absolute;inset:0;display:flex;align-items:flex-end;gap:16px;padding:24px;border:0;cursor:pointer;text-align:left;color:var(--text);font:inherit;background:linear-gradient(180deg,rgba(2,11,22,0) 45%,rgba(2,11,22,.85))}
-.vid-play .pi{flex:none;width:58px;height:58px;border-radius:50%;background:var(--cyan);color:#01121F;display:grid;place-items:center;transition:background-color .18s var(--ease)}
-.vid-play:hover .pi{background:#6CF0E2}
-.vid-play .pi svg{width:24px;height:24px;margin-left:3px}
-.vid-play b{display:block;font-family:var(--display);font-weight:600;font-size:17px}
-.vid-play small{display:block;margin-top:3px;font-size:13px;color:rgba(233,246,252,.75)}
-.vid.on .vid-play{display:none}
 
 /* ---------- WhatsApp: separate round button above the consultation button ---------- */
 .wa-fab{position:fixed;right:20px;bottom:96px;z-index:80;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .5s var(--ease),background-color .18s var(--ease)}
@@ -925,13 +916,48 @@ section,.statement{padding:64px 0}
   .pod h3,.pod p{overflow-wrap:anywhere}
 }
 
-.robo-teaser{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid var(--stroke);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .25s,transform .25s}
-.robo-teaser:hover{border-color:var(--cyan);transform:translateY(-2px)}
-.robo-teaser strong{font:600 20px var(--display)}
-.robo-teaser span:not(.eye){color:var(--muted);flex:1;min-width:200px}
-.robo-teaser svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor}
+/* ---------- hero: две кнопки — робототехника и олимпиады ---------- */
+.hero-ctas{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.hero-ctas .cta-main{margin-top:0;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px;text-align:left;padding:14px 28px;font-size:18px;line-height:1.25}
+.hero-ctas .cta-main small{grid-row:2;font-size:13px;font-weight:600;opacity:.7}
+.hero-ctas .cta-main svg{grid-row:1/3;grid-column:2}
+.hero-ctas .btn-glass{background:rgba(2,11,22,.45)}
+@media (max-width:680px){.hero-ctas{flex-direction:column;align-items:stretch;width:min(100%,360px)}.hero-ctas .cta-main{font-size:16px;padding:12px 20px}}
+
+/* ---------- robotics block on the main page ---------- */
+.robo{background:linear-gradient(180deg,var(--deep),var(--abyss))}
+.robo-in{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.robo-ph{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--stroke)}
+.robo-ph img{width:100%;height:100%;object-fit:cover}
+.robo-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,11,22,.8))}
+.robo-badge{position:absolute;z-index:1;left:20px;bottom:20px;display:flex;flex-direction:column;padding:14px 18px;border-radius:16px;background:rgba(2,11,22,.78);border:1px solid rgba(47,227,210,.4)}
+.robo-badge b{font-family:var(--display);font-weight:500;font-size:22px;color:var(--cyan)}
+.robo-badge span{font-size:13px;font-weight:600;color:rgba(233,246,252,.8)}
+.robo-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.robo-facts li{padding:18px 16px;border-radius:16px;border:1px solid var(--stroke);background:var(--surface)}
+.robo-facts b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(18px,1.8vw,24px);line-height:1.1;white-space:nowrap}
+.robo-cta .btn{padding:14px 22px}
+.robo-facts span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.robo-cta,.subj-cta{display:flex;flex-wrap:wrap;gap:12px}
+.subj-cta{margin-top:24px}
+.robo-docs{margin-top:20px;font-size:14px;color:var(--muted)}
+.robo-docs a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.robo-docs a:hover{color:var(--cyan)}
+@media (max-width:1080px){.robo-in{grid-template-columns:1fr;gap:36px}.robo-ph{aspect-ratio:16/9}}
+@media (max-width:680px){.robo-facts{grid-template-columns:1fr 1fr 1fr;gap:8px}.robo-facts li{padding:12px 10px}.robo-facts b{font-size:16px}.robo-facts span{font-size:12px}.robo-cta .btn,.subj-cta .btn{width:100%;justify-content:center}}
+
+@media (max-width:680px){html.hero-top .wa-fab,html.hero-top .lead-fab{opacity:0;pointer-events:none;transform:translateY(24px)}}
+
+/* ---------- about: карточка-ссылка на страницу олимпиад (вместо видео) ---------- */
+.olymp-card{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:20px;background:radial-gradient(120% 140% at 100% 0%,rgba(47,227,210,.16),transparent 60%),var(--reef);border:1px solid rgba(47,227,210,.35);color:var(--text);transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.olymp-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.olymp-card>b{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.2}
+.olymp-ic{display:flex;gap:10px}
+.olymp-ic svg{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(2,11,22,.5);border:1px solid var(--stroke)}
+.olymp-go{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--cyan)}
+.olymp-go svg{width:18px;height:18px}
 </style>
-<noscript><style>html.intro .lockup>*:not(.orbit),html.intro .hero-h>.word,html.intro header,html.intro .scroll-cue,html.intro .orbit .sat{opacity:1}.skip{display:none}.vid video{background:url(/assets/video/atlantia-promo.webp) center/cover}</style></noscript>
+<noscript><style>html.intro .lockup>*:not(.orbit),html.intro .hero-h>.word,html.intro header,html.intro .scroll-cue,html.intro .orbit .sat{opacity:1}.skip{display:none}</style></noscript>
 <script src="/assets/boot.js?v=24a1635a21"></script>
 <!-- Google tag (gtag.js) — config in /assets/gtag.js -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FSQ6VWK6D"></script>
@@ -959,9 +985,8 @@ section,.statement{padding:64px 0}
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Atlantia Science &amp; STEM Olympiad"><picture><source type="image/avif" srcset="/assets/img/atlantia-emblem-96.avif 96w, /assets/img/atlantia-emblem-192.avif 192w, /assets/img/atlantia-emblem-520.avif 520w" sizes="42px"><img class="lg-e" src="/assets/img/atlantia-emblem.webp" srcset="/assets/img/atlantia-emblem-96.webp 96w, /assets/img/atlantia-emblem-192.webp 192w, /assets/img/atlantia-emblem.webp 520w" sizes="42px" alt="" width="520" height="525" style="aspect-ratio:520/525"></picture><picture><source type="image/avif" srcset="/assets/img/atlantia-wordmark-light-120.avif 120w, /assets/img/atlantia-wordmark-light-240.avif 240w, /assets/img/atlantia-wordmark-light-360.avif 360w, /assets/img/atlantia-wordmark-light-719.avif 719w" sizes="101px"><img class="lg-w" src="/assets/img/atlantia-wordmark-light.webp" srcset="/assets/img/atlantia-wordmark-light-120.webp 120w, /assets/img/atlantia-wordmark-light-240.webp 240w, /assets/img/atlantia-wordmark-light-360.webp 360w, /assets/img/atlantia-wordmark-light.webp 719w" sizes="101px" alt="Atlântia" width="719" height="114" style="aspect-ratio:719/114"></picture></a>
     <nav class="links" id="links">
-      <a href="#subjects" data-i="nav.subj">Предметы</a>
       <a href="/robotics" data-i="nav.robo">Робототехника</a>
-      <a href="/polozhenie" data-i="nav.doc">Положение</a>
+      <a href="/olympiads" data-i="nav.subj">Олимпиады</a>
       <a href="/results" data-i="nav.res">Результаты</a>
       <a href="#stages" data-i="nav.stages">Этапы</a>
       <a href="#format" data-i="nav.format">Формат</a>
@@ -1004,8 +1029,11 @@ section,.statement{padding:64px 0}
     </div>
     <h1 class="hero-h"><span class="word" id="word" aria-hidden="true">ATLANTIA</span><span class="sr-only">Atlantia Science &amp; STEM Olympiads — международные олимпиады по математике, физике, информатике, химии и биологии для школьников 3–11 классов Казахстана</span></h1>
     <div class="word-sub">Science &amp; STEM <b>Olympiads</b></div>
-    <p class="hero-tag" data-i="hero.tag">Международные олимпиады по математике, физике, информатике, химии и биологии для 3–11(12) классов</p>
-    <a href="/register" data-reg class="btn btn-pri cta-main" id="ctaMain"><span data-i="hero.cta">Участвуй в мировом финале</span><svg><use href="#i-arrow"/></svg></a>
+    <p class="hero-tag" data-i="hero.tag">Робототехника и международные олимпиады по математике, физике, информатике, химии и биологии</p>
+    <div class="hero-ctas" id="ctaMain">
+      <a href="/register?track=robotics&amp;stage=republic" class="btn btn-pri cta-main"><span data-i="hero.robo">Подать заявку на отбор</span><small data-i="hero.robo.s">Робототехника</small><svg><use href="#i-arrow"/></svg></a>
+      <a href="/register" data-reg class="btn btn-glass cta-main"><span data-i="hero.cta">Участвуй в мировом финале</span><small data-i="hero.cta.s">Олимпиады</small><svg><use href="#i-arrow"/></svg></a>
+    </div>
     <div class="hero-rep"><span data-i="hero.rep">Официальный представитель в Казахстане</span><picture><source type="image/avif" srcset="/assets/img/azgroup-light-400.avif 400w, /assets/img/azgroup-light-800.avif 800w, /assets/img/azgroup-light-1200.avif 1200w" sizes="247px"><img src="/assets/img/azgroup-light.webp" srcset="/assets/img/azgroup-light-400.webp 400w, /assets/img/azgroup-light-800.webp 800w, /assets/img/azgroup-light.webp 1200w" sizes="247px" alt="AZ GROUP Education Company" width="1200" height="107" style="aspect-ratio:1200/107"></picture></div>
   </div>
 
@@ -1020,10 +1048,37 @@ section,.statement{padding:64px 0}
 
 <div class="marquee" aria-hidden="true">
   <div class="mq-track">
-    <span data-i="m.n">Математика</span><span data-i="p.n">Физика</span><span data-i="i.n">Информатика</span><span data-i="c.n">Химия</span><span data-i="b.n">Биология</span><span data-i="mq.f">Мировой финал</span>
-    <span data-i="m.n">Математика</span><span data-i="p.n">Физика</span><span data-i="i.n">Информатика</span><span data-i="c.n">Химия</span><span data-i="b.n">Биология</span><span data-i="mq.f">Мировой финал</span>
+    <span data-i="nav.robo">Робототехника</span><span data-i="m.n">Математика</span><span data-i="p.n">Физика</span><span data-i="i.n">Информатика</span><span data-i="c.n">Химия</span><span data-i="b.n">Биология</span><span data-i="mq.f">Мировой финал</span>
+    <span data-i="nav.robo">Робототехника</span><span data-i="m.n">Математика</span><span data-i="p.n">Физика</span><span data-i="i.n">Информатика</span><span data-i="c.n">Химия</span><span data-i="b.n">Биология</span><span data-i="mq.f">Мировой финал</span>
   </div>
 </div>
+
+<!-- ================= ROBOTICS (первое направление) ================= -->
+<section class="robo" id="robotics">
+  <div class="wrap robo-in">
+    <div class="robo-ph" data-r>
+      <img src="/assets/img/robo/arena.jpg" width="1920" height="784" alt="Соревнования роботов Atlantia" loading="lazy" decoding="async">
+      <span class="robo-badge"><b data-i="rb.badge.n">до 11 января</b><span data-i="rb.badge.t">приём анкет на отбор</span></span>
+    </div>
+    <div class="robo-txt">
+      <div class="head" style="margin-bottom:24px">
+        <span class="eye" data-r data-i="rb.eye">Робототехника · новое направление</span>
+        <h2 data-r data-i="rb.h">Роботы, которые <em>выходят в финал</em></h2>
+        <p class="lead" data-r data-i="rb.p">Международная олимпиада для дошкольников и школьников: команды проектируют и программируют роботов. Путь начинается с онлайн-отбора в Казахстане и ведёт на Евразийский чемпионат в Анталье и Мировой финал в Барселоне.</p>
+      </div>
+      <ul class="robo-facts" data-r>
+        <li><b>19</b><span data-i="rb.f1">категорий соревнований</span></li>
+        <li><b data-i="rb.f2n">Онлайн</b><span data-i="rb.f2">отбор из любого города</span></li>
+        <li><b>15 000 ₸</b><span data-i="rb.f3">с команды за отбор</span></li>
+      </ul>
+      <div class="robo-cta" data-r>
+        <a href="/register?track=robotics&amp;stage=republic" class="btn btn-pri"><span data-i="hero.robo">Подать заявку на отбор</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="/robotics" class="btn btn-glass"><span data-i="rb.more">Подробнее о робототехнике</span></a>
+      </div>
+      <p class="robo-docs" data-r><a href="/robotics-polozhenie" data-i="rb.doc">Положение по робототехнике</a> · <a href="/robotics-oferta" data-i="rb.offer">Публичная оферта</a></p>
+    </div>
+  </div>
+</section>
 
 <!-- ================= ABOUT ================= -->
 <section style="background:var(--deep)">
@@ -1047,12 +1102,15 @@ section,.statement{padding:64px 0}
       <div class="about-r">
         <div class="doc-cards">
           <a class="doc-card" href="/polozhenie" data-r><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b data-i="doc.t">Положение об олимпиадах</b><small data-i="doc.s">Официальный документ · сезон 2026–2027</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="doc-card" href="/oferta" data-r><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b data-i="doc.o">Публичная оферта олимпиад</b><small data-i="doc.os">Условия участия и оплаты · сезон 2026–2027</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="doc-card" href="https://drive.google.com/drive/folders/1HeBTmT1YEz-f6-stcsBzlkuOF1CLq4Mk?usp=sharing" target="_blank" rel="noopener noreferrer" data-trial data-r><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8.5 12.5l2 2 4-4M8 18h8"/></svg></span><span><b data-i="trial.t">Пробные задания</b><small data-i="trial.s">Материалы для подготовки · Google Диск</small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
-        <div class="vid" data-r>
-          <video id="promo" src="/assets/video/atlantia-promo.mp4" data-poster="/assets/video/atlantia-promo.webp" preload="none" playsinline width="720" height="1280"></video>
-          <button class="vid-play" type="button"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span><b data-i="vid.t">Смотреть видео</b><small data-i="vid.s">1 минута · со звуком</small></span></button>
-        </div>
+        <a class="olymp-card" href="/olympiads" data-r>
+          <span class="eye" data-i="ol.eye">Олимпиады 2026–2027</span>
+          <b data-i="ol.card.h">Пять предметов — один путь в мировой финал</b>
+          <span class="olymp-ic"><svg style="color:var(--math)"><use href="#i-math"/></svg><svg style="color:var(--phys)"><use href="#i-phys"/></svg><svg style="color:var(--info)"><use href="#i-info"/></svg><svg style="color:var(--chem)"><use href="#i-chem"/></svg><svg style="color:var(--bio)"><use href="#i-bio"/></svg></span>
+          <span class="olymp-go"><span data-i="ol.card.go">Страница олимпиад</span><svg><use href="#i-arrow"/></svg></span>
+        </a>
       </div>
     </div>
   </div>
@@ -1062,7 +1120,7 @@ section,.statement{padding:64px 0}
 <section class="subjects" id="subjects">
   <div class="wrap">
     <div class="head">
-      <span class="eye" data-r data-i="subj.eye">Предметы</span>
+      <span class="eye" data-r data-i="subj.eye">Олимпиады · предметы</span>
       <h2 data-r data-i="subj.h">Выбери <em>свою глубину</em></h2>
       <p class="lead" data-r data-i="subj.p">Сдавайте один или несколько предметов — но не более двух в один день. Призовые места по разным предметам дают право на несколько наград.</p>
     </div>
@@ -1073,7 +1131,10 @@ section,.statement{padding:64px 0}
       <div class="panel" tabindex="0" style="--c:var(--chem)"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1100&q=70 1100w, https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=70 1400w" sizes="(max-width: 400px) 450px, (max-width: 1080px) 104vw, 710px" alt="Олимпиада по химии Atlantia" loading="lazy" decoding="async"><span class="num">04</span><span class="ic"><svg><use href="#i-chem"/></svg></span><div class="txt"><h3 data-i="c.n">Химия</h3><p data-i="c.d">Вещества, реакции и их закономерности</p></div></div>
       <div class="panel" tabindex="0" style="--c:var(--bio)"><img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1100&q=70 1100w, https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1400&q=70 1400w" sizes="(max-width: 400px) 450px, (max-width: 1080px) 104vw, 710px" alt="Олимпиада по биологии Atlantia" loading="lazy" decoding="async"><span class="num">05</span><span class="ic"><svg><use href="#i-bio"/></svg></span><div class="txt"><h3 data-i="b.n">Биология</h3><p data-i="b.d">Живые системы — от клетки до экосистемы</p></div></div>
     </div>
-    <a class="robo-teaser" href="/robotics" data-r><span class="eye" data-i="robo.eye">Новое направление</span><strong data-i="robo.h">Робототехника</strong><span data-i="robo.p">Отдельная регистрация на республиканский и международный этапы</span><svg><use href="#i-arrow"/></svg></a>
+    <div class="subj-cta" data-r>
+      <a href="/olympiads" class="btn btn-pri"><span data-i="ol.more">Всё об олимпиадах</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="/register" data-reg class="btn btn-glass"><span data-i="ol.reg">Регистрация на мировой финал</span></a>
+    </div>
   </div>
 </section>
 
@@ -1264,7 +1325,7 @@ section,.statement{padding:64px 0}
       <picture><source type="image/avif" srcset="/assets/img/astana-daryny-240.avif 240w, /assets/img/astana-daryny-480.avif 480w, /assets/img/astana-daryny-700.avif 700w" sizes="97px"><img class="foot-ad" src="/assets/img/astana-daryny.webp" srcset="/assets/img/astana-daryny-240.webp 240w, /assets/img/astana-daryny-480.webp 480w, /assets/img/astana-daryny.webp 700w" sizes="97px" alt="Astana Daryny" width="700" height="377" loading="lazy" style="aspect-ratio:700/377"></picture>
       <div class="soc"><a href="https://www.instagram.com/atlantia.olympiads.kz" target="_blank" rel="noopener noreferrer" data-soc="instagram" aria-label="Instagram: @atlantia.olympiads.kz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@atlantia.olympiads.kz</span></a></div>
       <div><strong>ATLANTIA SCIENCE &amp; STEM OLYMPIADS</strong><span data-i="foot.rep">Официальный представитель в Республике Казахстан — AZ GROUP LLC, г. Астана</span></div>
-      <div><a href="https://www.azgroup.kz" target="_blank" rel="noopener noreferrer">azgroup.kz</a> · <a href="https://www.azgroup.kz/privacy" target="_blank" rel="noopener" data-i="foot.privacy">Политика конфиденциальности</a> · <a href="https://www.azgroup.kz/consent" target="_blank" rel="noopener" data-i="foot.consent">Согласие на обработку данных</a> · <a class="wa-link" data-wa href="https://wa.me/77717001401" target="_blank" rel="noopener noreferrer">WhatsApp: +7 771 700 1401</a> · <a href="mailto:info@az-group.kz">info@az-group.kz</a><br><a class="offer-link" href="/robotics" data-i="nav.robo">Робототехника</a> · <a class="offer-link" href="/register" data-i="nav.reg">Регистрация</a> · <a class="offer-link" href="/polozhenie" data-i="nav.doc">Положение</a> · <a class="offer-link" href="/oferta" data-i="foot.offer">Публичная оферта</a><br>© 2026 AZ GROUP LLC</div>
+      <div><a href="https://www.azgroup.kz" target="_blank" rel="noopener noreferrer">azgroup.kz</a> · <a href="https://www.azgroup.kz/privacy" target="_blank" rel="noopener" data-i="foot.privacy">Политика конфиденциальности</a> · <a href="https://www.azgroup.kz/consent" target="_blank" rel="noopener" data-i="foot.consent">Согласие на обработку данных</a> · <a class="wa-link" data-wa href="https://wa.me/77717001401" target="_blank" rel="noopener noreferrer">WhatsApp: +7 771 700 1401</a> · <a href="mailto:info@az-group.kz">info@az-group.kz</a><br><a class="offer-link" href="/robotics" data-i="nav.robo">Робототехника</a>: <a class="offer-link" href="/robotics-polozhenie" data-i="nav.doc">Положение</a> · <a class="offer-link" href="/robotics-oferta" data-i="foot.offer">Публичная оферта</a><br><a class="offer-link" href="/olympiads" data-i="nav.subj">Олимпиады</a>: <a class="offer-link" href="/polozhenie" data-i="nav.doc">Положение</a> · <a class="offer-link" href="/oferta" data-i="foot.offer">Публичная оферта</a> · <a class="offer-link" href="/register" data-i="nav.reg">Регистрация</a><br>© 2026 AZ GROUP LLC</div>
     </div>
     <div class="credit" data-i="foot.photo">Фото: Unsplash</div>
   </div>
@@ -1301,7 +1362,7 @@ section,.statement{padding:64px 0}
 
 <script src="/assets/vendor/gsap.min.js?v=28033e449a" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a" defer></script>
-<script src="/assets/app.js?v=28072b2089" defer></script>
+<script src="/assets/app.js?v=d0396f5819" defer></script>
 <script src="/assets/metrika.js?v=1813d5cb3b" defer></script>
 </body>
 </html>

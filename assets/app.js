@@ -10,8 +10,17 @@ const REG_URL='/register'; // анкета → оферта → оплата →
 const T={
 "title":["Оқушыларға арналған халықаралық олимпиадалар 2026–2027 — Atlantia", "STEM olympiads for school students in Kazakhstan 2026–2027 — Atlantia"],
 "desc":["3–11 сынып оқушыларына арналған Atlantia олимпиадалары: математика, физика, информатика, химия, биология. Республикалық кезең 2026–2027, финал Түркия/Испанияда.", "Atlantia olympiads in maths, physics, informatics, chemistry and biology, grades 3–11. National round 2026–2027 in Kazakhstan, World Final in Turkey and Spain."],
-"nav.subj":["Пәндер","Subjects"],"nav.robo":["Робототехника","Robotics"],"robo.eye":["Жаңа бағыт","New track"],"robo.h":["Робототехника","Robotics"],"robo.p":["Республикалық және халықаралық кезеңдерге жеке тіркеу","Separate registration for the national and international rounds"],"nav.stages":["Кезеңдер","Stages"],"nav.format":["Формат","Format"],"nav.prizes":["Жүлделер","Prizes"],"nav.faq":["Сұрақтар","FAQ"],"nav.reg":["Тіркелу","Register"],
-"hero.tag":["3–11(12) сыныптарға арналған математика, физика, информатика, химия және биология бойынша халықаралық олимпиадалар","International olympiads in maths, physics, computer science, chemistry and biology for grades 3–11(12)"],
+"nav.subj":["Олимпиадалар","Olympiads"],"nav.robo":["Робототехника","Robotics"],"nav.stages":["Кезеңдер","Stages"],"nav.format":["Формат","Format"],"nav.prizes":["Жүлделер","Prizes"],"nav.faq":["Сұрақтар","FAQ"],"nav.reg":["Тіркелу","Register"],
+"hero.tag":["Робототехника және математика, физика, информатика, химия, биология бойынша халықаралық олимпиадалар","Robotics and international olympiads in maths, physics, computer science, chemistry and biology"],
+"hero.robo":["Іріктеуге өтінім беру","Apply for the selection"],"hero.robo.s":["Робототехника","Robotics"],"hero.cta.s":["Олимпиадалар","Olympiads"],
+"rb.badge.n":["11 қаңтарға дейін","Until 11 January"],"rb.badge.t":["іріктеуге сауалнама қабылдау","applications for the selection"],
+"rb.eye":["Робототехника · жаңа бағыт","Robotics · new track"],"rb.h":["Финалға шығатын <em>роботтар</em>","Robots that <em>reach the final</em>"],
+"rb.p":["Мектепке дейінгі балалар мен оқушыларға арналған халықаралық олимпиада: командалар роботтарды жобалап, бағдарламалайды. Жол Қазақстандағы онлайн іріктеуден басталып, Антальядағы Еуразия чемпионатына және Барселонадағы Әлемдік финалға апарады.","An international olympiad for preschoolers and school students: teams design and program robots. The path starts with an online selection in Kazakhstan and leads to the Eurasian Championship in Antalya and the World Final in Barcelona."],
+"rb.f1":["жарыс санаты","competition categories"],"rb.f2n":["Онлайн","Online"],"rb.f2":["кез келген қаладан іріктеу","selection from any city"],"rb.f3":["іріктеу үшін бір командадан","per team for the selection"],
+"rb.more":["Робототехника туралы толығырақ","More about robotics"],"rb.doc":["Робототехника бойынша ереже","Robotics regulations"],"rb.offer":["Жария оферта","Public offer"],
+"ol.eye":["Олимпиадалар 2026–2027","Olympiads 2026–2027"],"ol.card.h":["Бес пән — әлемдік финалға бір жол","Five subjects — one path to the World Final"],"ol.card.go":["Олимпиадалар беті","Olympiads page"],
+"ol.more":["Олимпиадалар туралы бәрі","All about the olympiads"],"ol.reg":["Әлемдік финалға тіркелу","Register for the World Final"],
+"doc.o":["Олимпиадалардың жария офертасы","Olympiads public offer"],"doc.os":["Қатысу және төлем шарттары · 2026–2027 маусымы","Terms of participation and payment · 2026–2027 season"],
 "hero.cta":["Әлемдік финалға қатыс","Join the world final"],"o1.r":["Ұйымдастырушы","Organiser"],"o1.p":["Өкілдігі Барселонада (Испания) орналасқан халықаралық компания.","An international company with a representative office in Barcelona, Spain."],"nav.doc":["Ереже","Regulations"],"nav.res":["Нәтижелер","Results"],"doc.t":["Олимпиадалар туралы ереже","Olympiad regulations"],"doc.s":["Ресми құжат · 2026–2027 маусымы","Official document · 2026–2027 season"],"trial.t":["Сынақ тапсырмалар","Practice tasks"],"trial.s":["Дайындыққа арналған материалдар · Google Диск","Preparation materials · Google Drive"],"foot.offer":["Қоғамдық ұсыныс","Public offer"],"wa.label":["Кеңес алу","Get a consultation"],"wa.sub":["WhatsApp арқылы","on WhatsApp"],"hero.rep":["Қазақстандағы ресми өкіл","Official representative in Kazakhstan"],"hero.scroll":["Тереңге","Dive in"],"hero.skip":["Өткізіп жіберу","Skip"],
 "m.n":["Математика","Mathematics"],"p.n":["Физика","Physics"],"i.n":["Информатика","Computer Science"],"c.n":["Химия","Chemistry"],"b.n":["Биология","Biology"],"mq.f":["Әлемдік финал","World Final"],
 "m.d":["Логика, алгебра, геометрия және стандартты емес есептер","Logic, algebra, geometry and non-standard problems"],
@@ -22,9 +31,8 @@ const T={
 "about.eye":["Олимпиадалар туралы","About"],"about.h":["Бес ғылым. <em>Бір үлкен мақсат.</em>","Five sciences. <em>One big goal.</em>"],
 "about.p1":["Atlantia Science & STEM Olympiads — әлемнің 30-дан астам елінде өтетін беделді халықаралық пәндік олимпиадалар. Қазақстанда олар екі кезеңнен тұрады: республикалық кезең — еліміздің қалаларында, әлемдік финал — Түркияда немесе Испанияда.","Atlantia Science & STEM Olympiads are prestigious international subject olympiads held in more than 30 countries. In Kazakhstan they run in two stages: the national round in cities across the country and the World Final in Türkiye or Spain."],
 "about.p2":["Мақсаты — оқушылардың зияткерлік және шығармашылық әлеуетін дамыту, олардың ғылым мен білім саласында өзін-өзі жүзеге асыруына жағдай жасау.","The goal is to develop students’ intellectual and creative potential and help them realise themselves in science and education."],
-"vid.t":["Бейнені көру","Watch the video"],"vid.s":["1 минут · дыбыспен","1 minute · with sound"],
 "st.1":["пән","subjects"],"st.2":["ел","countries"],"st.3":["санат","categories"],"st.4":["тапсырма","problems"],"st.5":["минут","minutes"],
-"subj.eye":["Пәндер","Subjects"],"subj.h":["Өз <em>тереңдігіңді</em> таңда","Choose <em>your depth</em>"],
+"subj.eye":["Олимпиадалар · пәндер","Olympiads · subjects"],"subj.h":["Өз <em>тереңдігіңді</em> таңда","Choose <em>your depth</em>"],
 "subj.p":["Бір немесе бірнеше пәнді тапсыруға болады — бірақ бір күнде екіден артық емес. Әр түрлі пәндер бойынша жүлделі орындар бірнеше марапатқа құқық береді.","Take one subject or several — but no more than two per day. Prize places in different subjects entitle you to several awards."],
 "goals.t":["Олимпиадалардың міндеттері","Our mission"],"ben.eye":["Артықшылықтар","Why join"],"ben.h":["Неге <em>қатысу</em> керек","Why <em>take part</em>"],
 "stmt":["Ғылым — мұхит. Әр пән — жаңа тереңдік, әр олимпиада — жаңа жаңалық.","Science is an ocean. Every subject is a new depth, every olympiad a new discovery."],
@@ -113,18 +121,6 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
   let l=new URLSearchParams(location.search).get('lang');
   if(!l){try{l=localStorage.getItem('atl-lang')}catch(e){}}
   if(l&&l!=='ru')setLang(l);
-})();
-
-/* ================= promo video ================= */
-(function(){
-  const box=document.querySelector('.vid');if(!box)return;
-  const v=box.querySelector('video');
-  // the poster is attached only when the video approaches the viewport (it is far below the fold)
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){v.poster=v.dataset.poster;io.disconnect()}},{rootMargin:'800px 0px'});
-  io.observe(v);
-  box.querySelector('.vid-play').addEventListener('click',()=>{box.classList.add('on');v.controls=true;v.play().catch(()=>{})});
-  // stop the sound when the video scrolls out of view
-  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.2}).observe(v);
 })();
 
 /* ================= nav ================= */
@@ -323,7 +319,7 @@ onLang(document.documentElement.lang||'ru');
 // on phones the hero stays clean: icon only until the visitor scrolls
 (function(){
   const w=document.querySelector('.wa');if(!w)return;
-  const f=()=>w.classList.toggle('mini',innerWidth<=680&&scrollY<innerHeight*.6);
+  const f=()=>{const top=innerWidth<=680&&scrollY<innerHeight*.6;w.classList.toggle('mini',top);document.documentElement.classList.toggle('hero-top',top)};
   f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);
 })();
 
