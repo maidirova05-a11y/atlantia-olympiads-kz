@@ -389,7 +389,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.02em}
 h3{letter-spacing:0}
-h2{font-size:clamp(28px,3.6vw,48px)}
+h2{font-size:clamp(min(28px,7.6vw),3.6vw,48px)}
 h1 em,h2 em{font-style:normal;color:var(--cyan)}
 .eye{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:500;letter-spacing:.01em;color:var(--cyan)}
 .eye::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
@@ -524,7 +524,7 @@ a.pill:hover{border-color:var(--cyan)}
 .o-final p{margin:20px auto 32px;max-width:520px;color:rgba(233,246,252,.78)}
 
 footer{border-top:1px solid var(--stroke);padding:36px 0;color:var(--muted);font-size:14px}
-@media (max-width:680px){footer{padding-bottom:160px}.btn-big{padding:18px 20px;font-size:16px;justify-content:center}.o-hero h1{font-size:min(44px,9.6vw)}}
+@media (max-width:680px){footer{padding-bottom:160px}.btn-big{padding:18px 20px;font-size:16px;justify-content:center}.o-hero h1{font-size:min(44px,8.4vw)}}
 a[href^="tel:"]{white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 .foot a{color:var(--text);font-weight:600}
