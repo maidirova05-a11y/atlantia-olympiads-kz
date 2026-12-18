@@ -208,7 +208,8 @@ fieldset.r-card{display:block}
 @media (max-width:760px){.oly{grid-template-columns:1fr;padding:22px 20px}.oly-ic span{width:40px;height:40px}}
 /* ---------- шапка в стиле сайта (как на /olympiads): одна строка поверх первого экрана ---------- */
 .hd{position:fixed;inset:0 0 auto;z-index:60;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
-.hd.solid,.hd.open{background:rgba(2,11,22,.94);border-color:var(--line)}
+.hd.solid,.hd.open{background:rgba(2,11,22,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+a[href^="tel:"]{white-space:nowrap}
 .hd-in{max-width:1240px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .hd-logo{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none}
 .hd-logo .lg-e{height:42px;width:auto}.hd-logo .lg-w{height:16px;width:auto}
@@ -238,6 +239,7 @@ fieldset.r-card{display:block}
 .hero-rep{margin-top:26px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:500;color:rgba(233,246,252,.72)}
 .hero-rep img{height:22px;width:auto}
 .ft{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);font-size:14px;max-width:none}
+@media (max-width:680px){.ft{padding-bottom:160px}}
 .ft-in{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center}
 .ft-logo{height:110px;width:auto}
 .ft-az{display:flex;flex-direction:column;gap:10px;font-size:12px;font-weight:500}
@@ -448,7 +450,7 @@ main.rb{max-width:none;padding:0;margin:0}
 <section class="facts-sec"><div class="wrap facts">
 <div data-r><b data-ui="f1n">19</b><span data-ui="f1t">категорий соревнований</span></div>
 <div data-r><b data-ui="f2n">3</b><span data-ui="f2t">этапа олимпиады</span></div>
-<div data-r><b data-ui="f3n">15 000 ₸</b><span data-ui="f3t">с команды за отбор</span></div>
+<div data-r><b data-ui="f3n">15 000 ₸</b><span data-ui="f3t">с команды за отбор</span></div>
 <div data-r><b data-ui="f4n">11 января</b><span data-ui="f4t">последний день приёма</span></div>
 </div></section>
 
@@ -481,13 +483,13 @@ main.rb{max-width:none;padding:0;margin:0}
 <ul class="ages" data-r><li><span data-ui="a1">Детский сад</span><small>Little Researchers</small></li><li><span data-ui="a2">1–2 классы</span><small>Young Researchers</small></li><li><span data-ui="a3">3–4 классы</span><small>Young Researchers (Advanced)</small></li><li><span data-ui="a4">5–6 классы</span><small>Junior Researchers</small></li><li><span data-ui="a5">7–8 классы</span><small>Active Inventors</small></li><li><span data-ui="a6">9–10 классы</span><small>Innovators</small></li><li><span data-ui="a7">11–12 классы</span><small>Future Architects</small></li></ul>
 <div class="two">
 <div class="card" data-r><h3 data-ui="need_h">Что нужно для допуска</h3><ul class="dots"><li data-ui="n1">Не менее одного призового места (1, 2 или 3) на чемпионате, конкурсе или соревновании не ниже городского уровня. Место должно быть занято за последние 2 года.</li><li data-ui="n2">Сертификат или диплом команды или тренера: скан или чёткое фото, на котором видны название соревнования, имя участника или название команды, занятое место и дата.</li><li data-ui="n3">Заявку подаёт только руководитель команды (тренер, наставник). На каждую команду и категорию — отдельная анкета, своё подтверждение и оплата.</li><li data-ui="n4">Анкета без подтверждающего документа или с нечитаемыми данными не принимается. После окончания приёма менять состав команды нельзя.</li></ul></div>
-<div class="card" data-r><h3 data-ui="how">Как подать анкету на отбор</h3><ol class="steps"><li data-ui="h1">Прочитайте Положение и выберите категорию (RB01–RB19)</li><li data-ui="h2">Оплатите 15 000 ₸ с команды через Kaspi и сохраните чек</li><li data-ui="h3">Заполните анкету команды: руководитель, состав, призовые места с сертификатами или дипломами, чек</li><li data-ui="h4">Результат отбора придёт на e-mail руководителя не позднее трёх рабочих дней</li></ol><a class="btn btn-pri" href="/register?track=robotics&amp;stage=republic"><span data-ui="reg1">Подать анкету команды</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card" data-r><h3 data-ui="how">Как подать анкету на отбор</h3><ol class="steps"><li data-ui="h1">Прочитайте Положение и выберите категорию (RB01–RB19)</li><li data-ui="h2">Оплатите 15 000 ₸ с команды через Kaspi и сохраните чек</li><li data-ui="h3">Заполните анкету команды: руководитель, состав, призовые места с сертификатами или дипломами, чек</li><li data-ui="h4">Результат отбора придёт на e-mail руководителя не позднее трёх рабочих дней</li></ol><a class="btn btn-pri" href="/register?track=robotics&amp;stage=republic"><span data-ui="reg1">Подать анкету команды</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 </div></section>
 
 <section id="cost"><div class="wrap">
 <div class="head" data-r><span class="eye" data-ui="e_cost">Стоимость</span><h2 data-ui="cost_h">Стоимость участия</h2><p class="lead" data-ui="cost_lead">Отбор оплачивается AZ Group, чемпионат и финал — международному организатору.</p></div>
-<div class="card sel" data-r><div><h3 data-ui="c1h">Республиканский отбор</h3><p data-ui="c1p">15 000 ₸ за одну команду (одну анкету), индивидуальная заявка — столько же. Оплата — через Kaspi при подаче анкеты. Рассмотрение начинается после поступления оплаты. Плата невозвратная и не гарантирует допуска.</p></div><b>15 000 ₸</b></div>
+<div class="card sel" data-r><div><h3 data-ui="c1h">Республиканский отбор</h3><p data-ui="c1p">15 000 ₸ за одну команду (одну анкету), индивидуальная заявка — столько же. Оплата — через Kaspi при подаче анкеты. Рассмотрение начинается после поступления оплаты. Плата невозвратная и не гарантирует допуска.</p></div><b>15 000 ₸</b></div>
 <div class="two"><div class="card price" data-r><h3 data-ui="c2h">Евразийский чемпионат, Анталья</h3><table><thead><tr><th data-ui="th_p">Период оплаты</th><th data-ui="th_2">2–3-местное размещение</th><th data-ui="th_1">Одноместное</th></tr></thead><tbody><tr><td data-ui="ant_e">Ранняя регистрация — до 31 декабря 2026</td><td>750 €</td><td>1 000 €</td></tr><tr><td data-ui="ant_s">Стандартная — с 1 января 2027</td><td>900 €</td><td>1 200 €</td></tr></tbody></table><p class="note" data-ui="eur">€ за человека</p><p class="inc" data-ui="ant_inc">Входит: регистрация и участие, проживание в отеле 5* на условиях All Inclusive, групповой трансфер. Не входит: авиабилеты, медицинская страховка, виза, личные расходы.</p></div><div class="card price" data-r><h3 data-ui="c3h">Мировой финал, Барселона</h3><table><thead><tr><th data-ui="th_p">Период оплаты</th><th data-ui="th_2">2–3-местное размещение</th><th data-ui="th_1">Одноместное</th></tr></thead><tbody><tr><td data-ui="bcn_e">Ранняя регистрация — до 28 февраля 2027</td><td>1 200 €</td><td>1 400 €</td></tr><tr><td data-ui="bcn_s">Стандартная — с 1 марта 2027</td><td>1 350 €</td><td>1 550 €</td></tr></tbody></table><p class="note" data-ui="eur">€ за человека</p><p class="inc" data-ui="bcn_inc">Входит: регистрация и участие, проживание в отеле 4* (завтраки), групповой трансфер, обзорные экскурсии по программе. Остальные расходы — за счёт участников.</p></div></div>
 <p class="note" data-ui="fee_note">Дополнительно международному организатору оплачивается организационный взнос 150 € за команду и за каждую категорию отдельно. Регистрация и оплата чемпионата и финала проходят на сайте международного организатора после допуска; AZ Group эти платежи не принимает.</p>
 </div></section>
@@ -527,7 +529,7 @@ main.rb{max-width:none;padding:0;margin:0}
 <script src="/assets/vendor/gsap.min.js?v=28033e449a" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?v=ad33c2df9a" defer></script>
 <script src="/assets/lead.js?v=4fe2383184" defer></script>
-<script src="/assets/robotics.js?v=91e60c9fc1" defer></script>
+<script src="/assets/robotics.js?v=98f767adfa" defer></script>
 <script src="/assets/metrika.js?v=1813d5cb3b" defer></script>
 </body>
 </html>
