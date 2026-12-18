@@ -25,6 +25,11 @@ test('pages and clean URLs', async () => {
   const r = await get('/oferta.html');
   assert.equal(r.status, 308);
   assert.equal(new URL(r.headers.get('location'), base).pathname, '/oferta');
+  // the home page is the robotics page; the old /robotics address leads there
+  const rb = await get('/robotics');
+  assert.equal(rb.status, 308);
+  assert.equal(new URL(rb.headers.get('location'), base).pathname, '/');
+  assert.equal((await get('/olympiads')).status, 200);
   assert.equal((await get('/__health')).status, 200);
   assert.equal((await get('/no-such-page')).status, 404);
 });

@@ -1,9 +1,15 @@
-// Страница «Робототехника» (/robotics): язык, вступительная анимация (как на главной), «дорожки платы» на canvas, появление блоков.
+// Главная страница — «Робототехника» (/): язык, вступительная анимация (как на главной), «дорожки платы» на canvas, появление блоков.
 (function(){
   const UI={
  "ru": {
+  "reg0": "Подать заявку на отбор",
+  "oly_btn": "Олимпиады",
+  "oly_eye": "Также: олимпиады Atlantia",
+  "oly_h": "Математика, физика, информатика, химия, биология",
+  "oly_p": "Международные предметные олимпиады для 3–11(12) классов: республиканский этап в городах Казахстана и мировой финал в Турции или Испании.",
+  "oly_go": "Олимпиады и регистрация на мировой финал",
   "word": "РОБОТОТЕХНИКА",
-  "title": "Робототехника",
+  "title": "Робототехника и олимпиады Atlantia 2026–2027 в Казахстане",
   "back": "На главную",
   "eye": "Atlantia STEM Olympiad · Робототехника и автоматизация",
   "h": "Робототехника",
@@ -117,8 +123,14 @@
   "cost_lead": "Отбор оплачивается AZ Group, чемпионат и финал — международному организатору."
  },
  "kk": {
+  "reg0": "Іріктеуге өтінім беру",
+  "oly_btn": "Олимпиадалар",
+  "oly_eye": "Сондай-ақ: Atlantia олимпиадалары",
+  "oly_h": "Математика, физика, информатика, химия, биология",
+  "oly_p": "3–11(12) сыныптарға арналған халықаралық пәндік олимпиадалар: Қазақстан қалаларындағы республикалық кезең және Түркиядағы немесе Испаниядағы әлемдік финал.",
+  "oly_go": "Олимпиадалар және әлемдік финалға тіркелу",
   "word": "РОБОТОТЕХНИКА",
-  "title": "Робототехника",
+  "title": "Atlantia робототехникасы мен олимпиадалары 2026–2027 Қазақстанда",
   "back": "Басты бетке",
   "eye": "Atlantia STEM Olympiad · Робототехника және автоматтандыру",
   "h": "Робототехника",
@@ -232,8 +244,14 @@
   "cost_lead": "Іріктеу AZ Group-қа, чемпионат пен финал халықаралық ұйымдастырушыға төленеді."
  },
  "en": {
+  "reg0": "Apply for the selection",
+  "oly_btn": "Olympiads",
+  "oly_eye": "Also: Atlantia olympiads",
+  "oly_h": "Maths, physics, computer science, chemistry, biology",
+  "oly_p": "International subject olympiads for grades 3–11(12): a national round in cities across Kazakhstan and a World Final in Türkiye or Spain.",
+  "oly_go": "Olympiads and World Final registration",
   "word": "ROBOTICS",
-  "title": "Robotics",
+  "title": "Atlantia robotics and olympiads 2026–2027 in Kazakhstan",
   "back": "Back to home",
   "eye": "Atlantia STEM Olympiad · Robotics & Automation",
   "h": "Robotics",
@@ -355,7 +373,7 @@
     const wd=document.getElementById('word');
     if(wd&&wd.textContent!==UI[l].word)wd.innerHTML=[...UI[l].word].map(c=>'<span class="ch"><span>'+c+'</span></span>').join('');
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-    root.lang=l;document.title=UI[l].title+' — Atlantia Science & STEM Olympiads';
+    root.lang=l;document.title=UI[l].title;
     try{localStorage.setItem(key,l)}catch(e){}
   }
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.lang)));

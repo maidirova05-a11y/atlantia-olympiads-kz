@@ -103,6 +103,11 @@
   ],
   "redirects": [
     {
+      "source": "/robotics",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
