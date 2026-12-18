@@ -2,6 +2,10 @@
 (function(){
   const UI={
  "ru": {
+  "hdr_reg": "Подать заявку",
+  "hero_rep": "Официальный представитель в Казахстане",
+  "ft_priv": "Политика конфиденциальности",
+  "ft_cons": "Согласие на обработку данных",
   "reg0": "Подать заявку на отбор",
   "oly_btn": "Олимпиады",
   "oly_eye": "Также: олимпиады Atlantia",
@@ -123,6 +127,10 @@
   "cost_lead": "Отбор оплачивается AZ Group, чемпионат и финал — международному организатору."
  },
  "kk": {
+  "hdr_reg": "Өтінім беру",
+  "hero_rep": "Қазақстандағы ресми өкіл",
+  "ft_priv": "Құпиялылық саясаты",
+  "ft_cons": "Деректерді өңдеуге келісім",
   "reg0": "Іріктеуге өтінім беру",
   "oly_btn": "Олимпиадалар",
   "oly_eye": "Сондай-ақ: Atlantia олимпиадалары",
@@ -244,6 +252,10 @@
   "cost_lead": "Іріктеу AZ Group-қа, чемпионат пен финал халықаралық ұйымдастырушыға төленеді."
  },
  "en": {
+  "hdr_reg": "Apply now",
+  "hero_rep": "Official representative in Kazakhstan",
+  "ft_priv": "Privacy policy",
+  "ft_cons": "Data processing consent",
   "reg0": "Apply for the selection",
   "oly_btn": "Olympiads",
   "oly_eye": "Also: Atlantia olympiads",
@@ -383,6 +395,17 @@
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Шапка: фон после прокрутки, меню-бургер на узких экранах. */
+  (function(){
+    const hdr=document.getElementById('hdr'),burger=document.getElementById('burger'),links=document.getElementById('links');
+    if(!hdr||!burger||!links)return;
+    const solid=()=>hdr.classList.toggle('solid',scrollY>40);
+    solid();addEventListener('scroll',solid,{passive:true});
+    const close=()=>{links.classList.remove('open');hdr.classList.remove('open');burger.classList.remove('x');burger.setAttribute('aria-expanded','false')};
+    burger.addEventListener('click',()=>{const o=links.classList.toggle('open');hdr.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o)});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  })();
+
   /* «Дорожки платы»: тонкие линии с бегущими импульсами — вместо пузырьков главной. */
   (function(){
     const c=document.getElementById('traces');if(!c)return;
@@ -429,7 +452,7 @@
     reveal();
     const g=window.gsap;if(!g)return;
     const sats=document.querySelectorAll('.sat'),letters=document.querySelectorAll('.word .ch>span');
-    const rest=['.word-sub','.hero-tag','.hero-cta','.scroll-cue'];
+    const rest=['.word-sub','.hero-tag','.hero-cta','.hero-rep','.scroll-cue'];
     if(window.ScrollTrigger){g.registerPlugin(ScrollTrigger);
       g.to('.tline-track i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tline',start:'top 80%',end:'bottom 60%',scrub:true}});}
     if(reduce)return;
