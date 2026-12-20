@@ -7,6 +7,7 @@
 - [Home — Robotics (Робототехника)](https://atlantia-olympiads.kz/): international robotics olympiad — online team selection in Kazakhstan (until 11 January 2027), Eurasian Championship in Antalya, World Final in Barcelona; categories, cost, FAQ, consultation form
 - [Olympiads (Олимпиады)](https://atlantia-olympiads.kz/olympiads): the five subjects, path to the World Final, format and rules, prizes and score thresholds, organisers, FAQ, olympiad documents, World Final registration
 - [Regulations 2026–2027 (Положение)](https://atlantia-olympiads.kz/polozhenie): official rules in Russian and Kazakh, PDF downloads
+- [Practice problems (Пробные задания)](https://atlantia-olympiads.kz/probnye-zadaniya): sample problems in mathematics, computer science, physics, chemistry and biology, PDF (Russian)
 - [Robotics selection regulations (Положение, робототехника)](https://atlantia-olympiads.kz/robotics-polozhenie): national online selection, categories RB01–RB19, in Kazakh and Russian
 - [Public offer — subject olympiad (Публичная оферта)](https://atlantia-olympiads.kz/oferta): national round and world final terms, payment and refund rules, in Russian and Kazakh
 - [Public offer — robotics selection (Публичная оферта, робототехника)](https://atlantia-olympiads.kz/robotics-oferta): national robotics selection, Eurasian Championship and world final terms, in Russian and Kazakh
