@@ -23,7 +23,7 @@
       finish:'Завершить регистрацию',sending:'Отправляем…',
       e_req:'Заполните поле',e_phone:'Проверьте номер телефона',e_email:'Проверьте e-mail',e_checks:'Выберите хотя бы один вариант',e_offer:'Примите условия оферты',e_check:'Проверьте отмеченные поля',
       e_many:'Слишком много регистраций с этого устройства, попробуйте позже.',e_fail:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз или напишите нам в WhatsApp.',
-      done:n=>'Регистрация №'+n+' принята',payKaspi:n=>'Оплатите участие через Kaspi. В комментарии к платежу укажите ФИО участника и номер регистрации '+n+'.',
+      done:n=>'Регистрация №'+n+' принята',teamId:c=>'ID команды: '+c,teamIdHint:'Сохраните ID команды — он понадобится на олимпиаде.',payKaspi:n=>'Оплатите участие через Kaspi. В комментарии к платежу укажите ФИО участника и номер регистрации '+n+'.',
       payPartner:'Оплата этого этапа — на сайте организатора. Нажмите кнопку, оплатите участие и вернитесь на эту страницу, чтобы загрузить чек.',
       payPending:'Ссылку на оплату пришлёт менеджер в WhatsApp. После оплаты загрузите чек здесь.',
       btnKaspi:'Оплатить через Kaspi',btnPartner:'Перейти к оплате',
@@ -48,7 +48,7 @@
       finish:'Тіркеуді аяқтау',sending:'Жіберілуде…',
       e_req:'Өрісті толтырыңыз',e_phone:'Телефон нөмірін тексеріңіз',e_email:'E-mail мекенжайын тексеріңіз',e_checks:'Кемінде бір нұсқаны таңдаңыз',e_offer:'Ұсыныс шарттарын қабылдаңыз',e_check:'Белгіленген өрістерді тексеріңіз',
       e_many:'Осы құрылғыдан тым көп тіркеу, кейінірек қайталаңыз.',e_fail:'Жіберу мүмкін болмады. Интернетті тексеріп, қайталаңыз немесе WhatsApp-қа жазыңыз.',
-      done:n=>'№'+n+' тіркеу қабылданды',payKaspi:n=>'Қатысуды Kaspi арқылы төлеңіз. Төлемге пікірде қатысушының аты-жөні мен '+n+' тіркеу нөмірін көрсетіңіз.',
+      done:n=>'№'+n+' тіркеу қабылданды',teamId:c=>'Команда ID: '+c,teamIdHint:'Команда ID-ін сақтап қойыңыз — ол олимпиадада қажет болады.',payKaspi:n=>'Қатысуды Kaspi арқылы төлеңіз. Төлемге пікірде қатысушының аты-жөні мен '+n+' тіркеу нөмірін көрсетіңіз.',
       payPartner:'Бұл кезеңнің төлемі — ұйымдастырушының сайтында. Батырманы басып, төлеп, түбіртекті жүктеу үшін осы бетке оралыңыз.',
       payPending:'Төлем сілтемесін менеджер WhatsApp арқылы жібереді. Төлегеннен кейін түбіртекті осында жүктеңіз.',
       btnKaspi:'Kaspi арқылы төлеу',btnPartner:'Төлемге өту',
@@ -73,7 +73,7 @@
       finish:'Complete registration',sending:'Sending…',
       e_req:'Please fill in this field',e_phone:'Please check the phone number',e_email:'Please check the e-mail',e_checks:'Choose at least one option',e_offer:'Please accept the offer',e_check:'Please check the highlighted fields',
       e_many:'Too many registrations from this device, please try again later.',e_fail:'Could not send. Check your connection and try again, or message us on WhatsApp.',
-      done:n=>'Registration No. '+n+' received',payKaspi:n=>'Pay for participation via Kaspi. In the payment comment, include the participant’s name and registration number '+n+'.',
+      done:n=>'Registration No. '+n+' received',teamId:c=>'Team ID: '+c,teamIdHint:'Please keep the team ID — you will need it at the olympiad.',payKaspi:n=>'Pay for participation via Kaspi. In the payment comment, include the participant’s name and registration number '+n+'.',
       payPartner:'Payment for this stage is made on the organiser’s website. Click the button, pay and come back to this page to upload the receipt.',
       payPending:'A manager will send you the payment link on WhatsApp. After paying, upload the receipt here.',
       btnKaspi:'Pay via Kaspi',btnPartner:'Go to payment',
@@ -199,7 +199,7 @@
     if(!saved.length)return null;
     return h('section',{class:'r-card r-mine'},h('h2',null,T().mine),
       h('ul',null,saved.map(r=>h('li',null,
-        h('span',null,h('b',null,'№'+r.id+' · '+(r.name||'')),h('small',null,[L(tracks.find(t=>t.id===r.track)?.name),L(stg(stages.find(s=>s.id===r.stage),r.track)?.name)].filter(Boolean).join(' · '))),
+        h('span',null,h('b',null,'№'+r.id+(r.teamCode?' · ID '+r.teamCode:'')+' · '+(r.name||'')),h('small',null,[L(tracks.find(t=>t.id===r.track)?.name),L(stg(stages.find(s=>s.id===r.stage),r.track)?.name)].filter(Boolean).join(' · '))),
         h('button',{class:'btn',type:'button',onclick:()=>openSaved(r)},T().open)))));
   }
   const isProgram=()=>S.view==='choose'&&S.track!=='robotics';
@@ -542,7 +542,7 @@
     S.sending=false;
     if(r.ok&&r.data&&r.data.id){
       const receipt=S.receipt;
-      const saved={id:r.data.id,token:r.data.token,track:S.track,stage:S.stage,name:core.participantName||'',at:Date.now()};
+      const saved={id:r.data.id,token:r.data.token,track:S.track,stage:S.stage,name:core.participantName||'',at:Date.now(),...(r.data.teamCode?{teamCode:r.data.teamCode}:{})};
       remember(saved);
       S.current={...saved,status:'new',receipts:0,rejectReason:''};
       S.values={};S.accepted=false;S.truth=false;S.pd=false;S.cb=false;S.errors={};S.receipt=null;S.receiptErr='';S.view='done';
@@ -696,7 +696,7 @@
   async function openSaved(r){
     S.current={...r,status:null,receipts:0,rejectReason:''};S.view='done';render(true);
     const res=await api('/registrations/'+r.id+'/status',{token:r.token}).catch(()=>({ok:false,status:0}));
-    if(res.ok&&res.data){Object.assign(S.current,res.data);remember({...r,track:res.data.track,stage:res.data.stage})}
+    if(res.ok&&res.data){Object.assign(S.current,res.data);remember({...r,track:res.data.track,stage:res.data.stage,...(res.data.teamCode?{teamCode:res.data.teamCode}:{})})}
     else if(res.status===403){S.current.bad=true}
     render();
   }
@@ -737,6 +737,8 @@
     const kids=[stepper(3),h('section',{class:'r-card r-done'},
       h('div',{class:'r-ok','aria-hidden':'true'},'✓'),
       h('h2',{tabindex:'-1',id:'r-done-h'},T().done(cur.id)),
+      // ID команды (4 цифры) выдаёт сервер AZ Group анкетам робототехники Atlantia.
+      cur.teamCode&&h('p',{class:'r-team-id'},h('b',null,T().teamId(cur.teamCode)),h('br'),h('small',null,T().teamIdHint)),
       h('p',null,h('b',null,cur.name||''),h('br'),[tracks.length>1?L(tracks.find(t=>t.id===cur.track)?.name):'',L(stg(stages.find(s=>s.id===cur.stage),cur.track)?.name)].filter(Boolean).join(' · ')),
       cur.status&&h('p',{class:'r-status r-st-'+cur.status},T().st[cur.status]||''),
       cur.status==='rejected'&&h('p',{class:'r-alert'},T().rejected(cur.rejectReason)),
