@@ -48,11 +48,17 @@
     document.addEventListener('visibilitychange', sync);
   }
 
-  function snow(host, color, density) {
+  // Форма снежинки: луч (SVG-путь вверх от центра, длина до 10), повторённый n раз по кругу
+  const flake = ([arm, n]) => { const one = new Path2D(arm), all = new Path2D(); for (let i = 0; i < n; i++) all.addPath(one, new DOMMatrix().rotate(i * 360 / n)); return all; };
+
+  function snow(host, color, density, shapes, colors) {
+    const paths = shapes.map(flake);
     const c = deco('ny-snow', '', 'canvas');
     host.append(c);
     animate(c, (ctx, w, h) => {
       const fl = Array.from({ length: Math.min(90, Math.round(w * h / density)) }, () => { const r = .9 + Math.random() ** 2 * 2.4; return { x: Math.random() * w, y: Math.random() * h, r, v: 10 + r * 11, p: Math.random() * 7 }; });
+      const m = Math.max(9, Math.min(34, Math.round(w * h / 32000)));
+      const big = Array.from({ length: m }, (_, i) => { const r = 6 + Math.random() * 8; return { x: (i + Math.random()) * w / m, y: Math.random() * h, r, v: 14 + r * 2, p: Math.random() * 7, s: (Math.random() - .5) * .8, c: colors[i % colors.length], k: i % paths.length }; });
       return (t, dt) => {
         ctx.fillStyle = color;
         for (const f of fl) {
@@ -60,6 +66,19 @@
           if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
           ctx.globalAlpha = .3 + f.r / 6;
           ctx.beginPath(); ctx.arc(f.x + Math.sin(t / 1900 + f.p) * f.r * 5, f.y, f.r, 0, 7); ctx.fill();
+        }
+        // Крупные узорные снежинки: медленно кружатся и покачиваются
+        ctx.lineCap = ctx.lineJoin = 'round';
+        for (const f of big) {
+          f.y += f.v * dt;
+          if (f.y > h + 16) { f.y = -16; f.x = Math.random() * w; }
+          ctx.save();
+          ctx.translate(f.x + Math.sin(t / 2300 + f.p) * 16, f.y);
+          ctx.rotate(f.p + t / 1000 * f.s);
+          ctx.scale(f.r / 10, f.r / 10);
+          ctx.globalAlpha = .8; ctx.strokeStyle = f.c; ctx.lineWidth = 12 / f.r;
+          ctx.stroke(paths[f.k]);
+          ctx.restore();
         }
       };
     });
@@ -145,6 +164,10 @@
 @media (max-width:1180px){.ny-tree.sub{display:none}}
 @media (max-width:760px){.ny-firs{height:190px;opacity:.8}}`);
 
+  // Снежинки Atlantia: из наконечников «А» и «микросхема» с контактами
+  const FLAKES = [['M0-2V-6.4M-2.7-5.2 0-10 2.7-5.2M0-2 1.73-1', 6], ['M0 0V-7M1.4-8.4A1.4 1.4 0 1 1-1.4-8.4A1.4 1.4 0 1 1 1.4-8.4M0-3.4 2.3-5V-6.6', 6]];
+  const TINTS = ['#2FE3D2', '#EAF8FF', '#BFE9FF', '#2FE3D2', '#FFC35C'];
+
   const header = $('header.hd, header.top, #hdr');
   if (header) header.append(garland('#4F7389', ['#2FE3D2', '#FFC35C', '#BFE9FF']));
 
@@ -165,7 +188,7 @@
     };
     const firs = fir(176, 420, 250, 0) + fir(300, 430, 130, 0) + fir(96, 430, 340, 1) + fir(238, 440, 170, 1) + fir(20, 440, 190, 1);
     for (const side of ['l', 'r']) { const s = deco('', `<svg class="ny-firs ny-deco ${side}" viewBox="0 0 345 440">${firs}</svg>`); hero.append(s.firstChild); }
-    snow(hero, '#EAF8FF', 11000);
+    snow(hero, '#EAF8FF', 13000, FLAKES, TINTS);
     $('.lockup .word-sub').after(greeting());
   }
 
@@ -175,7 +198,7 @@
     const pts = [];
     for (let s = 0; s < 3; s++) for (let i = 3; i < 84; i++) pts.push({ y: (i / 84) ** .8, a: s * 2.094 + (i / 84) ** .8 * 9, c: colors[s], r: s === 2 ? 1.15 : .85, glow: true });
     $('.o-hero-in').before(lightTree('sub', pts, '#FFD27A'));
-    snow(sub, '#EAF8FF', 12000);
+    snow(sub, '#EAF8FF', 13000, FLAKES, TINTS);
     $('.o-hero-in').prepend(greeting());
   }
 })();
