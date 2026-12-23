@@ -181,13 +181,17 @@
     $('#cabEmail').textContent=d.email;
     const box=$('#people');
     if(!d.participants.length){box.innerHTML='<p class="muted">'+esc(t('none'))+'</p>';return}
+    // One child's results stand together, the latest olympiad first; children keep the order they came in.
+    const who=p=>p.name.toLowerCase().replace(/\s+/g,' ').trim(),day=p=>dateOf(p).split('.').reverse().join('');
+    const order=[...new Set(d.participants.map(who))];
+    d.participants.sort((a,b)=>order.indexOf(who(a))-order.indexOf(who(b))||day(b).localeCompare(day(a)));
     box.innerHTML=d.participants.map((p,i)=>{
       const g=gradeNum(p.grade);
       const meta=[g&&t('grade',{g}),p.school,p.city].filter(Boolean).map(esc).join(' · ');
       const subj=p.subject&&UI[lang].subj[p.subject];
       return `<article class="person" data-i="${i}">
         <div class="p-info"><div class="p-head"><div><h2>${esc(p.name)}</h2>${meta?`<p class="muted">${meta}</p>`:''}</div>
-        <div class="score"><span>${esc(t('score'))}</span><b>${esc(num(p.score,lang))}</b><small>${esc(ptsWord(p.score,lang))}</small></div></div>
+        <div class="score"><span>${esc(t('score'))}</span><b>${esc(num(p.score,lang))}</b><small>${esc(ptsWord(p.score,lang))}</small>${dateOf(p)?`<time datetime="${dateOf(p).split('.').reverse().join('-')}">${esc(dateOf(p))}</time>`:''}</div></div>
         <dl class="facts">${subj?`<div><dt>${esc(t('subject'))}</dt><dd>${esc(subj)}</dd></div>`:''}${p.stage?`<div><dt>${esc(t('stage'))}</dt><dd>${esc(p.stage)}</dd></div>`:''}${p.code?`<div><dt>${esc(t('code'))}</dt><dd>${esc(p.code)}</dd></div>`:''}</dl>
         ${p.final?`<div class="final" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><div><b>${esc(t('finalTitle'))}</b><p>${esc(t('finalText'))}</p></div></div>`:''}</div>
         ${p.subject?`<div class="cert">
@@ -213,7 +217,8 @@
     });
   }
   const dlIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
-  const fileName=(p,ext)=>('Atlantia-certificate-'+p.name.replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')+'-'+p.subject+'.'+ext);
+  const dateOf=p=>(/^\d{2}\.\d{2}\.\d{4}/.exec(p.stage||'')||[''])[0]; // «12.12.2026, Астана» → 12.12.2026
+  const fileName=(p,ext)=>('Atlantia-certificate-'+p.name.replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')+'-'+p.subject+(dateOf(p)?'-'+dateOf(p):'')+'.'+ext);
   // iOS may open the download sheet slowly: keep the object URL alive for a while.
   function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000)}
   const free=c=>{c.width=c.height=0}; // give the canvas memory back at once (iOS caps the total)

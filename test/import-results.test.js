@@ -87,3 +87,42 @@ test('import: re-importing the same stage needs no flag', () => {
   assert.deepEqual(stored().stages, ['17.10.2026, Астана']);
   assert.equal(stored().people('b@example.kz').length, 1);
 });
+
+test('import: missing e-mails come from the registrations, a repeated participation joins the earlier account', () => {
+  fs.rmSync(storeFile, { force: true });
+  const H = ['Код', 'ФИО', 'Балл', 'Почта', 'Предмет', 'Класс', 'Этап', 'Телефон родителя'];
+  const [d1, d2] = ['17.10.2026, Астана', '12.12.2026, Астана'];
+  assert.equal(run(xlsx('s1.xlsx', [H,
+    ['1', 'Омаров Али Ержанұлы', '40', 'old@example.kz', 'Математика', '4', d1, ''],
+    ['2', 'Ким Анна', '61', 'kim@example.kz', 'Химия', '9', d1, ''],
+    ['3', 'Ли Максим Олегович', '30', 'li@example.kz', 'Физика', '8', d1, '']])).status, 0);
+  const s2 = xlsx('s2.xlsx', [H,
+    ['11', 'Омаров Али Ержанулы', '70', 'new@example.kz', 'Биология', '4', d2, ''], // another address, Russian spelling
+    ['12', 'Ким Анна', '50', 'other@example.kz', 'Физика', '5', d2, ''], // namesake in another grade
+    ['13', 'Ли Максим Олегович', '55', '', 'Физика', '8', d2, ''], // no address: the earlier account
+    ['14', 'Асанова Дана', '45', '', 'Биология', '9–10', d2, ''], // from the registrations
+    ['15', 'Нурлан Ерлан', '45', '', 'Биология', '9–10', d2, ''], // name only: must not be applied
+    ['16', 'Сон Ян Ильич', '45', 'son@mali.ru', 'Биология', '7', d2, '']]);
+  const reg = path.join(dir, 'reg.json');
+  fs.writeFileSync(reg, JSON.stringify([
+    { name: 'Дана Асанова Маратқызы', email: 'Dana@example.kz', grade: '9 класс', subjects: 'Биология, Химия' },
+    { name: 'Нурлан Ерлан', email: 'stranger@example.kz', grade: '9 класс', subjects: 'Математика' }]));
+  const before = fs.readFileSync(storeFile, 'utf8');
+  const dryRun = run(s2, '--merge', '--registrations', reg, '--dry');
+  assert.equal(dryRun.status, 0, dryRun.stderr);
+  assert.equal(fs.readFileSync(storeFile, 'utf8'), before, 'dry run writes nothing');
+  assert.match(dryRun.stdout, /Нурлан Ерлан → stranger@example\.kz\?/);
+  assert.match(dryRun.stdout, /опечатку в почте «son@mali\.ru»/);
+
+  for (let i = 0; i < 2; i++) assert.equal(run(s2, '--merge', '--registrations', reg).status, 0); // repeating changes nothing
+  const scores = (e) => stored().people(e).map((p) => `${p.stage.slice(0, 5)}=${p.score}`).sort();
+  for (const e of ['old@example.kz', 'new@example.kz']) assert.deepEqual(scores(e), ['12.12=70', '17.10=40']);
+  assert.deepEqual(scores('li@example.kz'), ['12.12=55', '17.10=30']);
+  assert.deepEqual(scores('kim@example.kz'), ['17.10=61']);
+  assert.deepEqual(scores('other@example.kz'), ['12.12=50']);
+  assert.deepEqual(scores('dana@example.kz'), ['12.12=45']);
+  assert.deepEqual(scores('stranger@example.kz'), []);
+
+  assert.equal(run(s2, '--merge', '--email', 'Нурлан Ерлан=stranger@example.kz').status, 0);
+  assert.deepEqual(scores('stranger@example.kz'), ['12.12=45']);
+});
