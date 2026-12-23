@@ -510,6 +510,8 @@ a.pill:hover{border-color:var(--cyan)}
 
 /* docs */
 .docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.doc a{overflow-wrap:anywhere}
+@media (max-width:420px){.doc h1{font-size:6.6vw}}
 .doc{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:18px;border:1px solid var(--stroke);background:var(--surface);transition:border-color .18s var(--ease),transform .18s var(--ease)}
 .doc:hover{border-color:var(--cyan);transform:translateY(-3px)}
 .doc .di{width:52px;height:52px;margin-bottom:12px;border-radius:14px;background:var(--cyan);color:#01121F;display:grid;place-items:center}
@@ -867,7 +869,7 @@ details a{color:var(--cyan);text-decoration:underline}
 
 <script src="/assets/lead.js?v=4fe2383184" defer></script>
 <script src="/assets/olympiads.js?v=d7c8311a49" defer></script>
-<script src="/assets/newyear.js?v=c8dcbd3e6b" defer></script>
+<script src="/assets/newyear.js?v=0dac4099ec" defer></script>
 <script src="/assets/metrika.js?v=1813d5cb3b" defer></script>
 </body>
 </html>
