@@ -1,0 +1,181 @@
+// Новогоднее оформление. Скрипт сам проверяет дату и вне сезона ничего не делает.
+// Подключён на всех страницах; после правки — node scripts/version-assets.mjs
+(() => {
+  'use strict';
+  // ---------- Общая часть (одинаковая на сайтах Atlantia и Fibonacci) ----------
+  // Сезон: 15 декабря – 14 января по времени Астаны (UTC+5), каждый год сам включается и выключается.
+  const now = new Date(Date.now() + 5 * 3600e3);
+  const [Y, M, D] = [now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()];
+  const YEAR = M === 11 && D >= 15 ? Y + 1 : M === 0 && D <= 14 ? Y : 0;
+  if (!YEAR) return;
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const el = (cls, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+  const deco = (cls, html, tag) => { const e = el(cls, html, tag); e.setAttribute('aria-hidden', 'true'); return e; };
+
+  // Гирлянда: повторяющийся фон, провод с лампочками и две группы свечения, мигающие по очереди
+  function garland(wire, colors) {
+    const W = 168, n = 6;
+    const url = (b) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="22">${b}</svg>`)}")`;
+    const each = (f) => Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return f(W * t, 2 + 20 * t * (1 - t), colors[i % colors.length], i); }).join('');
+    const glow = (odd) => url(each((x, y, c, i) => (i % 2 === odd ? `<circle cx="${x}" cy="${y + 5}" r="7" fill="${c}" opacity=".28"/><ellipse cx="${x}" cy="${y + 5}" rx="2.8" ry="4" fill="${c}"/><circle cx="${x - 1}" cy="${y + 3.8}" r="1" fill="#fff" opacity=".9"/>` : '')));
+    const base = url(`<path d="M0 2Q${W / 2} 12 ${W} 2" fill="none" stroke="${wire}" stroke-width="1.2"/>` + each((x, y, c) => `<path d="M${x - 1.6} ${y - .6}h3.2v2h-3.2z" fill="${wire}"/><ellipse cx="${x}" cy="${y + 5}" rx="2.7" ry="3.9" fill="${c}" opacity=".55"/>`));
+    const g = deco('ny-garland', '<i></i><i></i><i></i>');
+    [base, glow(0), glow(1)].forEach((u, i) => { g.children[i].style.backgroundImage = u; });
+    return g;
+  }
+
+  // Canvas, который не рисуется вне экрана и в фоновой вкладке; при «меньше движения» — один неподвижный кадр
+  function animate(canvas, setup) {
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, raf = 0, last = 0, seen = true, draw = null;
+    const loop = (t) => { const dt = Math.min(t - last, 50) / 1000; last = t; ctx.clearRect(0, 0, w, h); draw(t, dt); raf = requestAnimationFrame(loop); };
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      if (!draw) return;
+      if (calm) { ctx.clearRect(0, 0, w, h); draw(0, 0); } else if (seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    };
+    new ResizeObserver(() => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw = w && h ? setup(ctx, w, h) : null;
+      sync();
+    }).observe(canvas);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+  }
+
+  function snow(host, color, density) {
+    const c = deco('ny-snow', '', 'canvas');
+    host.append(c);
+    animate(c, (ctx, w, h) => {
+      const fl = Array.from({ length: Math.min(90, Math.round(w * h / density)) }, () => { const r = .9 + Math.random() ** 2 * 2.4; return { x: Math.random() * w, y: Math.random() * h, r, v: 10 + r * 11, p: Math.random() * 7 }; });
+      return (t, dt) => {
+        ctx.fillStyle = color;
+        for (const f of fl) {
+          f.y += f.v * dt;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+          ctx.globalAlpha = .3 + f.r / 6;
+          ctx.beginPath(); ctx.arc(f.x + Math.sin(t / 1900 + f.p) * f.r * 5, f.y, f.r, 0, 7); ctx.fill();
+        }
+      };
+    });
+  }
+
+  // Поздравление на языке страницы и выключатель снега (выбор запоминается)
+  const TEXT = {
+    ru: [`С Новым ${YEAR} годом!`, 'Выключить снег', 'Включить снег'],
+    kk: [`Жаңа ${YEAR} жыл құтты болсын!`, 'Қарды өшіру', 'Қарды қосу'],
+    en: [`Happy New Year ${YEAR}!`, 'Turn the snow off', 'Turn the snow on'],
+  };
+  function greeting() {
+    const g = el('ny-greet', '<strong></strong><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3M3.2 10.6l4.1-1.1-1.1-4.1M20.8 13.4l-4.1 1.1 1.1 4.1M20.8 10.6l-4.1-1.1 1.1-4.1M3.2 13.4l4.1 1.1-1.1 4.1"/></svg></button>', 'p');
+    const root = document.documentElement, b = g.lastChild;
+    let on = true;
+    try { on = localStorage.getItem('ny-snow') !== 'off'; } catch { /* приватный режим */ }
+    const paint = () => {
+      const t = TEXT[root.lang] || TEXT[{ kz: 'kk' }[root.lang]] || TEXT.ru;
+      g.firstChild.textContent = t[0];
+      b.title = t[on ? 1 : 2]; b.setAttribute('aria-label', b.title);
+      root.classList.toggle('ny-nosnow', !on);
+    };
+    b.addEventListener('click', () => { on = !on; try { if (on) localStorage.removeItem('ny-snow'); else localStorage.setItem('ny-snow', 'off'); } catch { /* приватный режим */ } paint(); });
+    new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    paint();
+    return g;
+  }
+
+  // Светящаяся ёлка-конус: точки на поверхности конуса медленно вращаются. pts: [{ y: 0…1, a: угол, c: цвет, r: размер }]
+  function lightTree(cls, pts, star) {
+    const c = deco('ny-tree ' + cls, '', 'canvas');
+    animate(c, (ctx, w, h) => {
+      const top = h * .09, H = h * .87, R = w * .44;
+      return (t) => {
+        const p = pts.map((q) => { const a = q.a + t / 5200; return { q, x: w / 2 + Math.cos(a) * R * q.y, y: top + H * q.y + Math.sin(a) * R * q.y * .13, z: Math.sin(a) }; }).sort((a, b) => a.z - b.z);
+        for (const { q, x, y, z } of p) {
+          const s = (q.r || 1) * (h / 560) * (2.6 + z), tw = calm ? 1 : .78 + .22 * Math.sin(t / 420 + q.a * 9);
+          ctx.fillStyle = q.c;
+          if (q.glow) { ctx.globalAlpha = .16 * tw * (z + 1.4) / 2.4; ctx.beginPath(); ctx.arc(x, y, s * 3, 0, 7); ctx.fill(); }
+          ctx.globalAlpha = (.3 + .7 * (z + 1) / 2) * tw;
+          ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1; ctx.fillStyle = star; ctx.beginPath();
+        for (let i = 0; i < 10; i++) { const r = h * (i % 2 ? .018 : .045), a = i * Math.PI / 5 - Math.PI / 2; ctx.lineTo(w / 2 + Math.cos(a) * r, h * .06 + Math.sin(a) * r); }
+        ctx.fill();
+      };
+    });
+    return c;
+  }
+
+  const CSS = `
+.ny-garland{position:absolute;z-index:-1;inset:0 0 auto;height:22px;overflow:hidden;pointer-events:none}
+.ny-garland i{position:absolute;inset:0;background-repeat:repeat-x}
+.ny-garland i:nth-child(3){opacity:.15}
+.ny-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ny-nosnow .ny-snow{display:none}
+.ny-tree{position:absolute;pointer-events:none}
+.ny-greet{display:flex;align-items:center;justify-content:center;gap:4px;margin:0;line-height:1.3}
+.ny-greet strong{font-weight:600}
+.ny-greet button{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer}
+.ny-greet button svg{width:20px;height:20px}
+.ny-nosnow .ny-greet button{opacity:.55}
+@media (prefers-reduced-motion:no-preference){
+.ny-garland i:nth-child(2){animation:ny-blink 3.6s ease-in-out infinite}
+.ny-garland i:nth-child(3){opacity:1;animation:ny-blink 3.6s ease-in-out -1.8s infinite}
+.ny-l{animation:ny-blink 3s ease-in-out infinite}.ny-l1{animation-delay:-1s}.ny-l2{animation-delay:-2s}
+@keyframes ny-blink{50%{opacity:.15}}}
+@media print{.ny-garland,.ny-snow,.ny-tree,.ny-greet,.ny-deco{display:none!important}}`;
+  const style = (own) => document.head.append(el('', CSS + own, 'style'));
+  // ---------- /Общая часть ----------
+
+  // Atlantia: эмблема «А» на главной становится ёлкой, на странице олимпиад — ёлка из огней
+  style(`
+.ny-emb{position:absolute;inset:-12%;width:124%;height:124%;overflow:visible;pointer-events:none}
+.ny-firs{position:absolute;z-index:2;bottom:0;height:min(38%,360px);width:auto;pointer-events:none}
+.ny-firs.l{left:0}.ny-firs.r{right:0;transform:scaleX(-1)}
+.hero>.ny-snow{z-index:3}
+.ny-greet{color:#FFD27A;font-size:17px}
+.lockup .ny-greet{margin-top:8px}
+.lockup .ny-greet+.hero-tag{margin-top:8px}
+.o-hero-in .ny-greet{justify-content:flex-start;margin-bottom:-16px}
+.ny-tree.sub{right:max(24px,calc(50% - 620px));top:104px;width:300px;height:min(540px,62svh)}
+@media (max-width:1180px){.ny-tree.sub{display:none}}
+@media (max-width:760px){.ny-firs{height:190px;opacity:.8}}`);
+
+  const header = $('header.hd, header.top, #hdr');
+  if (header) header.append(garland('#4F7389', ['#2FE3D2', '#FFC35C', '#BFE9FF']));
+
+  const hero = $('.rb .hero'), orbit = $('#orbit .emblem');
+  if (hero && orbit) {
+    // Огни на эмблеме: координаты — в системе картинки 524×582, гирлянды висят между ножками «А»
+    const wires = [[196, 214, 330, 214, 40], [150, 332, 376, 332, 58], [104, 446, 420, 446, 44]];
+    let k = 0;
+    const lights = wires.map(([x1, y1, x2, y2, sag], n) => `<path d="M${x1} ${y1}Q262 ${y1 + sag * 2} ${x2} ${y2}" fill="none" stroke="#9fd9ea" stroke-opacity=".7" stroke-width="3"/>` + Array.from({ length: 5 + n * 2 }, (_, i, m = 4 + n * 2) => {
+      const t = i / m, x = x1 + (x2 - x1) * t, y = y1 + 4 * sag * t * (1 - t), c = ['#FFC35C', '#2FE3D2', '#fff'][k++ % 3];
+      return `<g class="ny-l ny-l${k % 3}" fill="${c}"><circle cx="${x}" cy="${y}" r="20" opacity=".25"/><circle cx="${x}" cy="${y}" r="9"/></g>`;
+    }).join('')).join('');
+    orbit.append(deco('', `<svg class="ny-emb ny-deco" viewBox="0 0 524 582"><path transform="translate(262 34) scale(2.5)" fill="#FFC35C" d="M0-17 4.6-5.6 16.8-5 7.4 2.8 10.4 14.6 0 8-10.4 14.6-7.4 2.8-16.8-5-4.6-5.6Z"/>${lights}</svg>`));
+
+    const fir = (x, y, h, near) => {
+      const tier = ([a, b, w]) => { const t = a * h, l = b * h, m = w * h; return `<path fill="${near ? '#0B3A4C' : '#0A2C40'}" d="M0 ${t}Q${m * .3} ${t + (l - t) * .65} ${m} ${l}Q0 ${l + h * .07} ${-m} ${l}Q${-m * .3} ${t + (l - t) * .65} 0 ${t}Z"/><path fill="#CFEFFA" opacity="${near ? .5 : .2}" d="M0 ${t}Q${-m * .3} ${t + (l - t) * .65} ${-m} ${l}Q${-m * .62} ${l + h * .02} ${-m * .5} ${l - h * .05}Q${-m * .3} ${l - h * .02} ${-m * .22} ${l - h * .12}Q${-m * .02} ${t + (l - t) * .4} 0 ${t}Z"/>`; };
+      return `<g transform="translate(${x} ${y - h})">${[[.42, .9, .33], [.2, .64, .26], [0, .4, .18]].map(tier).join('')}</g>`;
+    };
+    const firs = fir(176, 420, 250, 0) + fir(300, 430, 130, 0) + fir(96, 430, 340, 1) + fir(238, 440, 170, 1) + fir(20, 440, 190, 1);
+    for (const side of ['l', 'r']) { const s = deco('', `<svg class="ny-firs ny-deco ${side}" viewBox="0 0 345 440">${firs}</svg>`); hero.append(s.firstChild); }
+    snow(hero, '#EAF8FF', 11000);
+    $('.lockup .word-sub').after(greeting());
+  }
+
+  const sub = $('.o-hero');
+  if (sub) {
+    const colors = ['#2FE3D2', '#BFE9FF', '#FFC35C'];
+    const pts = [];
+    for (let s = 0; s < 3; s++) for (let i = 3; i < 84; i++) pts.push({ y: (i / 84) ** .8, a: s * 2.094 + (i / 84) ** .8 * 9, c: colors[s], r: s === 2 ? 1.15 : .85, glow: true });
+    $('.o-hero-in').before(lightTree('sub', pts, '#FFD27A'));
+    snow(sub, '#EAF8FF', 12000);
+    $('.o-hero-in').prepend(greeting());
+  }
+})();
