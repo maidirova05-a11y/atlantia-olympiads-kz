@@ -409,37 +409,44 @@
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
   })();
 
-  /* «Дорожки платы»: тонкие линии с бегущими импульсами — вместо пузырьков главной. */
+  /* Без видеоускорения каждый кадр рисует процессор: на таких компьютерах фоновое движение останавливаем (класс lite). */
+  const gl=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}),gi=gl&&gl.getExtension('WEBGL_debug_renderer_info'),
+    lite=!gl||!!gi&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gi.UNMASKED_RENDERER_WEBGL));
+  if(gl){const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}
+  document.documentElement.classList.toggle('lite',lite);
+
+  /* «Дорожки платы»: тонкие линии с бегущими импульсами — вместо пузырьков главной.
+     Линии рисуются один раз, импульсы — отдельные слои: их двигает видеокарта, холст не перерисовывается. */
   (function(){
     const c=document.getElementById('traces');if(!c)return;
-    const x=c.getContext('2d');let w,h,T=[];
-    function build(){
-      const r=Math.min(devicePixelRatio||1,2);w=c.offsetWidth;h=c.offsetHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
-      T=[];const g=40,n=Math.min(26,Math.round(w/55));
-      for(let i=0;i<n;i++){
-        let px=Math.round(Math.random()*w/g)*g,py=Math.round(Math.random()*h/g)*g;const pts=[[px,py]];
-        for(let k=0;k<4;k++){const len=(2+Math.floor(Math.random()*4))*g;if(k%2===0)px+=Math.random()<.5?len:-len;else py+=Math.random()<.5?len:-len;pts.push([px,py])}
-        let L=0;const seg=[];for(let k=1;k<pts.length;k++){const d=Math.abs(pts[k][0]-pts[k-1][0])+Math.abs(pts[k][1]-pts[k-1][1]);seg.push(d);L+=d}
-        T.push({pts,seg,L,t:Math.random()*L,s:.6+Math.random()*1.1});
-      }
-    }
-    function at(tr,d){let k=0;while(k<tr.seg.length&&d>tr.seg[k]){d-=tr.seg[k];k++}if(k>=tr.seg.length)return tr.pts[tr.pts.length-1];const a=tr.pts[k],b=tr.pts[k+1],f=d/tr.seg[k];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+    const x=c.getContext('2d'),box=document.createElement('div');let w=0,h=0,T=[],runs=[],vis=true;
+    box.className='pulses';box.setAttribute('aria-hidden','true');c.after(box);
+    const sync=()=>runs.forEach(a=>vis&&!reduce&&!lite?a.play():a.pause());
     function draw(){
-      x.clearRect(0,0,w,h);
-      for(const tr of T){
-        x.beginPath();tr.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
+      const r=Math.min(devicePixelRatio||1,2);c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+      for(const {pts} of T){
+        x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
         x.strokeStyle='rgba(130,220,255,.10)';x.lineWidth=1;x.stroke();
-        const e=tr.pts[tr.pts.length-1];x.beginPath();x.arc(e[0],e[1],2.5,0,6.283);x.fillStyle='rgba(130,220,255,.25)';x.fill();
-        const p=at(tr,tr.t);x.beginPath();x.arc(p[0],p[1],1.8,0,6.283);x.fillStyle='rgba(47,227,210,.85)';x.fill();
+        const e=pts[pts.length-1];x.beginPath();x.arc(e[0],e[1],2.5,0,6.283);x.fillStyle='rgba(130,220,255,.25)';x.fill();
       }
     }
-    build();addEventListener('resize',()=>{build();draw()});
-    if(reduce){draw();return}
-    let vis=true,run=true;
-    new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(f)}}).observe(c);
-    function f(){if(!vis||document.hidden){run=false;return}for(const tr of T){tr.t+=tr.s;if(tr.t>tr.L)tr.t=0}draw();requestAnimationFrame(f)}
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!run){run=true;requestAnimationFrame(f)}});
-    f();
+    function build(){
+      const W=c.offsetWidth,H=c.offsetHeight;if(!W||!H||(W===w&&H===h))return;w=W;h=H;
+      runs.forEach(a=>a.cancel());runs=[];box.textContent='';T=[];
+      const g=40,n=Math.min(26,Math.round(w/55));
+      for(let i=0;i<n;i++){
+        let px=Math.round(Math.random()*w/g)*g,py=Math.round(Math.random()*h/g)*g;const pts=[[px,py]],at=[0];
+        for(let k=0;k<4;k++){const len=(2+Math.floor(Math.random()*4))*g;if(k%2===0)px+=Math.random()<.5?len:-len;else py+=Math.random()<.5?len:-len;pts.push([px,py]);at.push(at[k]+len)}
+        T.push({pts});
+        const e=document.createElement('i'),L=at[4],m=Math.round(L/(36+Math.random()*66)*30),ms=m/30*1000; // общие такты: 30 кадров в секунду
+        box.append(e);
+        runs.push(e.animate(pts.map((p,k)=>({transform:`translate(${p[0]}px,${p[1]}px)`,offset:at[k]/L})),{duration:ms,delay:-Math.floor(Math.random()*m)/30*1000,easing:`steps(${m})`,iterations:Infinity}));
+      }
+      draw();sync();
+    }
+    new ResizeObserver(build).observe(c);
+    c.addEventListener('contextrestored',draw);
+    new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;sync()}).observe(c);
   })();
 
   /* Появление блоков при прокрутке. */
