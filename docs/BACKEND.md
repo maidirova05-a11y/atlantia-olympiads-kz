@@ -59,7 +59,12 @@ check the sheet, `--add "ФИО|email|балл"` for an extra row). Columns are 
 `Результат`, `Город`, `Школа`, `Явка`, `Класс`, `Почта`, `Язык`); the stage date is the `17.10.2026, Астана` cell.
 Re-importing replaces all results; accounts and passwords stay, except for addresses no longer in the sheet: their
 results, account and pending code are deleted. If the store holds stages that are not in the sheet, a re-import without
-`--merge` stops and names them (nothing is written): load a new stage with `--merge`, or add `--replace` to really drop them. Without the Upstash env the import writes to
+`--merge` stops and names them (nothing is written): load a new stage with `--merge`, or add `--replace` to really drop them. On the own server a new stage is loaded with `bash scripts/import-stage.sh <file.xlsx>` (check only), then the same command with
+`--write` (saves a dump of the results first). It exports the site registrations from the AZ Group database (read-only) and runs the import with
+`--merge --registrations`: rows without an e-mail get the one from the child's registration; a child who took part before gets all results, each
+with its date, in the earlier account (and at the new address, if it differs). Only confirmed matches are applied (`scripts/lib/match.mjs`: full
+name with patronymic, or name + phone, or name + grade + subject); the rest are listed and can be confirmed with `--email "ФИО=почта"`.
+Without the Upstash env the import writes to
 `.data/dev-store.json` for `npm run dev`.
 
 ## Tests
